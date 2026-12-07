@@ -137,7 +137,7 @@ ht-degree: 61%
 
 1. *https://&lt;aemserver>:&lt;port>/crx/packmgr/index.jsp* に移動します。
 1. 古い **we-gov-forms.pkg.all-&lt;version>.zip** ファイルを見つけます。
-1. 「**詳細**」オプションを選択します。
+1. **詳細** オプションをSelectします。
 1. ドロップダウンから、**アンインストール** オプションを選択します。
 
    ![WeGov パッケージをアンインストール](assets/uninstall_wegov_forms_package.jpg)
@@ -154,10 +154,10 @@ ht-degree: 61%
 1. 以下のタスクを実行するには、管理者としてログインします。
 1. ページの末尾まで下にスクロールし、すべてのユーザーグループを読み込みます。
 1. **ワークフロー**&#x200B;を検索します。
-1. **workflow-users** グループを選択し、**プロパティ**&#x200B;をクリックします。
+1. **workflow-users** グループをSelectし、**プロパティ**&#x200B;をクリックします。
 1. 「メンバー」タブに移動します。
-1. 「**ユーザーまたはグループを選択**」フィールドに「`wegov`」と入力します。
-1. ドロップダウン **We.Gov Forms Users**&#x200B;から選択します。
+1. 「**Select ユーザーまたはグループ**」フィールドに「`wegov`」と入力します。
+1. ドロップダウン **We.Gov Forms Users**&#x200B;からSelectを選択します。
 
    ![ワークフローユーザーのグループ設定の編集](assets/edit_group_settings.jpg)
 
@@ -231,7 +231,7 @@ ht-degree: 61%
    >設定の問題を回避するには、AEM サーバーへのアクセスに使用するURLが、Adobe Sign OAuth リダイレクト URIで設定されたURLと一致していることを確認します。
    >例：*https://&lt;aemserver>:&lt;port>/mnt/overlay/adobesign/cloudservices/adobesign/properties.html*
 
-1. **We.gov Adobe Sign**&#x200B;設定を選択します。
+1. **We.gov Adobe Sign**&#x200B;設定をSelectします。
 1. 「**プロパティ**」をクリックします。
 1. 「設定」タブに移動します。
 1. oAuth URLを入力します。 例えば、`https://secure.na1.echosign.com/public/oauth`はイラスト用です。
@@ -246,7 +246,7 @@ ht-degree: 61%
 **参照：**
 
 1. [Microsoft® Dynamics OData設定](/help/forms/using/ms-dynamics-odata-configuration.md)
-1. [Microsoft® Dynamics for AEM Formsの設定](https://experienceleague.adobe.com/ja/docs/experience-manager-learn/forms/adaptive-forms/using-ms-dynamics-with-aem-forms#)
+1. [Microsoft® Dynamics for AEM Formsの設定](https://experienceleague.adobe.com/en/docs/experience-manager-learn/forms/adaptive-forms/using-ms-dynamics-with-aem-forms#)
 
 #### MS Dynamics OData クラウドサービス {#ms-dynamics-odata-cloud-service}
 
@@ -299,7 +299,7 @@ ht-degree: 61%
    1. キーのコピーは必ず保管してください。後でAzureまたはAEMで表示することはできません。
 
 1. リソース URL／サービスルート URL を探すには、MS Dynamics インスタンスダッシュボードに移動します。
-1. 上部のナビゲーションバーで、**Sales**&#x200B;または独自のインスタンスタイプをクリックし、**設定を選択**&#x200B;します。
+1. 上部のナビゲーションバーで、**Sales**&#x200B;または独自のインスタンスタイプをクリックし、**Select Settings**&#x200B;をクリックします。
 1. 右下付近にある「**カスタマイズ**」と「**開発者リソース**」をクリックします。
 1. サービスルート URLを検索します。 次に例を示します。
 
@@ -317,7 +317,7 @@ ht-degree: 61%
 
    *https://&lt;aemserver>:&lt;port>/aem/forms.html/content/dam/formsanddocuments-fdm/we-gov*
 
-1. **We.gov Microsoft® Dynamics CRM FDM**&#x200B;を選択し、**プロパティ**&#x200B;を選択します。
+1. **We.gov Microsoft® Dynamics CRM FDM**&#x200B;をSelectし、**プロパティ**&#x200B;を選択します。
 
    ![Dynamics CRM FDM のプロパティ](assets/properties_dynamics_crm.jpg)
 
@@ -404,10 +404,10 @@ ht-degree: 61%
 管理者の資格情報を使用してログインします。
 1. メインダッシュボードで「Adobe Analytics」アイコンを選択します。
    ![迅速なアクセス](assets/aftia-quick-access.jpg)
-1. 「管理者」タブに移動し、「User Management」の既存項目を選択します。
+1. 「管理者」タブに移動し、「ユーザー管理（レガシー）」の既存項目を選択します。
    ![レポート](assets/aftia-reports.jpg)
 1. 「**ユーザー**」タブを選択します。
-   ![User Management](assets/aftia-user-management.jpg)
+   ![ユーザー管理](assets/aftia-user-management.jpg)
 1. ユーザーのリストから目的のユーザーを選択します。
 1. ページの下部までスクロールすると、ページの下部にユーザーの認証情報が表示されます。
    ![アクセスを管理](assets/aftia-admin-user-access.jpg)
@@ -449,7 +449,7 @@ ht-degree: 61%
 >`we-gov-forms.ui.analytics-<version>.zip` パッケージをインストールすると、AEM Forms Analytics データはオフラインで使用できるか、Adobe Analytics Cloud設定なしで使用できます。 AEM Sites データには、アクティブなクラウド設定が必要です。
 
 1. *https://&lt;aemserver>:&lt;port>/sites.html/content*&#x200B;に移動します。
-1. **AEM Forms We.Gov サイト**&#x200B;を選択して、サイト ページを表示します。
+1. サイト ページを表示するには、**AEM Forms We.Gov サイト**&#x200B;をSelectしてください。
 1. サイトページの 1 つ（例：ホーム）を選択し、「**分析とレコメンデーション**」を選択します。
 
    ![分析とレコメンデーション](assets/analytics_recommendations.jpg)
@@ -501,7 +501,7 @@ Adobe Formsを使用してAEM Formsをインストールおよび設定するに
 
 詳細な手順を読む前に、以下を確認してください。
 
-* [自動フォーム変換サービスの設定](https://experienceleague.adobe.com/ja/docs/aem-forms-automated-conversion-service/using/configure-service#)
+* [自動フォーム変換サービスの設定](https://experienceleague.adobe.com/en/docs/aem-forms-automated-conversion-service/using/configure-service#)
 
 #### IMS設定の作成 – 第1部 {#creating-ims-config}
 
@@ -532,7 +532,7 @@ Forms変換ツールと正しく通信するようにサービスを設定する
 
 1. 「**統合を作成**」をクリックします。
 
-1. **APIへのアクセス**&#x200B;を選択します。
+1. Select **API**&#x200B;にアクセスします。
 
 1. 正しいグループに属していることを確認します（右上のドロップダウンリスト）。
 
@@ -600,7 +600,7 @@ IMS の設定が完了したら、AEM でクラウド設定を確認できます
 
 1. この設定では、2つのチェックボックス値は空のままでした。
 
-   これらのオプションについて詳しくは、[&#x200B; クラウドサービスの設定](https://experienceleague.adobe.com/ja/docs/aem-forms-automated-conversion-service/using/configure-service#configure-the-cloud-service)を参照してください。
+   これらのオプションについて詳しくは、[ クラウドサービスの設定](https://experienceleague.adobe.com/en/docs/aem-forms-automated-conversion-service/using/configure-service#configure-the-cloud-service)を参照してください。
 
 #### クラウド設定の設定（`We.Finance` AFC実稼動） {#configure-cloud-configuration-wefinance}
 
@@ -630,7 +630,7 @@ IMS設定が完了したら、AEMでクラウド設定を作成します。
 
 1. この設定では、2つのチェックボックス値は空のままでした。
 
-   * これらのオプションについて詳しくは、[クラウドサービスを設定](https://experienceleague.adobe.com/ja/docs/aem-forms-automated-conversion-service/using/configure-service#configure-the-cloud-service)を参照してください。
+   * これらのオプションについて詳しくは、[クラウドサービスを設定](https://experienceleague.adobe.com/en/docs/aem-forms-automated-conversion-service/using/configure-service#configure-the-cloud-service)を参照してください。
 
 #### フォーム変換のテスト（We.Gov 登録アプリケーション） {#test-forms-conversion}
 
@@ -670,7 +670,7 @@ IMS設定が完了したら、AEMでクラウド設定を作成します。
 
 #### 既知の問題とメモ {#known-issues-notes}
 
-フォーム自動変換サービスには、[ベストプラクティス、既知の複雑なパターン](https://experienceleague.adobe.com/ja/docs/aem-forms-automated-conversion-service/using/styles-and-pattern-considerations-and-best-practices#)、および [既知の問題](https://experienceleague.adobe.com/ja/docs/aem-forms-automated-conversion-service/using/known-issues#)が含まれています。 AEM Forms自動フォーム変換サービスを使用する前に、この情報を確認してください。
+フォーム自動変換サービスには、[ベストプラクティス、既知の複雑なパターン](https://experienceleague.adobe.com/en/docs/aem-forms-automated-conversion-service/using/styles-and-pattern-considerations-and-best-practices#)、および [既知の問題](https://experienceleague.adobe.com/en/docs/aem-forms-automated-conversion-service/using/known-issues#)が含まれています。 AEM Forms自動フォーム変換サービスを使用する前に、この情報を確認してください。
 
 1. 変換後にフォームをFDMにバインドする場合は、データバインディングを有効にせずにアダプティブフォームを生成を使用してフォームを作成します。
 
@@ -730,7 +730,7 @@ IMS設定が完了したら、AEMでクラウド設定を作成します。
 
 [スタイルシステム](../../sites-authoring/style-system.md)
 
-サポートされているスタイルについて詳しくは、[&#x200B; テンプレートのカスタマイズ スタイル システム &#x200B;](../../forms/using/forms-install-configure-gov-reference-site.md#customizetemplates)も参照してください。
+サポートされているスタイルについて詳しくは、[ テンプレートのカスタマイズ スタイル システム ](../../forms/using/forms-install-configure-gov-reference-site.md#customizetemplates)も参照してください。
 
 ### アダプティブフォームのカスタマイズ {#adaptive-forms-customization}
 
