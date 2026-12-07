@@ -21,19 +21,21 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 436319b5001c99eb6f12b8f575c0045877bd7eb3
+source-git-commit: 3c24f3a201b510aadb216accab6307a3fcefeb2b
 workflow-type: tm+mt
-source-wordcount: '1137'
-ht-degree: 13%
+source-wordcount: '1531'
+ht-degree: 10%
 ---
 # Adobe Experience Manager Forms 6.5 LTSのホットフィックス{#aem-form-hotfix}
 
 この記事では、既知の問題に対処し、システムの安定性を向上させ、AEM Forms 6.5 LTSの全体的なパフォーマンスを向上させるために実装された重要な修正を紹介します。
 
 
-この記事は、AEM Forms 6.5 LTSに適用されます。 AEM 6.5 （LTS以外）のデプロイメントについては、[Adobe Experience Manager Forms ホットフィックス &#x200B;](https://experienceleague.adobe.com/ja/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)を参照してください。
+この記事は、AEM Forms 6.5 LTSに適用されます。 AEM 6.5 （LTS以外）のデプロイメントについては、[Adobe Experience Manager Forms ホットフィックス ](https://experienceleague.adobe.com/en/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)を参照してください。
 
 >[!NOTE]
+>
+> 次の累積ホットフィックスガイダンスは、AEM Forms 6.5 LTS サービスパック 2 JEE ホットフィックスに適用されます。
 >
 > ホットフィックスは累積的に設計されており、以前のすべての修正が含まれます。 最新のホットフィックスをリリースに適用すると、最新の問題に対処するだけでなく、以前のすべてのバグ修正と機能強化も組み込まれます。
 
@@ -45,6 +47,30 @@ ht-degree: 13%
     <td><strong>日付</strong></td>
     <td><strong>ホットフィックスのダウンロードリンク（AEM ソフトウェア配布リンク）</strong></td>
     <td><strong>修正された問題</strong></td>
+  </tr>
+  <tr>
+    <td>
+      <strong>2026年11月26日</strong><br>
+      <em>適用先：</em> AEM Forms 6.5 LTS Service Pack 3 JEE デプロイメント<br>
+    </td>
+    <td>
+      <ul>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-WEBSPHERE.TAR.GZ">Linux for WebSphere JEE サーバー上のAEM Forms 6.5 LTS SP3のホットフィックス</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-WEBSPHERE.ZIP">Windows for WebSphere JEE サーバー上のAEM Forms 6.5 LTS SP3のホットフィックス</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-JBOSS.TAR.GZ">JBoss JEE サーバー用Linux上のAEM Forms 6.5 LTS SP3のホットフィックス</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-JBOSS.ZIP">Windows for JBoss JEE サーバー上のAEM Forms 6.5 LTS SP3のホットフィックス</a></li>
+      </ul>
+      <p>SP3 JEE ホットフィックスの前提条件とインストール手順は、エンジニアリングの確認後に追加されます。</p>
+    </td>
+    <td>
+      <ul>
+        <li><strong>FORMS-30060:</strong>このホットフィックスは、ネイティブ変換プロセスでクラッシュが発生したことにより、PostScript （.ps）、.eps、および.prn ファイルをPDFに変換する際のPDF Generator エラーを解決します。</li>
+        <li><strong>FORMS-25674:</strong>このホットフィックスは、エージェント UIでインタラクティブ通信を開くと、レターの内容ではなく空白ページが表示される問題を解決します。</li>
+        <li><strong>FORMS-25563:</strong>このホットフィックスは、インタラクティブ通信の下書き文字が読み込み中にスタックしたままになったり、印刷プレビューを保存または開いた後にスペースが見つからず、不要な「x」文字が表示されたりする問題を解決します。</li>
+      </ul>
+      <p>この修正プログラムは、複数のセキュリティ脆弱性を修正します。 修正の詳細については、Adobe セキュリティ情報を参照してください。</p>
+      <p>該当するAdobe セキュリティ情報へのリンクが使用可能な場合は追加されます。</p>
+    </td>
   </tr>
   <tr>
     <td>
@@ -73,7 +99,7 @@ ht-degree: 13%
     <ol>
     <li><code>http://&lt;host&gt;:&lt;port&gt;/lc/system/console/bundles</code>でOSGi コンソールを開きます。</li>
     <li>「<strong> インストール/アップデート </strong>」をクリックします。</li>
-    <li>「<strong> バンドルを開始</strong>」と「<strong> パッケージを更新</strong>」チェックボックスを選択します。</li>
+    <li><strong>開始バンドル </strong>と<strong> パッケージを更新</strong> チェックボックスをSelectします。</li>
     <li>「<strong> ファイルを選択</strong>」をクリックし、ダウンロードしたバンドルをアップロードします。</li>
     <li>ログが解決し、バンドルが<strong> アクティブ </strong>と表示されるまで待ちます。</li>
     </ol>
@@ -122,6 +148,8 @@ ht-degree: 13%
 </table>
 
 ## OSGi ホットフィックスのダウンロードとインストール {#download-install-hotfix}
+
+この手順は、OSGi ホットフィックスに適用されます。 上記のSP3 JEE ホットフィックスのインストール手順ではありません。
 
 ホットフィックスをダウンロードしてインストールするには、次の手順を実行します。
 
