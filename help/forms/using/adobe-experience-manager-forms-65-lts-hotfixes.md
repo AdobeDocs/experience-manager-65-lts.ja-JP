@@ -21,9 +21,9 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 4567a05a92313308b8277329e8dd89e99bc96ff0
+source-git-commit: 6a7f5a315c4fd9951376b7b777b22a7e18d892f5
 workflow-type: tm+mt
-source-wordcount: '1520'
+source-wordcount: '1503'
 ht-degree: 10%
 ---
 # Adobe Experience Manager Forms 6.5 LTSのホットフィックス{#aem-form-hotfix}
@@ -31,11 +31,9 @@ ht-degree: 10%
 この記事では、既知の問題に対処し、システムの安定性を向上させ、AEM Forms 6.5 LTSの全体的なパフォーマンスを向上させるために実装された重要な修正を紹介します。
 
 
-この記事は、AEM Forms 6.5 LTSに適用されます。 AEM 6.5 （LTS以外）のデプロイメントについては、[Adobe Experience Manager Forms ホットフィックス &#x200B;](https://experienceleague.adobe.com/ja/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)を参照してください。
+この記事は、AEM Forms 6.5 LTSに適用されます。 AEM 6.5 （LTS以外）のデプロイメントについては、[Adobe Experience Manager Forms ホットフィックス ](https://experienceleague.adobe.com/en/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)を参照してください。
 
 >[!NOTE]
->
-> 次の累積ホットフィックスガイダンスは、AEM Forms 6.5 LTS サービスパック 2 JEE ホットフィックスに適用されます。
 >
 > ホットフィックスは累積的に設計されており、以前のすべての修正が含まれます。 最新のホットフィックスをリリースに適用すると、最新の問題に対処するだけでなく、以前のすべてのバグ修正と機能強化も組み込まれます。
 
