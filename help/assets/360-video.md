@@ -54,7 +54,7 @@ Dynamic Media - Scene7 モードには、360 度ビデオアセット配信の�
 
 Adobe Premiere Proを使用して、360/VR フッテージを表示および編集できます。 例えば、ロゴ、テキスト、エフェクト、またはトランジションを追加できます。
 
-[360/VR ビデオの編集](https://helpx.adobe.com/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)を参照してください。
+[360/VR ビデオの編集](https://helpx.adobe.com/jp/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)を参照してください。
 
 ## 360 ビデオビューアで使用するアセットのアップロード {#uploading-assets-for-use-with-the-video-viewer}
 
