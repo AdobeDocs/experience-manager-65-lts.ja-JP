@@ -21,35 +21,35 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 82ce00b2fc8e8cb0acef68aa1485e91e2936f018
 workflow-type: tm+mt
-source-wordcount: '546'
-ht-degree: 91%
+source-wordcount: '547'
+ht-degree: 60%
 ---
 # AEM 6.5 LTS に関するよくある質問（FAQ） {#faq}
 
 このページは、AEM 6.5 LTS に関するよくある質問への回答を目的としています。
 
-## アドビが AEM の 6.5 LTS をリリースしたのはなぜですか？
+## AEM 6.5 LTS リリースの目的
 
-アドビでは、提供するアプリケーションのセキュリティと安定性に引き続き全力で取り組んでいます。 AEM 6.5 長期サポートは、AEM 6.5 の今後のアップデートの基盤となります。 特に、AEM 6.5 LTS には、Oracle Java 17 および Java 21 のサポートが含まれており、AEM の新機能とイノベーションを受け取る AEM 分岐となります。
+Adobeは、提供するアプリケーションのセキュリティと安定性を重視しています。 AEM 6.5長期サポート（LTS）は、AEM 6.5の今後のアップデートの基礎を提供します。 注目すべきは、AEM 6.5 LTSにはOracle Java 17とJava 21のサポートが含まれており、AEMの新しい機能とイノベーションを受け取るAEM ブランチです。
 
-## オンプレミスのお客様は、AEM 6.5 LTS にアップグレードしないとどうなりますか？
+## オンプレミスのお客様で、AEM 6.5 LTSにアップグレードしない場合はどうなりますか？
 
-AEM 6.5 LTS には、Oracle Java 17 および Java 21 のサポートを含む、重要なセキュリティと安定性のアップデートが含まれています。 組織は6.5 LTSへのアップグレードを計画することをお勧めします。 Adobeは、2027年2月28日まで引き続きAEM 6.5をサポートします。 詳細については、[&#x200B; ロードマップ &#x200B;](https://experienceleague.adobe.com/ja/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)を確認してください。
+AEM 6.5 LTSには、Oracle Java 17およびJava 21のサポートを含む、重要なセキュリティと安定性のアップデートが含まれています。 組織は6.5 LTSへのアップグレードを計画することをお勧めします。 Adobeでは、2027年2月28日まで引き続きAEM 6.5をサポートしています。 詳しくは、[&#x200B; ロードマップ &#x200B;](https://experienceleague.adobe.com/ja/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)を参照してください。
 
-## AEM 6.5 LTS にアップグレードすると、既存のカスタマイズや統合は影響を受けますか？
+## AEM 6.5 LTSにアップグレードした場合、既存のカスタマイズと統合は影響を受けますか？
 
 AEM 6.5 LTS は、後方互換性を維持することを目的としていますが、一部の従来の機能とアーティファクトは削除されています。
 [リリースノート](/help/release-notes/release-notes.md#deprecated-and-removed-features)を確認し、[AEM アナライザーツール](/help/sites-deploying/aem-analyzer.md)を使用して、カスタマイズと統合に対する影響を評価することが重要です。
 
-## AEM 6.5 LTS にスムーズに移行するにはどうすればよいですか？
+## AEM 6.5 LTSへの移行を成功させるにはどうすればよいですか？
 
-スムーズな移行を行うには、次の操作をお勧めします。
+移行を成功させるには、次の操作をお勧めします。
 
 * [リリースノート](/help/release-notes/release-notes.md)とドキュメントを徹底的に確認します。
 * [AEM アナライザーツール](/help/sites-deploying/aem-analyzer.md)を使用して、アップグレードの複雑さを評価します。
-* アップグレードプロセスに十分な時間とリソースを計画して割り当てます。
+* アップグレードプロセスに向けて、十分な時間とリソースを計画し、割り当てます。
 * ガイダンスとサポートを取得するために、アドビのサポートおよびイネーブルメントセッションに参加します。
 
 ## AEM 6.5 LTS サービスパックとは何ですか？
@@ -64,6 +64,6 @@ AEM 6.5 LTS サービスパックとは、初回リリース以降に AEM 6.5 LT
 
 いいえ、AEM 6.5 LTS から AEM 6.5 LTS サービスパックにアップグレードするためにコードを変更する必要はありません。 ただし、サービスパックを実稼動インスタンスに適用する前に、[リリースノート](/help/release-notes/release-notes.md)を確認し、ステージング環境でカスタマイズと統合をテストすることを常にお勧めします。
 
-## 新しい AEM 6.5 LTS 設定で最初から開始する必要がありますが、AEM 6.5 LTS サービスパックから直接開始できますか？
+## AEM 6.5 LTSの新しい設定を作成する場合、AEM 6.5 LTS サービスパックから直接開始できますか？
 
-はい、AEM 6.5 LTS GA ビルドを設定せずに、新しい AEM 6.5 LTS サービスパックを直接設定できます。 詳しくは、[リリースノート](/help/release-notes/release-notes.md)と[カスタムスタンドアロンインストール](/help/sites-deploying/custom-standalone-install.md)の節を参照することをお勧めします。
+はい。AEM 6.5 LTS GA ビルドを設定せずに、新しいAEM 6.5 LTS サービスパックを直接設定できます。 詳しくは、[リリースノート](/help/release-notes/release-notes.md)と[カスタムスタンドアロンインストール](/help/sites-deploying/custom-standalone-install.md)の節を参照することをお勧めします。
