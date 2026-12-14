@@ -70,7 +70,7 @@ Dynamic Media は、次の 3D ファイル形式をサポートしています�
 
 Dynamic Mediaで3D アセットを操作する前に、Experience Manager管理者がDynamic Media Scene7 モードでDynamic Media Cloud Servicesを有効にして設定していることを確認します。
 
-Dynamic Media—Scene7 モードの設定の[Dynamic Media Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)および[Dynamic Media—Scene7 モードのトラブルシューティング ](/help/assets/troubleshoot-dms7.md)を参照してください。
+Dynamic Media—Scene7 モードの設定の[Dynamic Media Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)および[Dynamic Media—Scene7 モードのトラブルシューティング &#x200B;](/help/assets/troubleshoot-dms7.md)を参照してください。
 
 1. **3D アセットのアップロード**
 
@@ -207,7 +207,7 @@ Dynamic Media には、web ページ上で 3D モデルのインタラクティ�
 
 Experience Manager を web コンテンツ管理システムとして使用している場合は、3D メディアコンポーネントを使用して web ページに 3D アセットを追加できます。
 
-[ ページにDynamic Media Assetsを追加する](/help/assets/adding-dynamic-media-assets-to-pages.md)も参照してください。
+[&#x200B; ページにDynamic Media Assetsを追加する](/help/assets/adding-dynamic-media-assets-to-pages.md)も参照してください。
 
 **Web ページに 3D メディアコンポーネントを追加するには：**
 
