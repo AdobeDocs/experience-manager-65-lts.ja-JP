@@ -139,4 +139,4 @@ jpegSizeは便利なパラメーターです。 画像が特定のサイズを�
 
 * URLを使用して、さまざまなパラメーターをリアルタイムで直接テストできます。
 * ベストプラクティスとしては、Dynamic Media 画像サービングコマンドを画像プリセット内にまとめることができます。 画像プリセットは、`$thumb_low$`や`&product_high$`などのカスタムプリセット名を持つURL コマンドマクロのセットです。 URL パス内にカスタムプリセット名を指定すると、これらのプリセットが呼び出されます。 この機能によって、Web サイトでの様々な画像使用パターンに応じたコマンドと画質設定を管理でき、URL の全体的な長さを短縮することができます。
-* Experience Managerでは、取り込み時にシャープを適用するなど、画質を調整する高度な方法も用意されています。 レンダリング結果を調整および最適化するオプションがある高度なユースケースについては、[Adobe Professional Services](https://business.adobe.com/customers/consulting-services/main.html) を参照してカスタマイズされたインサイトやベストプラクティスに役立ててください。
+* Experience Managerでは、取り込み時にシャープを適用するなど、画質を調整する高度な方法も用意されています。 レンダリング結果を調整および最適化するオプションがある高度なユースケースについては、[Adobe Professional Services](https://business.adobe.com/jp/customers/consulting-services/main.html) を参照してカスタマイズされたインサイトやベストプラクティスに役立ててください。
