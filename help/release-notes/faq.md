@@ -36,7 +36,7 @@ Adobeは、提供するアプリケーションのセキュリティと安定性
 
 ## オンプレミスのお客様で、AEM 6.5 LTSにアップグレードしない場合はどうなりますか？
 
-AEM 6.5 LTSには、Oracle Java 17およびJava 21のサポートを含む、重要なセキュリティと安定性のアップデートが含まれています。 組織は6.5 LTSへのアップグレードを計画することをお勧めします。 Adobeでは、2027年2月28日まで引き続きAEM 6.5をサポートしています。 詳しくは、[&#x200B; ロードマップ &#x200B;](https://experienceleague.adobe.com/en/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)を参照してください。
+AEM 6.5 LTSには、Oracle Java 17およびJava 21のサポートを含む、重要なセキュリティと安定性のアップデートが含まれています。 組織は6.5 LTSへのアップグレードを計画することをお勧めします。 Adobeでは、2027年2月28日まで引き続きAEM 6.5をサポートしています。 詳しくは、[&#x200B; ロードマップ &#x200B;](https://experienceleague.adobe.com/ja/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)を参照してください。
 
 ## AEM 6.5 LTSにアップグレードした場合、既存のカスタマイズと統合は影響を受けますか？
 
