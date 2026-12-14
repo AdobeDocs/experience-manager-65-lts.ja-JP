@@ -19,10 +19,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 9726b407559b16ed5babb52a385423a8037e773e
 workflow-type: tm+mt
-source-wordcount: '226'
-ht-degree: 87%
+source-wordcount: '227'
+ht-degree: 77%
 ---
 # タイムラインのアクティビティストリーム {#activity-stream-in-timeline}
 
@@ -39,7 +39,7 @@ ht-degree: 87%
 * 非承認
 * 移動
 
-タイムラインに表示されるアクティビティログは、ログファイルが格納されている CRX の `/var/audit/com.day.cq.dam/content/dam` から取得されます。 さらに、新しいアセットがアップロードされたり、既存のアセットが[Experience Manager Asset Link](https://helpx.adobe.com/jp/enterprise/admin-guide.html/enterprise/using/manage-assets-using-adobe-asset-link.ug.html)または[Adobe デスクトップアプリ &#x200B;](https://experienceleague.adobe.com/docs/experience-manager-desktop-app/using/release-notes.html?lang=ja)を介して[!DNL Experience Manager]に変更およびチェックインされたりすると、タイムラインアクティビティがログに記録されます。
+タイムラインに表示されるアクティビティログは、ログファイルが保存されているAdobe CRXの場所`/var/audit/com.day.cq.dam/content/dam`から取得されます。 さらに、新しいアセットがアップロードされたり、既存のアセットが[Experience Manager Asset Link](https://helpx.adobe.com/jp/enterprise/admin-guide.html/enterprise/using/manage-assets-using-adobe-asset-link.ug.html)または[Adobe デスクトップアプリ ](https://experienceleague.adobe.com/docs/experience-manager-desktop-app/using/release-notes.html?lang=ja)を介して[!DNL Experience Manager]に変更およびチェックインされたりすると、タイムラインアクティビティがログに記録されます。
 
 >[!NOTE]
 >

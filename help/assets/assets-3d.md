@@ -24,10 +24,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: cb91d24c8751611a089f6624379a50c555914f61
 workflow-type: tm+mt
-source-wordcount: '2419'
-ht-degree: 98%
+source-wordcount: '2410'
+ht-degree: 84%
 ---
 # Dynamic Media での 3D アセットの使用 {#working-with-three-d-assets-dm}
 
@@ -58,19 +58,19 @@ Dynamic Media は、次の 3D ファイル形式をサポートしています�
 
 >[!NOTE]
 >
->アセットの詳細ページの 3D メディア WCM コンポーネントと 3D プレビューは、最新バージョンの Chrome（97.x）と互換性がありません。 3D アセットを操作するには、代わりに Firefox または Safari を使用するか、以前のバージョンの Chrome（96.x）を使用します。
+>アセットの詳細ページの3D Media WCM コンポーネントと3D プレビューは、最新バージョンのChrome（97.x）と互換性がありません。 3D アセットを操作するには、代わりに Firefox または Safari を使用するか、以前のバージョンの Chrome（96.x）を使用します。
 
 ## クイックスタート：Dynamic Media 内の 3D アセット {#quick-start-three-d}
 
-次のワークフローの手順説明は、Dynamic Media - Scene7 モードの 3D アセットをすぐに使い始めることを目的としたものです。
+次の手順を踏んだワークフローの説明は、Dynamic Media - Scene7 モードで3D アセットを操作する際に役立つように設計されています。
 
 >[!IMPORTANT]
 >
 >3D アセットは、Dynamic Media - ハイブリッドモードではサポートされていません。
 
-Dynamic Media の 3D アセットを操作する前に、Experience Manager の管理者が既に Dynamic Media - Scene7 モードで Dynamic Media クラウドサービスを有効にして設定を完了していることを確認してください。
+Dynamic Mediaで3D アセットを操作する前に、Experience Manager管理者がDynamic Media Scene7 モードでDynamic Media Cloud Servicesを有効にして設定していることを確認します。
 
-「Dynamic Media - Scene7 モードの設定」の [Dynamic Media クラウドサービスの設定](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)および [Dynamic Media - Scene7 モードのトラブルシューティング](/help/assets/troubleshoot-dms7.md)を参照してください。
+Dynamic Media—Scene7 モードの設定の[Dynamic Media Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)および[Dynamic Media—Scene7 モードのトラブルシューティング ](/help/assets/troubleshoot-dms7.md)を参照してください。
 
 1. **3D アセットのアップロード**
 
@@ -87,7 +87,7 @@ Dynamic Media の 3D アセットを操作する前に、Experience Manager の�
 
    * 3D アセットの表示
 
-     * [3D アセットの表示とインタラクション](#viewing-three-d-assets)
+     * [3D アセットの表示と操作](#viewing-three-d-assets)。
      * [ディメンショナルビューアプリセットの管理](/help/assets/managing-viewer-presets.md).
 
    * 3D アセットメタデータの操作
@@ -104,19 +104,19 @@ Dynamic Media の 3D アセットを操作する前に、Experience Manager の�
 
 この節では、3D アセットの表示および操作を行う 2 つの方法として、アセットの詳細ページ内から行う方法と、Experience Manager Sites の 3D メディアコンポーネント内から行う方法を説明します。
 
-このインタラクティブ 3D ビューアには、3D アセットをオービット、ズームおよびパンできる、インタラクティブなカメラコントロールのコレクションが含まれます。
+インタラクティブ 3D ビューアには、3D アセットのオービット、ズーム、パンを可能にするインタラクティブなカメラコントロールのコレクションが含まれています。
 
-アセットの詳細ページビューで 3D アセットを開くのにかかる時間は、いくつかの要因に依存します。 要因には以下のものが含まれます。
+アセットの詳細ページビューで 3D アセットを開くのにかかる時間は、いくつかの要因に依存します。 具体的には以下の要素が挙げられる。
 
 * サーバーの帯域幅
-* サーバーの待ち時間
+* サーバーに遅延が発生しました。
 * 画像の複雑さ
 
-さらに、カメラをインタラクティブに操作する際に、ワークステーション、ノートパソコン、モバイルタッチデバイスなどのクライアントコンピューターの性能を考慮することも重要です。 グラフィック性能に優れ、ある程度パワフルなシステムなら、インタラクティブな 3D 表示をよりスムーズで満足なものにすることができます。
+さらに、ワークステーション、ラップトップ、モバイルタッチデバイスなどのクライアントコンピューターの機能も、カメラをインタラクティブに操作する際に考慮すべき重要な要素です。 優れたグラフィック機能を備えた合理的に強力なシステムは、インタラクティブな3D視聴体験をより効率的かつ効果的にすることができます。
 
 >[!TIP]
 >
->ディメンショナルビューアプリセットをビューアプリセットエディターで開いて、3D ファイルをアップロードせずに 3D アセット内を移動する練習ができます。 ディメンショナルビューアプリセットには、操作できるビルトインの 3D アセットがあります。
+>最初に3D ファイルをアップロードせずに3D アセットの操作を練習するには、ビューアプリセットエディターでディメンションビューアプリセットを開きます。 ディメンショナルビューアプリセットには、操作できるビルトインの 3D アセットがあります。
 >
 >詳しくは、[ビューアプリセットの管理](/help/assets/managing-viewer-presets.md)を参照してください。
 
@@ -207,16 +207,16 @@ Dynamic Media には、web ページ上で 3D モデルのインタラクティ�
 
 Experience Manager を web コンテンツ管理システムとして使用している場合は、3D メディアコンポーネントを使用して web ページに 3D アセットを追加できます。
 
-[ページへの Dynamic Media アセットの追加](/help/assets/adding-dynamic-media-assets-to-pages.md)も参照してください。
+[ ページにDynamic Media Assetsを追加する](/help/assets/adding-dynamic-media-assets-to-pages.md)も参照してください。
 
 **Web ページに 3D メディアコンポーネントを追加するには：**
 
 1. Experience Manager Sites を開き、Dynamic Media 3D メディアコンポーネントを追加する web ページを選択します。
-1. 「**[!UICONTROL 編集]**」（鉛筆）アイコンを選択すると、ページエディターでページを開くことができます。 ページの右上付近で&#x200B;**[!UICONTROL 編集]**&#x200B;モードが選択されていることを確認します。
+1. 「**[!UICONTROL 編集]**」（鉛筆）アイコンを選択すると、ページエディターでページを開くことができます。 ページの右上付近で&#x200B;**[!UICONTROL 編集]** モードが選択されていることを確認してください。
 
    ![3d-media-component-add](/help/assets/assets-dm/3d-media-component-edit.png)
 
-1. ツールバーで、サイドパネルアイコンを選択して、パネルの表示を切り替えるか、表示します。
+1. ツールバーで、サイドパネルアイコンを選択して、パネルの表示を切り替えるか有効にします。
 
 1. サイドパネルで、プラス記号アイコンを選択し、**[!UICONTROL コンポーネント]**&#x200B;リストを開きます。
 
@@ -262,7 +262,7 @@ web ページに 3D メディアコンポーネントを追加した後、3D ア
 
 ## 静的 Dynamic Media 3D アセットの公開 {#publishing-three-d-assets}
 
-Dynamic Media では、Dynamic Media で&#x200B;*静的コンテンツ*&#x200B;としてサポートされる様々な 3D ファイル形式を使用できます。 静的コンテンツとは、3D アセットをアップロードして公開することはできるものの、3D アセットに関連付けられた&#x200B;*変数イメージング*&#x200B;や画像の再調整はサポートされていないことを意味します。 これは、Dynamic Media Imaging サーバーが 3D 形式を認識しないためです。 したがって、Dynamic Media で 3D アセットを公開すると、すぐに使用できる URL をコピーできます。 3D アセットの URL は、通常の Dynamic Media の URL 構造に従います。 ただし、Dynamic Media 内の従来の画像アセットとは異なり、アセットの URL 内のパラメーターは編集できません。
+Dynamic Media では、Dynamic Media で&#x200B;*静的コンテンツ*&#x200B;としてサポートされる様々な 3D ファイル形式を使用できます。 静的コンテンツとは、3D アセットをアップロードして公開できることを意味しますが、3D アセットに関連付けられている&#x200B;*variable imaging*&#x200B;または画像再編集はサポートされていません。 その理由は、Dynamic Media Imaging Serverが3D形式を認識しないからです。 したがって、Dynamic Media で 3D アセットを公開すると、すぐに使用できる URL をコピーできます。 3D アセットの URL は、通常の Dynamic Media の URL 構造に従います。 ただし、Dynamic Media 内の従来の画像アセットとは異なり、アセットの URL 内のパラメーターは編集できません。
 
 [静的アセットの URL の取得](/help/assets/linking-urls-to-yourwebapplication.md#obtaining-a-url-for-a-static-asset) も参照してください。
 
@@ -270,7 +270,7 @@ Dynamic Media では、Dynamic Media で&#x200B;*静的コンテンツ*&#x200B;�
 
 Experience Manager を WCM として使用している場合は、この公開方法を使用して、Dynamic Media 3D アセットを web ページに直接追加します。
 
-[Dynamic Media アセットの公開](publishing-dynamicmedia-assets.md) も参照してください。
+[Dynamic Media Assetsの公開](publishing-dynamicmedia-assets.md)も参照してください。
 
 [ページの公開](/help/sites-authoring/publishing-pages.md) も参照してください。
 
@@ -293,7 +293,7 @@ Experience Manager を WCM として使用している場合は、この公開�
 
    ![3d-asset-url](/help/assets/assets-dm/3d-asset-url.png)
 
-1. 「**[!UICONTROL URL]**」を選択すると、3D アセットのダイレクト実稼動 URL を表示できます。この URL は、コピーして web ページで使用できます。
+1. Select **[!UICONTROL URL]**&#x200B;を使用すると、3D アセットのダイレクト制作URLを表示できます。このURLは、web ページでコピーして使用できます。
 
 ### ディメンショナルビューアを使用した、Dynamic Media 3D アセットの代替の公開方法 {#alternate-publish-methods}
 

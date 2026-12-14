@@ -24,10 +24,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8f38dabfdc3c644afe8d445d9179addb557d3595
 workflow-type: tm+mt
-source-wordcount: '666'
-ht-degree: 98%
+source-wordcount: '663'
+ht-degree: 96%
 ---
 # [!DNL Dynamic Media] でのアクセシビリティ {#working-with-three-d-assets-dm}
 
@@ -64,7 +64,7 @@ ht-degree: 98%
 
 ## [!DNL Dynamic Media]ビューアでのキーボードアクセシビリティのサポート {#keyboard-accessibility-for-dm-viewers}
 
-標準で用意されているすべての[!DNL Dynamic Media]ビューアコンポーネントでは、顧客向けのキーボードアクセシビリティをサポートしています。
+すべての標準[!DNL Dynamic Media] ビューアコンポーネントは、お客様のキーボードアクセシビリティをサポートしています。
 
 詳しくは、『Dynamic Media ビューアリファレンスガイド』の[キーボードのアクセシビリティとナビゲーション](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/library/c-keyboard-accessibility.html?lang=ja)を参照してください。
 
@@ -81,5 +81,5 @@ Dynamic Media では、クローズドキャプションを使用したビデオ
 
 >[!MORELIKETHIS]
 >
->* [アドビソリューションのアクセシビリティ](https://www.adobe.com/jp/accessibility.html)
->* [&#x200B; [!DNL Experience Manager Assets]](/help/assets/accessibility.md)でのアクセシビリティ
+>* [アドビソリューションのアクセシビリティ](https://www.adobe.com/accessibility.html)
+>* [ [!DNL Experience Manager Assets]](/help/assets/accessibility.md)でのアクセシビリティ
