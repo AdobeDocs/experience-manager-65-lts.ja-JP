@@ -22,10 +22,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 9838097ade4eecd06a48f6ab318cc4ad1771c33d
 workflow-type: tm+mt
-source-wordcount: '2530'
-ht-degree: 84%
+source-wordcount: '2525'
+ht-degree: 74%
 ---
 # Dynamic Media の一般設定
 
@@ -33,42 +33,42 @@ ht-degree: 84%
 
 * Scene7 モードで Dynamic Media を実行している。 詳しくは、 [Scene7 モードの Dynamic Media の有効化](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)を参照してください。
 * *既存の* **[!UICONTROL Dynamic Media設定]** （**[!UICONTROL Cloud Services]**&#x200B;内）があります。 [Cloud Services での Dynamic Media 設定の作成](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)を参照してください。
-* 自身が管理者権限を持つ Experience Manager システム管理者である。
+* 管理者権限を持つExperience Manager システム管理者です。
 
-Dynamic Media の一般設定は、経験豊富な web サイト開発者やプログラマーが使用することを目的としています。 Adobe Dynamic Mediaでは、これらの公開設定を変更するユーザーに、Adobe Experience Manager 上の Dynamic Media と基本的な画像技術に精通することをお勧めします。
+Dynamic Mediaの一般設定は、経験豊富なweb サイト開発者やプログラミングチームによる使用を目的としています。 Adobe Dynamic Mediaでは、これらの公開設定を変更するユーザーに、Adobe Experience Manager 上の Dynamic Media と基本的な画像技術に精通することをお勧めします。
 
-アカウントの作成時に、会社に割り当てられているサーバーが Adobe Dynamic Media によって自動的に提供されます。 これらのサーバーは、web サイトとアプリケーションの URL 文字列を生成するのに使用されます。 これらの URL 呼び出しは、アカウントに固有です。
+アカウントの作成時に、会社に割り当てられているサーバーが Adobe Dynamic Media によって自動的に提供されます。 これらのサーバーは、web サイトとアプリケーションのURL文字列を作成するために使用されます。 これらの URL 呼び出しは、アカウントに固有です。
 
-Dynamic Media の公開設定ページでは、Adobe Dynamic Media サーバーから web サイトやアプリケーションにアセットを配信する方法を決定するデフォルト設定を指定します。 設定が指定されていない場合、Adobe Dynamic Media サーバーは、Dynamic Media 公開設定ページで設定されたデフォルト設定に従ってアセットを配信します。
+Dynamic Media公開設定ページでは、Adobe Dynamic Media サーバーからWeb サイトまたはアプリケーションへのアセットの配信方法を決定するデフォルト設定を設定します。 設定が指定されていない場合、Adobe Dynamic Media サーバーは、Dynamic Media公開設定ページで設定されたデフォルト設定に従ってアセットを配信します。
 
-その他のオプションの設定タスクについては、[オプション - Dynamic Media のセットアップと設定 - Scene7 モードの設定](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)も参照してください。
+オプションの設定タスクについて詳しくは、[ オプション - Dynamic Mediaのセットアップと設定 – Scene7 モード設定](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)も参照してください。
 
 >[!NOTE]
 >
->Adobe Experience Manager で Dynamic Media Classic から Dynamic Media にアップグレードしますか？ Dynamic Media の一般設定ページおよび[公開設定](/help/assets/dm-publish-settings.md)ページには、Dynamic Media Classic アカウントから取得した値が事前に入力されています。 例外は、一般設定ページの&#x200B;**[!UICONTROL デフォルトのアップロードオプション]**&#x200B;領域にリストされているすべての値です。 これらの値はすでに Experience Manager に存在します。 そのため、Experience Manager ユーザーインターフェイスを介して 5 つのタブのいずれかで&#x200B;**[!UICONTROL デフォルトのアップロードオプション]**&#x200B;で行った変更は、Dynamic Media Classic ではなく Dynamic Media に反映されます。 一般設定ページと[公開設定](/help/assets/dm-publish-settings.md)ページの他のすべての設定と値は、Experience Manager の Dynamic Media Classic と Dynamic Media の間で維持されます。
+>Dynamic Media Classic から Adobe Experience Manager の Dynamic Media にアップグレードしますか？ Dynamic Media の一般設定ページおよび[公開設定](/help/assets/dm-publish-settings.md)ページには、Dynamic Media Classic アカウントから取得した値が事前に入力されています。 例外は、一般設定ページの&#x200B;**[!UICONTROL デフォルトのアップロードオプション]**&#x200B;領域にリストされているすべての値です。 これらの値はすでに Experience Manager に存在します。 そのため、5つのExperience Manager ユーザーインターフェイスタブの&#x200B;**[!UICONTROL デフォルトのアップロードオプション]**&#x200B;で行った変更は、Dynamic Media ClassicではなくDynamic Mediaに反映されます。 一般設定ページと[公開設定](/help/assets/dm-publish-settings.md)ページの他のすべての設定と値は、Experience Manager の Dynamic Media Classic と Dynamic Media の間で維持されます。
 
 **Dynamic Media の一般設定を指定するには：**
 
 1. Experience Manager 作成者モードで、Experience Manager ロゴを選択して、グローバルナビゲーションコンソールにアクセスします。
 1. 左側のパネルで「ツール」アイコンを選択し、**[!UICONTROL アセット]**／**[!UICONTROL Dynamic Media 一般設定]**&#x200B;に移動してください。
-1. サーバーページで、**[!UICONTROL 公開先サーバー名]**&#x200B;と&#x200B;**[!UICONTROL 公開元サーバー名]**&#x200B;を設定し、5 つのタブを使用して、画像編集のデフォルトのアップロードオプション、および Postscript ファイル、Photoshop ファイル、PDF ファイル、Illustrator ファイルのデフォルトのアップロードオプションを構成します。
+1. サーバーページで、**[!UICONTROL Published Server Name]**&#x200B;と&#x200B;**[!UICONTROL Origin Server Name]**&#x200B;を設定し、5つのタブを使用して、Image EditingおよびPostscript、Adobe Photoshop、PDF、Adobe Illustrator ファイルのデフォルトのアップロードオプションを設定します。
 
    * [サーバー](#server-general-setting)
    * [アプリケーションへのアップロード](#upload-to-application)
    * 「[画像編集](#image-editing-tab)」タブ
    * 「[PostScript](#postscript-tab)」タブ
-   * 「[Photoshop](#photoshop-tab)」タブ
+   * [Adobe Photoshop](#photoshop-tab) タブ
    * 「[PDF](#pdf-tab)」タブ
-   * 「[Illustrator](#illustrator-tab)」タブ
+   * [Adobe Illustrator](#illustrator-tab) タブ
 
    ![Dynamic Mediaの一般設定ページ](/help/assets/assets-dm/dm-general-settings.png)
-   *Dynamic Media の一般設定ページ（**[!UICONTROL 画像編集]**&#x200B;タブが選択済み）*<br><br>
+   *Dynamic Media の一般設定ページ（**[!UICONTROL 画像編集]**タブが選択済み）*<br><br>
 
 1. 作業が完了したら、ページの右上隅付近にある「**[!UICONTROL 保存]**」を選択してください。
 
 ## サーバー {#server-general-setting}
 
-アカウントの作成時に、会社に割り当てられているサーバーが Adobe Dynamic Media によって自動的に提供されます。 これらのサーバーは、web サイトとアプリケーションの URL 文字列を生成するのに使用されます。 これらの URL 呼び出しは、アカウントに固有です。
+アカウントの作成時に、会社に割り当てられているサーバーが Adobe Dynamic Media によって自動的に提供されます。 これらのサーバーは、web サイトとアプリケーションのURL文字列を作成するために使用されます。 これらの URL 呼び出しは、アカウントに固有です。
 
 | オプション | 説明 |
 | --- | --- |
@@ -79,7 +79,7 @@ Dynamic Media の公開設定ページでは、Adobe Dynamic Media サーバー�
 
 * **[!UICONTROL 画像を上書き]**
 
-  Adobe Dynamic Media は、2 つのファイルが同じ名前を持つことを許可しません。 各項目の Adobe Dynamic Media ID（画像名からファイル名拡張子を取り除いた部分）は一意である必要があります。 このルールのため、**[!UICONTROL アプリケーションにアップロード]**&#x200B;は上書き機能があります。 このオプションの正確な効果は、選択した「画像を上書き」オプションによって異なります。 これらのオプションは、置き換え画像のアップロード方法、つまり元の画像を置き換えるか、重複画像にするかを指定します。 重複する画像の名前は `-1` に変更されます。 例：`chair.tif` の名前は `chair-1.tif` に変更されます。 これらのオプションは、元の画像とは別のフォルダーにアップロードされる画像や、元の画像と異なるファイル名拡張子（JPG、TIF、PNG など）を持つアセットに影響を与えます。
+  Adobe Dynamic Media は、2 つのファイルが同じ名前を持つことを許可しません。 各項目の Adobe Dynamic Media ID（画像名からファイル名拡張子を取り除いた部分）は一意である必要があります。 このルールのため、**[!UICONTROL アプリケーションにアップロード]**&#x200B;には上書きオプションが含まれています。 このオプションの正確な効果は、選択した「画像を上書き」オプションによって異なります。 これらのオプションは、置き換え画像のアップロード方法、つまり元の画像を置き換えるか、重複画像にするかを指定します。 重複する画像の名前は `-1` に変更されます。 例：`chair.tif` の名前は `chair-1.tif` に変更されます。 これらのオプションは、元の画像とは別のフォルダーにアップロードされる画像や、元の画像と異なるファイル名拡張子（JPG、TIF、PNG など）を持つアセットに影響を与えます。
 
   >[!NOTE]
   >
@@ -90,13 +90,13 @@ Dynamic Media の公開設定ページでは、Adobe Dynamic Media サーバー�
   | **[!UICONTROL 現在のフォルダーにあるベース名と拡張子が同じファイルを上書き]** | 新規 Dynamic Media アカウントのみで&#x200B;*デフォルト*。<br>このオプションは最も厳格な置換ルールです。 置き換え画像を元の画像と同じフォルダーにアップロードし、置き換え画像と元の画像のファイル名拡張子が同じになっている必要があります。 これらの要件が満たされない場合は、重複する画像が作成されます。<br>*Experience Manager との一貫性を維持するには、このオプションを選択してください*。 |
   | **[!UICONTROL 現在のフォルダーにあるベース名が同じファイルを拡張子に関わらず上書き]** | 置換画像を元の画像と同じフォルダーにアップロードする必要がありますが、ファイル名の拡張子は元の画像と異なることができます。 例えば、chair.tif は chair.jpg を置き換えます。 |
   | **[!UICONTROL 任意のフォルダーにあるベース名と拡張子が同じファイルを上書き]** | 置換画像のファイル名拡張子が元の画像と同じである必要があります（例えば、chair.jpg は chair.tif ではなく chair.jpg を置き換える必要があります）。 ただし、置換画像を、元の画像と別のフォルダーにアップロードできます。 更新された画像は新しいフォルダーにあり、元の場所のファイルはなくなります。 |
-  | **[!UICONTROL 任意のフォルダーでベース名が同じファイルを拡張子に関わらず上書き]** | このオプションは、最も包括的な置換ルールです。 置換画像を、元の画像と別のフォルダーにアップロードでき、ファイル名拡張子が異なるファイルをアップロードして、元のファイルと置換することができます。 元のファイルが別のフォルダーにある場合、置換画像は、アップロード先の新しいフォルダーに存在します。 |
+  | **[!UICONTROL 任意のフォルダーでベース名が同じファイルを拡張子に関わらず上書き]** | このオプションは、最も包括的な置換ルールです。 置換画像を、元の画像と別のフォルダーにアップロードでき、ファイル名拡張子が異なるファイルをアップロードして、元のファイルを置き換えることができます。 元のファイルが別のフォルダーにある場合、置換画像は、アップロード先の新しいフォルダーに存在します。 |
 
 * **[!UICONTROL 切り抜きを保持]**
 
   既存の手動切り抜き定義の保存を制御します。
 
-  Dynamic Media ビューアリファレンスガイドの [UploadPostJob &#x200B;](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html?lang=ja) および [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html?lang=ja) の `preserveCrop` も参照してください。
+  Dynamic Media ビューアリファレンスガイドの [UploadPostJob ](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html?lang=ja) および [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html?lang=ja) の `preserveCrop` も参照してください。
 
 ## デフォルトのアップロードオプション {#default-upload-options}
 
@@ -104,14 +104,14 @@ Dynamic Media の公開設定ページでは、Adobe Dynamic Media サーバー�
 
 このフィルターを使用すると、ダウンサンプリングされた最終的な画像に対するシャープフィルター効果を微調整できます。 効果の強さ、効果の半径（ピクセル単位）、無視されるコントラストのしきい値を制御するのに役立ちます。
 
-アンシャープマスク効果では、Photoshop のアンシャープマスクフィルターと同じオプションが使用されます。 名前から連想される機能と違い、アンシャープマスクとはシャープニングフィルターのことです。
+アンシャープマスクエフェクトは、Adobe Photoshopのアンシャープマスクフィルターと同じオプションを使用します。 アンシャープマスクはシャープフィルターです。
 
 | アンシャープマスクオプション | 説明 |
 | --- | --- |
 | **[!UICONTROL 量]** | 必須。<br> エッジ ピクセルに適用されるコントラストの量を制御します。<br>この量は、効果の強さと考えることができます。 Adobe Dynamic Media と Adobe Photoshop での「アンシャープマスク」の量の値の主な違いは、Photoshop では量の範囲が 1%～500% である点です。 一方、Adobe Dynamic Mediaでは、値の範囲は `0.0` ～ `5.0` です。 Adobe Dynamic Media の値が 5.0 の場合、Photoshop のほぼ 500％ に相当します。値が 0.9 の場合は 90％ に相当し、以下同様です。 |
 | **[!UICONTROL 半径]** | 必須。<br>効果の半径を制御します。<br>値の範囲は `0`〜`250` です。 効果は画像内のすべてのピクセルに適用され、すべてのピクセルから全方向に放射されます。 半径の単位はピクセルです。 例えば、2000 x 2000 ピクセルの画像と 500 x 500 ピクセルの画像で同様のシャープなエフェクトを得るには、2000 x 2000 ピクセルの画像で 2 ピクセルの半径を設定します。 次に、500 x 500 ピクセルの画像では、半径値を 1 ピクセルに設定します。 ピクセル数の多い画像には大きい値を使用します。 |
 | **[!UICONTROL しきい値]** | 必須。<br>しきい値は、アンシャープマスクフィルターが適用されたときに無視されるコントラストの範囲です。 このエフェクトは、このフィルターの使用中に画像に「ノイズ」が加わるのを防ぐために重要です。 値の範囲は `0`〜`255` で、グレースケール画像の明るさのステップ数です。 `0`=黒、`128`=50% グレー、`255`=白。<br>しきい値`12`を指定すると、肌のトーンの明るさにわずかなバリエーションが無視され、ノイズが加えられるのを防ぐことができますが、まつげと肌の間の部分など、コントラストの強い部分にはエッジ コントラストが加わります。<br>人の顔写真であれば、アンシャープマスクは画像のコントラストが強い部分に作用します。 例えば、まつ毛と肌の境目でコントラストが強く出る部分や、なめらかな肌そのものの部分などです。 なめらかな肌でも、明るさの値はわずかに変化しています。 しきい値を使用しないと、フィルターはこのような肌部分のピクセルのわずかな変化を強調します。 その結果、まつ毛のコントラストが強くなり、シャープさが強調され、ノイズのある望ましくない効果を生み出してしまいます。<br>しきい値は、この問題を解決するために導入されたもので、フィルターに対し、滑らかな肌のようにコントラストが大きく変化しないピクセルを無視するよう指示します。<br>先ほど示したファスナーのグラフィックで、ファスナーの横の生地に注目してください。 しきい値が低すぎてノイズを抑制できなかったので、画像ノイズが発生しています。 |
-| **[!UICONTROL モノクロ]** | 画像の明るさ（強度）をアンシャープマスクする場合に選択します。<br>各カラーコンポーネントを個別にアンシャープマスクする場合は選択解除します。 |
+| **[!UICONTROL モノクロ]** | Selectを使用すると、画像の明るさ（適用度）をアンシャープマスクできます。<br>各カラーコンポーネントを個別にアンシャープマスクする場合は、選択を解除します。 |
 
 [Adobe Dynamic Media および Image Server での画像のシャープニング](/help/assets/assets/sharpening_images.pdf)も参照してください。
 
@@ -130,7 +130,7 @@ PostScript（EPS）画像ファイルのアップロード時に、様々な方�
 | **[!UICONTROL 解像度（ピクセル／インチ）]** | 解像度設定を決定します。 この設定では、ファイル内で 1 インチあたりに表示されるピクセル数を指定します。 |
 | **[!UICONTROL カラースペース]** | ・ **[!UICONTROL 自動的に検出]** - ファイルのカラースペースを保持します。<br>・ **[!UICONTROL RGBとして強制]** - RGBのカラースペースに変換します。<br>・ **[!UICONTROL CMYKとして強制]** - CMYKのカラースペースに変換します。<br>・ **[!UICONTROL グレースケールとして強制]** - グレースケールのカラースペースに変換します。 |
 
-### 「Photoshop」タブ {#photoshop-tab}
+### 「Adobe Photoshop」タブ {#photoshop-tab}
 
 Adobe® Photoshop® ファイルからのテンプレート作成、レイヤーの維持、レイヤーの命名方法の指定、テキストの抽出、テンプレートへの画像のアンカー方法の指定を行うことができます。
 
@@ -154,13 +154,13 @@ Adobe® Photoshop® ファイルからのテンプレート作成、レイヤー
 | **[!UICONTROL 解像度（ピクセル／インチ）]** | 解像度設定を決定します。 この設定により、PDF ファイル内で 1 インチあたりに表示するピクセル数を決定します。 デフォルトは 150 です。 |
 | **[!UICONTROL カラースペース]** | ・ **[!UICONTROL 自動検出]** - PDF ファイルのカラースペースを維持します。<br>・ **[!UICONTROL RGBとして強制]** - RGBのカラースペースに変換します。<br>・ **[!UICONTROL CMYKとして強制]** - CMYK カラースペースに変換します。<br>・ **[!UICONTROL グレースケールとして強制]** - グレースケールのカラースペースに変換します。 |
 
-### 「Illustrator」タブ {#illustrator-tab}
+### 「Adobe Illustrator」タブ {#illustrator-tab}
 
 Adobe Illustrator® ファイルのラスタライズ、透明背景の維持、解像度の選択、カラースペースの選択を行うことができます。
 
 Adobe Dynamic Media で Adobe® Illustrator®（AI）ファイルを使用できます。 Adobe Dynamic Media には、アップロード時にこれらのファイルを設定するためのコマンドが用意されています。
 
-Illustrator（AI）画像ファイルのアップロード時に、様々な方法でファイルをフォーマットできます。 ファイルのラスタライズ、透明背景の維持、解像度の選択、カラースペースの選択ができます。 PostScript ファイルと Illustrator ファイルをフォーマットするためのオプションは、アップロードジョブのオプションボックスの「PostScript」オプションおよび「Illustrator」オプションの下のアップロード画面で利用できます。
+Adobe Illustrator（AI）画像ファイルをアップロードする場合は、様々な方法でフォーマットできます。 ファイルのラスタライズ、透明背景の維持、解像度の選択、カラースペースの選択ができます。 PostScriptおよびAdobe Illustrator ファイルの書式設定オプションは、アップロードジョブオプションボックスのPostScript オプションおよびAdobe Illustrator オプションの下にあるアップロード画面で使用できます。
 
 
 | 「Illustrator」オプション | 説明 |
