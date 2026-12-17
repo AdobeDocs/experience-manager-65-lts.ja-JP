@@ -2,6 +2,7 @@
 title: Image Server 用の Dynamic Media の公開設定
 description: アセットを公開できるように Image Server 用の Dynamic Media の公開設定を行う方法を説明します。 アセットを公開する前にテストすることもできます。
 feature: Image Profiles
+contentOwner: Rick Brough
 role: User, Admin
 mini-toc-levels: 4
 solution: Experience Manager, Experience Manager Assets
@@ -22,28 +23,28 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8f60367d2f7650f348733cf31f25add7e39a6362
 workflow-type: tm+mt
-source-wordcount: '3748'
-ht-degree: 86%
+source-wordcount: '3727'
+ht-degree: 79%
 ---
 # Image Server 用の Dynamic Media の公開設定
 
-「Dynamic Media 公開設定の指定」オプションは、次の条件が満たされている場合にのみ使用できます。
+Dynamic Media公開設定オプションは、次の条件が満たされている場合にのみ使用できます。
 
 * Scene7 モードで Dynamic Media を実行している。 詳しくは、 [Scene7 モードの Dynamic Media の有効化](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)を参照してください。
-* *既存の* **[!UICONTROL Dynamic Media Configuration]** （**[!UICONTROL Cloud Services]**&#x200B;内）がAdobe Experience Managerにあります。 [Cloud Services での Dynamic Media 設定の作成](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)を参照してください。
-* 自身が管理者権限を持つ Experience Manager システム管理者である。
+* Adobe Experience Managerの&#x200B;**[!UICONTROL Cloud Services]**&#x200B;に&#x200B;*既存* **[!UICONTROL Dynamic Media Configuration]**&#x200B;があります。 [Cloud Services での Dynamic Media 設定の作成](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)を参照してください。
+* 管理者権限を持つExperience Manager システム管理者です。
 
-Dynamic Media の公開設定は、経験豊富な web サイト開発者やプログラマーを使用対象としています。 Adobe Dynamic Media では、Adobe Dynamic Media、HTTP プロトコルの標準と規則、基本的な画像技術に精通しているユーザーが、これらの公開設定を変更することをお勧めします。
+Web サイト開発者およびプログラミングプロフェッショナルは、Dynamic Media Publish Setupを使用することを目的としています。 Adobe Dynamic Media では、Adobe Dynamic Media、HTTP プロトコルの標準と規則、基本的な画像技術に精通しているユーザーが、これらの公開設定を変更することをお勧めします。
 
 Dynamic Media の公開設定ページでは、Adobe Dynamic Media サーバーから web サイトやアプリケーションにアセットを配信する方法を決定するデフォルト設定を指定します。 設定が指定されていない場合、Adobe Dynamic Media サーバーは、Dynamic Media 公開設定ページで設定されたデフォルト設定に従ってアセットを配信します。
 
-その他のオプションの設定タスクについては、[オプション - Dynamic Media のセットアップと設定 - Scene7 モードの設定](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)も参照してください。
+追加の設定タスクについては、[&#x200B; オプション - Dynamic Media - Scene7 モード設定](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)の設定と設定も参照してください。
 
 >[!NOTE]
 >
->Adobe Experience Manager で Dynamic Media Classic から Dynamic Media にアップグレードしますか？ Dynamic Media の[一般設定](/help/assets/dm-general-settings.md)ページと公開設定ページには、Dynamic Media Classic アカウントから取得した値が事前に入力されています。 例外は、一般設定ページの&#x200B;**[!UICONTROL デフォルトのアップロードオプション]**&#x200B;領域にリストされているすべての値です。 これらの値はすでに Experience Manager に存在します。 そのため、Experience Manager ユーザーインターフェイスを介して 5 つのタブのいずれかで&#x200B;**[!UICONTROL デフォルトのアップロードオプション]**&#x200B;で行った変更は、Dynamic Media Classic ではなく Dynamic Media に反映されます。 [一般設定](/help/assets/dm-general-settings.md)ページと公開設定ページのその他の設定と値は、Experience Manager の Dynamic Media Classic と Dynamic Media の間で維持されます。
+>Adobe Experience Manager で Dynamic Media Classic から Dynamic Media にアップグレードしますか？ Dynamic Media の[一般設定](/help/assets/dm-general-settings.md)ページと公開設定ページには、Dynamic Media Classic アカウントから取得した値が事前に入力されています。 例外は、一般設定ページの&#x200B;**[!UICONTROL デフォルトのアップロードオプション]**&#x200B;領域にリストされているすべての値です。 これらの値はすでに Experience Manager に存在します。 5つのExperience Manager タブの&#x200B;**[!UICONTROL デフォルトのアップロードオプション]**&#x200B;で行った変更は、Dynamic Media ClassicではなくDynamic Mediaに反映されます。 [一般設定](/help/assets/dm-general-settings.md)ページと公開設定ページのその他の設定と値は、Experience Manager の Dynamic Media Classic と Dynamic Media の間で維持されます。
 
 **Dynamic Media 公開設定の Image Server を設定するには：**
 
@@ -77,7 +78,7 @@ Dynamic Media の公開設定ページでは、Adobe Dynamic Media サーバー�
 
 *テスト画像サービング*&#x200B;が公開コンテキストとして設定されている場合、次のセキュリティ設定を指定できます。
 
-**[!UICONTROL クライアントアドレス]** - 1 つ以上の IP アドレスまたは IP アドレスの範囲を指定できます。 指定した場合、登録されていない IP アドレスのクライアントからは、この画像カタログへの要求が拒否されます。 このルールは、画像の配信とレンダリングされた画像の両方に適用されます。
+**[!UICONTROL クライアントアドレス]** - 1 つ以上の IP アドレスまたは IP アドレスの範囲を指定できます。 指定すると、リストに登録されていないIP アドレスのクライアントから送信されたこの画像カタログへのリクエストは拒否されます。 このルールは、画像の配信とレンダリングされた画像の両方に適用されます。
 
 ![「セキュリティ」タブ&#x200B;](/help/assets/assets-dm/dm-ipallowlist.png)<br>*IP「許可」フィールドを表示する「セキュリティ」タブ。*
 
@@ -99,7 +100,7 @@ Dynamic Media ビューアリファレンスガイドの [RuleSetFile](https://e
 | --- | --- |
 | **[!UICONTROL 返信画像のサイズ制限]** | 必須。<br>新しいDynamic Media アカウントの場合のみ、デフォルトのサイズ制限は、**[!UICONTROL 画像サービング]**&#x200B;と&#x200B;**[!UICONTROL 画像サービング]**&#x200B;の両方について、幅：`3000`と高さ：`3000`に自動的に設定されます。<br> クライアントに返される返信画像の最大幅と高さを指定します。 要求によって返信画像の幅、高さ、またはその両方がこの設定よりも大きくなる場合、サーバーはエラーを返します。<br>Dynamic Media ビューアリファレンスガイドの [MaxPix](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-maxpix) パラメーターも参照してください。 |
 | **[!UICONTROL リクエスト暗号化モード]** | 有効な要求に base64 エンコーディングを適用する場合は、有効にします。<br>Dynamic Media ビューアリファレンスガイドの [RequestObfuscation](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-requestobfuscation) パラメーターも参照してください。 |
-| **[!UICONTROL リクエストロックモード]** | 要求に単純なハッシュロックを含める場合は、有効にします。<br>Dynamic Media ビューアリファレンスガイドの [RequestLock](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-requestlock) パラメーターも参照してください。 |
+| **[!UICONTROL リクエストロックモード]** | リクエストに単純なハッシュロックを含める場合は、有効にします。<br>Dynamic Media ビューアリファレンスガイドの [RequestLock](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-requestlock) パラメーターも参照してください。 |
 | **[!UICONTROL デフォルトのリクエスト属性]** | |
 | **[!UICONTROL デフォルトの画像ファイルサフィックス]** | 必須。<br> パスにファイルサフィックスが含まれていない場合に、カタログパスおよびMaskPath フィールド値に追加されるデフォルトのデータファイル拡張子。<br>Dynamic Media ビューアリファレンスガイドの [DefaultExt](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultext) パラメーターも参照してください。 |
 | **[!UICONTROL デフォルトのフォント書体名]** | テキストレイヤー要求でフォントが提供されない場合に使用するフォントを指定します。 指定する場合は、この画像カタログのフォントマップまたはデフォルトのカタログのフォントマップで有効なフォント名の値を指定する必要があります。<br>Dynamic Media ビューアリファレンスガイドの [DefaultFont](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultfont) パラメーターも参照してください。 |
@@ -107,7 +108,7 @@ Dynamic Media ビューアリファレンスガイドの [RuleSetFile](https://e
 | **[!UICONTROL デフォルトの画像モード]** | スライダーボックスが有効な場合（右側のスライダー）、**[!UICONTROL デフォルトの画像]**&#x200B;はソースの画像の欠落している各レイヤーをデフォルトの画像に置き換え、通常どおり合成を返します。 スライダーボックスが無効な場合（左側のスライダー）、欠落している画像がいくつかのレイヤーの 1 つにすぎない場合でも、デフォルトの画像が合成画像全体に置き換わります。<br>Dynamic Media ビューアリファレンスガイドの [DefaultImageMode](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultimagemode) パラメーターも参照してください。 |
 | **[!UICONTROL デフォルトの表示サイズ]** | 必須。<br>新しいDynamic Media アカウントの場合のみ、デフォルトの表示サイズは、**[!UICONTROL 画像サービング]**&#x200B;と&#x200B;**[!UICONTROL 画像サービング]**&#x200B;の両方で、幅：`1280`と高さ：`1280`に自動的に設定されます。<br>要求が`wid=`、`hei=`または`scl=`を使用して表示サイズを明示的に指定しない場合、サーバーは返信画像をこの幅と高さより大きくしないように制限します。<br>Dynamic Media ビューアリファレンスガイド。[&#128279;](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultpix) |
 | **[!UICONTROL デフォルトのサムネールサイズ]** | 必須。<br> サムネール要求（`req=tmb`）の属性&#x200B;**[!UICONTROL 既定の表示サイズ]**&#x200B;の代わりに使用されます。 サムネールリクエスト （`req=tmb`）で`wid=`、`hei=`、または`scl=`を使用してサイズを明示的に指定しない場合、サーバーは返信画像をこの幅と高さよりも大きくしないように制限します。<br>Dynamic Media ビューアリファレンスガイドの[DefaultThumbPix](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultthumbpix) パラメーターも参照してください。 |
-| **[!UICONTROL デフォルトの背景色]** | 返信画像内で実際の画像データが含まれない領域を埋めるために使用する RGB 値を指定します。<br>Dynamic Media ビューアリファレンスガイドの [BkgColor](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-bkgcolor) パラメーターも参照してください。 |
+| **[!UICONTROL デフォルトの背景色]** | 実際の画像データが含まれない応答画像内の領域を埋めるために使用する RGB 値を指定します。<br>Dynamic Media ビューアリファレンスガイドの [BkgColor](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-bkgcolor) パラメーターも参照してください。 |
 | **[!UICONTROL JPEG エンコード属性]** |  |
 | **[!UICONTROL 品質]** | <br>JPEG 返信画像のデフォルト属性を指定します。<br>新しいDynamic Media アカウントの場合のみ、**[!UICONTROL 画像サービング]**&#x200B;と&#x200B;**[!UICONTROL 画像サービング]**&#x200B;の両方について、**[!UICONTROL 品質]**&#x200B;のデフォルト値が`80`に自動的に設定されます。<br>このフィールドは1 ～ 100の範囲で定義されます。<br>Dynamic Media ビューアリファレンスガイドの[JpegQuality](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-jpegquality) パラメーターも参照してください。 |
 | **[!UICONTROL 色度のダウンサンプリング]** | JPEG エンコーダーで使用される色度のダウンサンプリングを有効または無効にします。 |
@@ -151,13 +152,13 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
 | **[!UICONTROL グレースケールのデフォルトカラースペース]** | グレースケールデータの作業プロファイルとして使用する ICC カラープロファイルの名前を指定します。 「**[!UICONTROL 指定なし]**」が選択されている場合、グレースケールのソース画像が関係しているときは、この画像カタログのカラーマネジメントが無効になります。<br>Dynamic Media ビューアリファレンスガイドの [IccProfileGray](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilegray) パラメーターも参照してください。 |
 | **[!UICONTROL RGB のデフォルトカラースペース]** | RGB データの作業プロファイルとして使用する ICC カラープロファイルの名前を指定します。 **[!UICONTROL 指定なし]**&#x200B;が選択されている場合、RGBソース画像が関係しているときは、この画像カタログのカラーマネジメントが無効になります。 一般に、特定のデバイスのプロファイル（モニタープロファイルなど）ではなく、**[!UICONTROL Adobe RGB]** または **[!UICONTROL sRGB]** を選択するのが最適です。 **[!UICONTROL sRGB]** は、web またはモバイルデバイス用の画像を準備する際に推奨されます。これは、web 上の画像の表示に使用される標準モニターのカラースペースを定義するからです。 **[!UICONTROL sRGB]** は、消費者レベルのデジタルカメラからの画像を操作する場合にも適しています。これらのカメラのほとんどは、デフォルトのカラースペースとして sRGB を使用しているためです。<br>Dynamic Media ビューアリファレンスガイドの [IccProfileRBG](https://experienceleague.adobe.com/ja/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilergb) パラメーターも参照してください。 |
 | **[!UICONTROL カラー変換レンダリングの方法]** | **[!UICONTROL 知覚的]** - カラーの値自体が変化する場合でも、人間の目に自然と感じられるように、カラー間の視覚的な関係を保つことを目的としています。 このインテントは、色域外の色が多い写真画像に適しています。 この設定は、日本の印刷業界にとっての標準的なレンダリングインテントです。 |
-|  | **[!UICONTROL 相対的な色域を維持]** - ソースカラースペースの極端なハイライトを目的のカラースペースのハイライトと比較し、それに応じてすべての色をシフトします。 色域外の色は、出力先のカラースペースで最も近く再現可能な色にシフトします。 「相対的な色域を維持」では、「知覚的」よりも多くの元の色が画像に保持されます。 この設定は、北米およびヨーロッパでの印刷の標準的なレンダリングインテントです。 |
+|  | **[!UICONTROL 相対的な色域を維持]** - ソースカラースペースの極端なハイライトを目的のカラースペースのハイライトと比較し、それに応じてすべての色をシフトします。 色域外の色は、出力先のカラースペースで最も近く再現可能な色にシフトします。 相対的色域対応では、「知覚的」よりも画像の元の色が多く保持されます。 この設定は、北米およびヨーロッパでの印刷の標準的なレンダリングインテントです。 |
 |  | **[!UICONTROL 彩度]** - 画像内で色の精度を犠牲にして鮮やかな色を生成しようとします。 このレンダリングインテントは、グラフやチャートなどのビジネスグラフィックに適しています。色間の正確な関係よりも明るい彩度の色が重要です。 |
 |  | **[!UICONTROL 絶対的な色域を維持]** - 対象の色域内に含まれる色は変更されません。 色域外の色は切り取られます。 目的の白点に対する色の拡大・縮小は行われません。 このインテントは、色間の関係を保つことを犠牲にして色の精度を維持することを目的とし、特定のデバイスの出力をシミュレートするための校正に適しています。 このインテントは、用紙の色が印刷色に与える影響をプレビューする場合に便利です。 |
 
 ## アセットを公開する前にテストする {#test-assets-before-making-public}
 
-セキュアテストを使用すると、設定可能な一連の IP アドレスと範囲に基づいて、セキュアテスト環境を定義して堅牢な B2B ソリューションを作成できます。 この機能を使用すると、Adobe Dynamic Media の導入と、コンテンツ管理およびビジネスシステムのアーキテクチャを一致させることができます。
+セキュアテストは、セキュアなテスト環境を定義し、設定可能なIP アドレスと範囲に基づいて安定した企業間ソリューションを構築するのに役立ちます。 この機能を使用すると、Adobe Dynamic Media の導入と、コンテンツ管理およびビジネスシステムのアーキテクチャを一致させることができます。
 
 セキュアテストを使用すると、非公開のコンテンツを含む web サイトのステージングバージョンをプレビューできます。
 
@@ -165,7 +166,7 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
 
 * 公開前に web サイトをプレビューする（ステージング用 web サイト）。
 * B2B web アプリケーションで価格を表示する eCatalog など、制限付きアクセスを必要とするアセットを提供する。
-* 製品情報管理システム、カスタマーサービスアプリケーション、トレーニングサイトなどの一部として、ファイアウォールの内側にあるアセットを使用する。
+* ファイアウォールの背後にあるアセットを、製品情報管理システム、カスタマーサービスアプリケーション、トレーニングサイトなどの一部として使用します。
 
 >[!NOTE]
 >
@@ -173,11 +174,11 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
 
 ### セキュアテストの仕組み {#how-test-assets-works}
 
-ほとんどの企業は、ファイアウォールの内側でインターネットを実行します。 インターネットへのアクセスは、特定のルートを通じて可能で、通常は限られた範囲のパブリック IP アドレスを通じて可能です。
+ほとんどの企業は、ファイアウォールでインターネットネットワークを保護しています。 インターネットへのアクセスは、特定のルートを通じて可能で、通常は限られた範囲のパブリック IP アドレスを通じて可能です。
 
-企業ネットワークから、 [https://www.whatismyip.com](https://www.whatismyip.com/)などの web サイトを使用してパブリック IP アドレスを把握するか、企業の IT 組織にこの情報をリクエストします。
+会社のネットワークから、[https://www.whatismyip.com](https://www.whatismyip.com/)などのweb サイトを使用してパブリック IP アドレスを決定するか、会社のIT組織にこの情報を依頼できます。
 
-セキュアテストを使用すると、Adobe Dynamic Media は、ステージング環境または内部アプリケーション用に専用の Image Server を確立します。 このサーバーへのリクエストはすべて、発信元 IP アドレスをチェックします。 受信リクエストが IP アドレスの承認済みリストに含まれていない場合は、失敗のレスポンスが返されます。 Adobe Dynamic Media の会社管理者が、自社のセキュアテスト環境で使用する承認済み IP アドレスリストを設定します。
+セキュアテストを使用すると、Adobe Dynamic Media は、ステージング環境または内部アプリケーション用に専用の Image Server を設定します。 このサーバーへのリクエストでは、発信元 IP アドレスがチェックされます。 受信リクエストが IP アドレスの承認済みリストに含まれていない場合は、失敗のレスポンスが返されます。 Adobe Dynamic Media の会社管理者が、自社のセキュアテスト環境で使用する承認済み IP アドレスリストを設定します。
 
 元のリクエストの場所を確認する必要があるので、セキュアテストサービスのトラフィックは、パブリック Dynamic Media Image Server トラフィックのようにコンテンツ配布ネットワークを通じてルーティングされません。 セキュアテストサービスへのリクエストの待ち時間は、パブリックな Dynamic Media Image Server に比べて若干長くなります。
 
@@ -192,7 +193,7 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
 * 画像.
 * ビネット（Render Server リクエスト）。
 * お客様は、使用可能な Render Server のサポートを明示的にリクエストする必要があります。
-* 画像セット、eCatalog、レンダリングセット、メディアセットを含む複数のセット。
+* 画像、eCatalog、レンダリング、メディアセットなどのセット。
 * 標準の Adobe Dynamic Media リッチメディアビューア。
 * Adobe Dynamic Media OnDemand JSP ページ。
 * 静的コンテンツ（PDF ファイルやプログレッシブに提供するビデオなど）。
@@ -204,15 +205,15 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
 * Adobe Dynamic Media Classic Info または eCatalog 検索
 * RTMP ビデオストリーミング
 * Web-to-print
-* UGC（ユーザー生成コンテンツ）サービス
+* UGC（ユーザー作成コンテンツ）サービス
 
   >[!IMPORTANT]
   >
-  >2023年5月1日（PT）以降、Dynamic Media の UGC アセットは、アップロード日から最大 60 日間使用できます。 60 日後にアセットは削除されます。
+  >2023年5月1日（PT）以降、Dynamic MediaのUGC Assetsは、アップロード日から60日間引き続き使用できます。 60 日後にアセットは削除されます。
 
   >[!NOTE]
   >
-  >Adobe Dynamic Media での新規または既存の UGC ベクター画像アセットのサポートは、2021年9月30日（PT）に終了しました。
+  >Adobe Dynamic Media での新規または既存のユーザー作成コンテンツベクター画像アセットのサポートは、2021年9月30日（PT）に終了しました。
 
 ### セキュアテストサービスのテスト {#test-secure-testing-service}
 
@@ -237,7 +238,7 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
    * さらに IP アドレスを追加するには、前の 3 つの手順を繰り返します。
    * 次の手順に進みます。
 
-1. Image Server ページの右上隅で、「**[!UICONTROL 保存]**」を選択します。
+1. Image Server ページの右上隅にある「**[!UICONTROL 保存]**」を選択します。
 1. 目的の画像を Adobe Dynamic Media アカウントにアップロードします。
 
 <!--    See [Upload files](uploading-files.md#uploading_files). -->
@@ -246,7 +247,7 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
 
 <!--    See [Publish files](publishing-files.md#publishing_files). -->
 
-1. **[!UICONTROL ツール]**／**[!UICONTROL アセット]**／**[!UICONTROL Dynamic Media の一般設定]**&#x200B;に移動して、セキュアテストサービスの名前を決定します。
+1. **[!UICONTROL ツール]**/**[!UICONTROL Assets]**/**[!UICONTROL Dynamic Media General Settings]**&#x200B;に移動して、セキュアテストサービスの名前を確認します。
 1. **[!UICONTROL サーバー]**&#x200B;ページで、**[!UICONTROL 公開サーバー名]**&#x200B;の右側にあるサーバー名を見つけます。
 
 サーバー名が見つからないかサーバーへの URL が機能しない場合は、アドビケアに問い合わせてください。
@@ -256,7 +257,7 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
 公開済みアセットと非公開アセットをリンクする、2 つのバリエーションの web サイトが必要です。
 
 * 公開バージョン - 従来の Adobe Dynamic Media URL 構文を使用してアセットをリンクします。
-* ステージングバージョン - 同じ構文でアセットをリンクしますが、セキュアテストサイト名を使用します。
+* ステージングバージョン - 同じ構文でアセットをリンクしますが、Secure Testing サイト名を使用します。
 
 #### テストの実行
 
@@ -264,11 +265,11 @@ Dynamic Media ビューアリファレンスガイドの [IccRenderIntent](https
 
 1. 企業ネットワーク内からアセットが表示されているかどうかを確認します。
 
-   事前に定義した IP アドレス範囲によって識別される企業ネットワーク内からであれば、ステージングバージョンの web サイトは、公開用にマークされているかどうかにかかわらずすべての画像を表示します。 そのため、プレビューの承認や製品の発売前に、誤って画像を公開することなくテストできます。
+   事前に定義した IP アドレス範囲によって識別される企業ネットワーク内からであれば、ステージングバージョンのサイトは、公開用にマークされているかどうかにかかわらずすべての画像を表示します。 そのため、プレビューの承認や製品発売の前に、誤って画像を使用可能にすることなくテストすることができます。
 
    Adobe Dynamic Media で以前に確認したように、公開バージョンのサイトに公開済みアセットが表示されていることを確認します。
 
-1. 企業ネットワークの外部から、非公開のアセット（つまり、公開のマークが付いていないアセット）がサードパーティのアクセスから保護されていることを確認します。
+1. 企業ネットワーク外から、未公開のアセット（公開用にマークされていないアセット）がサードパーティのアクセスから保護されていることを確認します。
 
    外部（自宅のコンピューターや 4G／5G 接続など）からネットワークにアクセスし、公開バージョンのサイトに公開済みのアセットがすべて表示され、非公開のコンテンツは表示されないことを確認します。
 
