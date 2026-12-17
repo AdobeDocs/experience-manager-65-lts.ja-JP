@@ -95,7 +95,7 @@ ht-degree: 84%
 
    ビューアのプリセットを作成または編集する場合は、**[!UICONTROL ツール]**／**[!UICONTROL アセット]**／**[!UICONTROL ビューアプリセット]**&#x200B;に移動してください。
 
-1. （オプション） [ バッチセットプリセットを使用して作成された画像セット ](/help/assets/image-sets.md#viewing-image-sets)を表示します。
+1. （オプション） [&#x200B; バッチセットプリセットを使用して作成された画像セット &#x200B;](/help/assets/image-sets.md#viewing-image-sets)を表示します。
 1. [画像セットをプレビューします](/help/assets/previewing-assets.md)。
 
    画像セットを選択すると、プレビューできます。 サムネールアイコンを選択して、選択したビューアでの画像セットの表示を確認できます。 **[!UICONTROL ビューア]**&#x200B;メニューから様々なビューアを選択できます。このメニューは左パネルのドロップダウンメニューにあります。
@@ -104,13 +104,13 @@ ht-degree: 84%
 
    画像セットを公開すると、URL と埋め込みコードがアクティベートされます。 さらに、作成した[カスタムビューアプリセットを公開する](/help/assets/managing-viewer-presets.md)必要があります。 標準ビューアプリセットは既に公開されています。
 
-1. [URLをWeb アプリケーションにリンク ](/help/assets/linking-urls-to-yourwebapplication.md)または[ ビデオまたはAdobe Image Viewerを埋め込む](/help/assets/embed-code.md)。
+1. [URLをWeb アプリケーションにリンク &#x200B;](/help/assets/linking-urls-to-yourwebapplication.md)または[&#x200B; ビデオまたはAdobe Image Viewerを埋め込む](/help/assets/embed-code.md)。
 
    画像セットの URL 呼び出しが作成され、画像セットの公開後にそれらの URL 呼び出しがアクティベートされます。 アセットをプレビューする際に、これらの URL をコピーできます。 または、web サイトに埋め込むこともできます。
 
    画像セットを選択し、左パネルのドロップダウンメニューで「**[!UICONTROL ビューア]**」を選択します。
 
-   [画像セットをweb ページにリンク ](/help/assets/linking-urls-to-yourwebapplication.md)し、[ ビデオまたはAdobe Image Viewerを埋め込むを参照してください](/help/assets/embed-code.md)。
+   [画像セットをweb ページにリンク &#x200B;](/help/assets/linking-urls-to-yourwebapplication.md)し、[&#x200B; ビデオまたはAdobe Image Viewerを埋め込むを参照してください](/help/assets/embed-code.md)。
 
 画像セットを編集するには、[画像セットの編集](#editing-image-sets) を参照してください。 を参照してください。また、[画像セットのプロパティ](/help/assets/manage-assets.md#editing-properties)を表示および編集することができます。
 
@@ -120,7 +120,7 @@ ht-degree: 84%
 
 まずは画像セット用の画像をアップロードします。 画像を選択する際には、画像セットビューアでは、顧客が画像を拡大表示できることにご注意ください。 画像が最大の寸法で2000 ピクセル以上であることを確認します。 画像セットでは多くの画像ファイル形式がサポートされますが、可逆圧縮 TIFF、PNG および EPS 画像の使用が推奨されます。
 
-Assets](/help/assets/manage-assets.md#uploading-assets)で他のアセットを[ アップロードすると、画像セットの画像がアップロードされます。
+Assets[&#128279;](/help/assets/manage-assets.md#uploading-assets)で他のアセットを アップロードすると、画像セットの画像がアップロードされます。
 
 画像セットでサポートされる形式のリストについては、 [Dynamic Media - サポートされるラスター画像形式](/help/assets/assets-formats.md#supported-raster-image-formats-dynamic-media) を参照してください。
 
@@ -205,7 +205,7 @@ Assets](/help/assets/manage-assets.md#uploading-assets)で他のアセットを[
 
    * 画像を削除するには、画像を選択し、「**[!UICONTROL アセットを削除]**」を選択します。
 
-   * ページの右上隅付近にプリセットを適用するには、「]**プリセット**[!UICONTROL 」を選択した後、すべてのアセットに一度に適用するプリセットを選択します。
+   * ページの右上隅付近にプリセットを適用するには、「**プリセット**」を選択した後、すべてのアセットに一度に適用するプリセットを選択します。
 
    >[!NOTE]
    >
@@ -263,7 +263,7 @@ Assets](/help/assets/manage-assets.md#uploading-assets)で他のアセットを[
 
    * アセットを並べ替えるには、画像を新しい位置までドラッグします（並べ替えアイコンを選択して項目を移動します）。
    * 項目を昇順または降順に並べ替えるには、列の見出しを選択します。
-   * アセットを追加するか既存のアセットを更新するには、「**[!UICONTROL アセットを追加]**」を選択します。 アセットに移動して選択し、ページの右上隅付近にある「]**選択**[!UICONTROL 」を選択します。
+   * アセットを追加するか既存のアセットを更新するには、「**[!UICONTROL アセットを追加]**」を選択します。 アセットに移動して選択し、ページの右上隅付近にある「**選択**」を選択します。
      >[!NOTE]
      >
      >Experience Manager でサムネール用に使用されている画像を別の画像に置き換えて削除しても、元のアセットは表示されたままになります。
