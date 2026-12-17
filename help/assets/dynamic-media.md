@@ -27,10 +27,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '429'
-ht-degree: 100%
+source-wordcount: '422'
+ht-degree: 78%
 ---
 # Dynamic Media の操作 {#working-with-dynamic-media}
 
@@ -46,7 +46,7 @@ ht-degree: 100%
 
 ## ソフトウェアの機能 {#what-you-can-do-with-dynamic-media}
 
-ソフトウェアを使用すると、アセットを公開する前に管理できます。 一般的なアセットの操作方法については、[デジタルアセットの操作](manage-assets.md)で詳しく説明しています。 一般的なトピックには、アセットのアップロード、ダウンロード、編集、公開と、プロパティの表示、編集、アセットの検索が含まれます。
+ソフトウェアを使用すると、アセットを公開する前に管理できます。 [&#x200B; デジタルアセットの操作](manage-assets.md)では、一般的なアセットの操作方法について説明します。 一般的なトピックには、アセットのアップロード、ダウンロード、編集、公開、プロパティの表示と編集、アセットの検索などがあります。
 
 Dynamic Media 限定の機能は次のとおりです。
 
@@ -59,7 +59,7 @@ Dynamic Media 限定の機能は次のとおりです。
 
 * [スピンセット](spin-sets.md)
 * [ビデオ](video.md)
-* [Dynamic Media アセットの配信](delivering-dynamic-media-assets.md)
+* [Dynamic Media アセットを配信](delivering-dynamic-media-assets.md)
 * [アセットの管理](managing-assets.md)
 * [クイックビューを使用したカスタムポップアップの作成](custom-pop-ups.md)
 
@@ -71,7 +71,7 @@ Dynamic Media 限定の機能は次のとおりです。
 
 ## Dynamic Media が有効な場合と無効な場合の比較 {#dynamic-media-on-versus-dynamic-media-off}
 
-ソフトウェアが有効（オン）になっているかどうかは、次の特徴から判断できます。
+次の特徴は、ソフトウェアが有効（オン）になっているかどうかを示します。
 
 * アセットのダウンロードやプレビューで動的レンディションを使用できる。
 * 画像セット、スピンセット、混在メディアセットを使用できる。
@@ -85,7 +85,7 @@ Dynamic Media 限定の機能は次のとおりです。
 
 ![chlimage_1-358](assets/chlimage_1-358.png)
 
-### 画像セット、スピンセット、ミックスメディアセット {#image-sets-spins-sets-mixed-media-sets}
+### 画像セット、スピンセット、混在メディアセット {#image-sets-spins-sets-mixed-media-sets}
 
 画像セット、スピンセットおよびミックスメディアセットは、ソフトウェアが有効な場合に使用できます。
 
@@ -93,13 +93,13 @@ Dynamic Media 限定の機能は次のとおりです。
 
 ### PTIFF レンディション {#ptiff-renditions}
 
-Dynamic Media 対応のアセットには `pyramid.tiffs` が含まれます。
+Dynamic Media対応のAssetsには`pyramid.tiff`が含まれます。
 
 ![chlimage_1-360](assets/chlimage_1-360.png)
 
 ### アセットのビューの変化 {#asset-views-change}
 
-ソフトウェアを有効にした場合、`+` および `-` ボタンをクリックして、ズームインおよびズームアウトできます。 クリックして、特定のエリアにズームインすることもできます。 「元に戻す」を選択すると元のバージョンに戻り、斜めの矢印をクリックして画像をフルスクリーンにすることができます。 ソフトウェアを有効にすると、画面は次のようになります。
+ソフトウェアを有効にした場合、`+` および `-` ボタンをクリックして、ズームインおよびズームアウトできます。 クリックして特定の領域にズームインすることもできます。 「元に戻す」を選択すると、元のバージョンが復元され、斜め矢印をクリックして画像を全画面表示にすることができます。 ソフトウェアを有効にすると、インターフェイスは次のように表示されます。
 
 ![chlimage_1-361](assets/chlimage_1-361.png)
 
