@@ -67,7 +67,7 @@ Dynamic Media - ハイブリッドを使用するには、有効化して設定�
 
 >[!NOTE]
 >
->Scene7実行モードでDynamic Mediaを設定して実行する場合は、[Dynamic Media—Scene7 モード ](/help/assets/config-dms7.md)の設定を参照してください。
+>Scene7実行モードでDynamic Mediaを設定して実行する場合は、[Dynamic Media—Scene7 モード &#x200B;](/help/assets/config-dms7.md)の設定を参照してください。
 >
 >ハイブリッド実行モードの Dynamic Media を設定して実行する場合は、このページの手順に従ってください。
 
@@ -192,7 +192,7 @@ Dynamic Mediaを有効にすると、Dynamic Media機能がUIで使用できる�
 * 追加のストレージを使用せずに、1つのプライマリソースイメージのみを管理し、多くのレンディションを自動的に生成する機能。
 * ズーム、パン、スピンなどのインタラクティブなビジュアライゼーションを使用する機能。
 
-Experience ManagerでDynamic Media Classicを使用する場合は、[固有のシナリオ ](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)を使用している場合にのみ、Dynamic Mediaを有効にします。 Dynamic Media は、実行モードを使用して有効にしない限り、無効化されたままです。
+Experience ManagerでDynamic Media Classicを使用する場合は、[固有のシナリオ &#x200B;](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)を使用している場合にのみ、Dynamic Mediaを有効にします。 Dynamic Media は、実行モードを使用して有効にしない限り、無効化されたままです。
 
 Dynamic Media を有効にするには、コマンドラインまたはクイックスタートのファイル名から Dynamic Media の実行モードを有効にする必要があります。
 
@@ -245,7 +245,7 @@ Experience Manager クイックスタート WAR デプロイメントでは、�
 
 >[!NOTE]
 >
->[Experience Manager クイックスタート スタンドアロンのデプロイメント ](/help/sites-deploying/deploy.md)では、ポート番号とコンテキストパスが自動設定されているため、**セルフドメイン**&#x200B;を設定する必要はありません。 ただし、すべてのネットワークインターフェイスがオフになっている場合は、**セルフドメイン**&#x200B;を設定する必要があります。
+>[Experience Manager クイックスタート スタンドアロンのデプロイメント &#x200B;](/help/sites-deploying/deploy.md)では、ポート番号とコンテキストパスが自動設定されているため、**セルフドメイン**&#x200B;を設定する必要はありません。 ただし、すべてのネットワークインターフェイスがオフになっている場合は、**セルフドメイン**&#x200B;を設定する必要があります。
 
 ## Dynamic Media を無効にする  {#disabling-dynamic-media}
 
@@ -842,7 +842,7 @@ Dynamic Media 画像サーバーの設定では、Adobe CQ Scene7 ImageServer �
 >
 >Dynamic Mediaは、有効になった直後[に機能します](#enabling-dynamic-media)。 ただし、オプションで、Dynamic Media 画像サーバーを特定の仕様や要件に合うように設定することで、インストール環境を細かく調整することもできます。
 
-**前提条件** — Windows® VMに、Dynamic Media Image Serverの実行に必要なMicrosoft® Visual C++ ライブラリが含まれていることを確認します。 [Microsoft® Visual C++ 2010再頒布可能パッケージ （x64）をこちらからダウンロード ](https://www.microsoft.com/ja-jp/download/details.aspx?id=26999)。
+**前提条件** — Windows® VMに、Dynamic Media Image Serverの実行に必要なMicrosoft® Visual C++ ライブラリが含まれていることを確認します。 [Microsoft® Visual C++ 2010再頒布可能パッケージ （x64）をこちらからダウンロード &#x200B;](https://www.microsoft.com/ja-jp/download/details.aspx?id=26999)。
 
 Dynamic Media 画像サーバーを設定するには：
 
@@ -1243,28 +1243,28 @@ Dynamic Media のカラーマネジメント機能を使用するには、機能
   </tr>
   <tr>
    <td>ビューアー URL をコピー</td>
-   <td><p>「URL をコピー」ダイアログボックスに、次のような URL が表示されます（URL はデモ専用です）。</p> <p><code>https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/BasicZoomViewer.html?asset=/content/dam/path/to/Image.jpg&amp;config=/conf/global/settings/dam/dm/presets/viewer/Zoom_dark&amp;serverUrl=https://IMAGESERVICEPUBLISHNODE/is/image/&amp;contentRoot=%2F</code></p> <p>ここで<code>PUBLISHNODE</code>は標準の Experience Manager パブリッシュノードを表し、<code>IMAGESERVICEPUBLISHNODE</code>は画像サービスの URL を表します。</p> <p><a href="/help/assets/delivering-dynamic-media-assets.md">Dynamic Media アセットの配信</a>も参照してください。</p> </td>
+   <td><p>「URL をコピー」ダイアログボックスに、次のような URL が表示されます（URL はデモ専用です）。</p> <p><code>https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/BasicZoomViewer.html?asset=/content/dam/path/to/Image.jpg&config=/conf/global/settings/dam/dm/presets/viewer/Zoom_dark&serverUrl=https://IMAGESERVICEPUBLISHNODE/is/image/&contentRoot=%2F</code></p> <p>ここで<code>PUBLISHNODE</code>は標準の Experience Manager パブリッシュノードを表し、<code>IMAGESERVICEPUBLISHNODE</code>は画像サービスの URL を表します。</p> <p><a href="/help/assets/delivering-dynamic-media-assets.md">Dynamic Media アセットの配信</a>も参照してください。</p> </td>
   </tr>
   <tr>
    <td>ビューアーの埋め込みコードをコピー</td>
    <td><p>「埋め込みコードをコピー」ダイアログに、次のようなコードスニペットが表示されます（コード例はサンプル専用です）。</p> <p><code class="code">&lt;style type="text/css"&gt;
-       #s7basiczoom_div.s7basiczoomviewer{
+       &#x200B;#s7basiczoom_div.s7basiczoomviewer&lbrace;
        width:100%;
        height:auto;
-       }
+       &rbrace;
        &lt;/style&gt;
        &lt;script
        type="text/javascript" src="https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/js/BasicZoomViewer.js"&gt;&lt;/script&gt;
        &lt;div id="s7basiczoom_div"&gt;&lt;/div&gt;
        &lt;script type="text/javascript"&gt;
-       var s7basiczoomviewer = new s7viewers.BasicZoomViewer({
+       var s7basiczoomviewer = new s7viewers.BasicZoomViewer(&lbrace;
        "containerId" : "s7basiczoom_div",
-       "params" : {
+       "params" : &lbrace;
        "serverurl" : "https://IMAGESERVICEPUBLISHNODE/is/image/",
        "contenturl" : "https://PUBLISHNODE/",
        "config" : "/conf/global/settings/dam/dm/presets/viewer/Zoom_dark",
-       "asset" : "/content/dam/path/to/Image.jpg" }
-       }).init();
+       "asset" : "/content/dam/path/to/Image.jpg" &rbrace;
+       &rbrace;).init();
        &lt;/script&gt;</code></p> <p>ここで<code>PUBLISHNODE</code>は標準の Experience Manager パブリッシュノードを表し、<code>IMAGESERVICEPUBLISHNODE</code>は画像サービスの URL を表します。</p> <p><a href="/help/assets/delivering-dynamic-media-assets.md">Dynamic Media アセットの配信</a>も参照してください。</p> </td>
   </tr>
  </tbody>
