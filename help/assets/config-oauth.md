@@ -21,19 +21,19 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 043ddf3fcf54e756bc8985543861619c0ef1a885
 workflow-type: tm+mt
 source-wordcount: '1079'
-ht-degree: 97%
+ht-degree: 79%
 ---
-# OAuth 資格情報のスマートタグのトラブルシューティング {#oauth-config}
+# OAuth資格情報のスマートタグのトラブルシューティング {#oauth-config}
 
-スマートコンテンツサービスと安全な方法でやり取りするよう、[!DNL Adobe Experience Manager] アプリケーションに対する同意を採用するには、オープン認証設定が必要です。
+セキュリティで保護された方法でスマート コンテンツ サービスとやり取りするための同意を[!DNL Adobe Experience Manager] アプリケーションに付与するには、オープン承認設定が必要です。
 
 >[!NOTE]
 >
 > 2024年6月以降は、新しい JWT 資格情報を作成できません。 今後は、OAuth サーバー間資格情報のみが作成されます。
-> JWT 統合は、既存の AMS およびオンプレミスユーザーに対してのみ、2025年1月まで引き続き機能します。
+> JWT統合は、既存のAMS （Adobe Managed Services）およびオンプレミスユーザーに対してのみ、2025年1月まで機能し続けます。
 
 ## 新しい AMS ユーザーの OAuth 設定 {#oauth-config-existing-ams-users}
 
@@ -41,26 +41,26 @@ ht-degree: 97%
 
 >[!NOTE]
 >
->必要に応じて、[サポートプロセス](https://experienceleague.adobe.com/ja?lang=ja&support-tab=home#support)に従ってサポートチケットを送信できます。
+>必要に応じて、[サポートプロセス](https://experienceleague.adobe.com/?lang=ja&support-tab=home#support)に従ってサポートチケットを送信できます。
 
 ## 既存の AMS ユーザーの OAuth 設定 {#oauth-config-new-ams-users}
 
-この方法のいずれかの手順を実行する前に、以下を実装する必要があります。
+この手順のいずれかの手順を実行する前に、次の手順を実行する必要があります。
 
 ### 前提条件 {#prereqs-config-oauth-onprem}
 
 OAuth 設定には、次の前提条件が必要です。
 
-* [Developer Console](https://developer.adobe.com/console/user/servicesandapis) で新しい OAuth 統合を作成します。 次の手順では、`ClientID`、`ClientSecret`、`OrgID`、およびその他のプロパティを使用します。
-* 次のファイルは、`/apps/system/config in crx/de` のパスにあります。
+* [Developer Console](https://developer.adobe.com/console/user/servicesandapis) で新しい OAuth 統合を作成します。 以下の手順で`ClientID`、`ClientSecret`、`OrgID`およびその他のプロパティを使用します。
+* 次のファイルは、`crx/de`のこのパス `/apps/system/config`にあります。
   * `com.**adobe**.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`
   * `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config`
 
-### 既存の AMS およびオンプレミスユーザーの OAuth 設定 {#steps-config-oauth-onprem}
+### 既存のAMSおよびオンプレミスユーザーのOAuth設定 {#steps-config-oauth-onprem}
 
-次の手順は、システム管理者が実行できます。 AMS のお客様は、[サポートプロセス](https://experienceleague.adobe.com/ja?lang=ja&support-tab=home#support)に従ってアドビ担当者に連絡するか、サポートチケットを送信できます。
+システム管理者は次の手順を実行できます。 AMSのお客様は、[ サポートプロセス ](https://experienceleague.adobe.com/?lang=ja&support-tab=home#support)に従ってAdobe担当者に連絡するか、サポートチケットを送信します。
 
-1. `com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`で以下のプロパティを追加または更新します。
+1. `com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`で次のプロパティを追加または更新します。
 
    * `auth.token.provider.authorization.grants="client_credentials"`
    * `auth.token.provider.orgId="<OrgID>"`
@@ -71,7 +71,7 @@ OAuth 設定には、次の前提条件が必要です。
    * `auth.access.token.request` を `"https://ims-na1.adobelogin.com/ims/token/v3"` に更新します。
 1. ファイルの名前を `com.adobe.granite.auth.oauth.accesstoken.provider-<randomnumber>.config` に変更します。
 1. `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config` で以下の手順を実行します。
-   * 新しい OAuth 統合からのクライアント秘密鍵を使用して、プロパティ auth.ims.client.secret を更新します。
+   * 新しいOAuth統合からClient Secretでプロパティ `auth.ims.client.secret`を更新します。
    * ファイルの名前を `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl-<randomnumber>.config` に変更します。
 1. すべての変更をコンテンツリポジトリ開発コンソール（例：CRXDE）に保存します。
 <!--
@@ -140,9 +140,9 @@ OAuth 設定には、次の前提条件が必要です。
 
    >[!NOTE]
    >
-   >[!UICONTROL サービス URL] として提供された URL は、ブラウザーからアクセスできず、404 エラーが発生します。 設定は、[!UICONTROL サービス URL] パラメーターの同じ値で正常に動作します。 サービスの全体的なステータスとメンテナンススケジュールについては、[https://status.adobe.com/ja-jp](https://status.adobe.com/ja-jp) を参照してください。
+   >[!UICONTROL サービス URL] として提供された URL は、ブラウザーからアクセスできず、404 エラーが発生します。 設定は、[!UICONTROL サービス URL] パラメーターの同じ値で正常に動作します。 サービスの全体的なステータスとメンテナンススケジュールについては、[https://status.adobe.com](https://status.adobe.com) を参照してください。
 
-1. 「**[!UICONTROL OAuth 統合用の公開証明書をダウンロード]**」をクリックし、公開証明書ファイル `AEM-SmartTags.crt` をダウンロードします。 この証明書は Adobe Developer Console にアップロードする必要がなくなりました。
+1. 「**[!UICONTROL OAuth 統合用の公開証明書をダウンロード]**」をクリックし、公開証明書ファイル `AEM-SmartTags.crt` をダウンロードします。 また、この証明書をAdobe Developer Consoleにアップロードする必要がなくなりました。
 
    ![スマートタグ付けサービス用に作成された設定の表現](assets/smart-tags-download-public-cert1.png)
 
@@ -152,7 +152,7 @@ OAuth 設定には、次の前提条件が必要です。
 
 スマートコンテンツサービス API を使用するには、Adobe 開発者コンソールで統合を作成して、[!UICONTROL API キー]（Adobe 開発者コンソール統合の[!UICONTROL クライアント ID] フィールドで生成）、[!UICONTROL テクニカルアカウント ID]、[!UICONTROL 組織 ID]、および[!UICONTROL クライアント秘密鍵]を、[!DNL Experience Manager] のクラウド設定の [!UICONTROL Assets スマートタグサービス設定]用に取得します。
 
-1. ブラウザーで [https://developer.adobe.com/console/](https://developer.adobe.com/console/) にアクセスします。 適切なアカウントを選択し、関連付けられた組織の役割がシステム管理者であることを確認します。
+1. ブラウザーで [https://developer.adobe.com/console/](https://developer.adobe.com/console/) にアクセスします。 適切なアカウントをSelectし、関連する組織の役割がシステム管理者であることを確認します。
 
 1. 任意の名前でプロジェクトを作成します。 「**[!UICONTROL API を追加]**」をクリックします。
 
@@ -162,7 +162,7 @@ OAuth 設定には、次の前提条件が必要です。
 
 1. 必要に応じて&#x200B;**[!UICONTROL 資格情報名]**&#x200B;を追加／変更します。 「**[!UICONTROL 次へ]**」をクリックします。
 
-1. 製品プロファイル「**[!UICONTROL スマートコンテンツサービス]**」を選択します。 「**[!UICONTROL 設定済み API を保存]**」をクリックします。 OAuth API は、今後の使用のために接続された資格情報の下に追加されます。 [!UICONTROL API キー（クライアント ID）]をコピーするか、そこから[!UICONTROL アクセストークンを生成]できます。
+1. 製品プロファイル「**[!UICONTROL スマートコンテンツサービス]**」を選択します。 「**[!UICONTROL 設定済み API を保存]**」をクリックします。 OAuth APIは、接続された資格情報の下に追加され、さらに使用されます。 [!UICONTROL API キー（クライアント ID）]をコピーするか、そこから[!UICONTROL アクセストークンを生成]できます。
 <!--
 1. On the **[!UICONTROL Select product profiles]** page, select **[!UICONTROL Smart Content Services]**. Click **[!UICONTROL Save configured API]**.
 
@@ -181,7 +181,7 @@ OAuth 設定には、次の前提条件が必要です。
 
 統合を設定するには、Adobe 開発者コンソール統合から、[!UICONTROL テクニカルアカウント ID]、[!UICONTROL 組織 ID]、[!UICONTROL クライアント秘密鍵]、および[!UICONTROL クライアント ID] の各フィールドの値を使用します。 スマートタグのクラウド設定を作成すると、[!DNL Experience Manager] デプロイメントからの API 要求を認証できるようになります。
 
-1. [!DNL Experience Manager] で、**[!UICONTROL ツール]**／**[!UICONTROL クラウドサービス]**／**[!UICONTROL 従来のクラウドサービス]**&#x200B;に移動して、[!UICONTROL クラウドサービス]コンソールを開きます。
+1. [!DNL Experience Manager]で、**[!UICONTROL ツール]** > **[!UICONTROL Cloud Services]** > **[!UICONTROL Legacy Cloud Services]**&#x200B;に移動して、[!UICONTROL Cloud Services] コンソールを開きます。
 
 1. 「**[!UICONTROL アセットのスマートタグ]**」で、上記で作成した設定を開きます。 サービス設定ページで、「**[!UICONTROL 編集]**」をクリックします。
 
