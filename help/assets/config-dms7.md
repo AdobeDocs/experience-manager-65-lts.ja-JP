@@ -40,7 +40,7 @@ ht-degree: 81%
 新しいアーキテクチャでは、Experience Manager は、プライマリソースアセットを扱い、Dynamic Media と同期してアセットの処理や公開を行います。
 
 1. プライマリソースアセットが Experience Manager にアップロードされると、Dynamic Media にレプリケートされます。 その時点で、Dynamic Media は、ビデオエンコーディングおよび画像の動的バリアントなど、すべてのアセット処理とレンディション生成を行います。
-（Dynamic Media - Scene7 モードのデフォルトは2 GB以下です。 最大15 GBのアップロードを有効にするには、[ （オプション） 2 GB](#optional-config-dms7-assets-larger-than-2gb)を超えるアセットのアップロード用にDynamic Media - Scene7 モードを設定するを参照してください。）
+（Dynamic Media - Scene7 モードのデフォルトは2 GB以下です。 最大15 GBのアップロードを有効にするには、[&#x200B; （オプション） 2 GB](#optional-config-dms7-assets-larger-than-2gb)を超えるアセットのアップロード用にDynamic Media - Scene7 モードを設定するを参照してください。）
 1. レンディションが生成されると、Experience Manager から、リモート Dynamic Media レンディションに安全にアクセスしてプレビューできます（バイナリが Experience Manager インスタンスに送り返されることはありません）。
 1. コンテンツを公開および承認する準備ができると、Dynamic Media サービスがトリガーされ、コンテンツが配信サーバーにプッシュされて、CDN（コンテンツ配信ネットワーク）にコンテンツがキャッシュされます。
 
@@ -159,7 +159,7 @@ Experience Manager Dynamic Media を 6.3 から 6.4 または 6.5 にアップ�
    * **[!UICONTROL Dynamic Media 同期モード]**
      * **[!UICONTROL デフォルトで有効]** – 除外のためにフォルダーを特にマークしない限り、システムはデフォルトですべてのフォルダーに設定を適用します。<!-- you can then deselect the folders that you do not want the configuration applied to.-->
      * **[!UICONTROL デフォルトで無効]** - 選択したフォルダーを Dynamic Media と同期するように明示的にマークしない限り、設定はどのフォルダーにも適用されません。
-       選択したフォルダーを Dynamic Media と同期するようにマークするには、アセットフォルダーを選択した後、ツールバーで「**[!UICONTROL プロパティ]**」を選択します。 「**[!UICONTROL 詳細]**」タブの **[!UICONTROL Dynamic Media 同期モード]**&#x200B;ドロップダウンリストで、次の 3 つのオプションから選択します。 完了したら、「**[!UICONTROL 保存]**」を選択します。 *覚えておいてください：**[!UICONTROL 以前のすべてのコンテンツを同期]**を選択した場合、これらの3つのオプションは使用できません。* [Dynamic Mediaのフォルダーレベルでの選択的公開の操作](/help/assets/selective-publishing.md)も参照してください。
+       選択したフォルダーを Dynamic Media と同期するようにマークするには、アセットフォルダーを選択した後、ツールバーで「**[!UICONTROL プロパティ]**」を選択します。 「**[!UICONTROL 詳細]**」タブの **[!UICONTROL Dynamic Media 同期モード]**&#x200B;ドロップダウンリストで、次の 3 つのオプションから選択します。 完了したら、「**[!UICONTROL 保存]**」を選択します。 *覚えておいてください：**[!UICONTROL 以前のすべてのコンテンツを同期]**&#x200B;を選択した場合、これらの3つのオプションは使用できません。* [Dynamic Mediaのフォルダーレベルでの選択的公開の操作](/help/assets/selective-publishing.md)も参照してください。
        * **[!UICONTROL 継承]** - フォルダーに明示的な同期値はなく、代わりに、上位フォルダーの 1 つまたはクラウド設定のデフォルトモードから同期値を継承します。 継承された項目の詳細なステータスは、ツールチップで表示されます。
        * **[!UICONTROL サブフォルダーに対して有効にする]** - このサブツリー内のすべての項目を Dynamic Media との同期に含めます。 フォルダー固有の設定は、クラウド設定内のデフォルトモードよりも優先されます。
        * **[!UICONTROL サブフォルダーで無効にする]** - このサブツリー内のすべての項目を Dynamic Media との同期から除外します。
@@ -173,7 +173,7 @@ Experience Manager Dynamic Media を 6.3 から 6.4 または 6.5 にアップ�
 1. 「**[!UICONTROL 保存]**」を選択します。
 1. 公開前にDynamic Media コンテンツを安全にプレビューするには、Experience Manager オーサーはトークンベースの検証を使用します。したがって、Experience Manager オーサーはデフォルトでDynamic Media コンテンツをプレビューします。 IP を許可リストに登録することで、ユーザーはコンテンツを安全にプレビューできるようになります。 このアクションを Experience Manager で設定するには、[Image Server 用 Dynamic Media 公開設定 -「セキュリティ」タブ](/help/assets/dm-publish-settings.md#security-tab)を参照してください。
 
-ACL権限を有効にするなどの設定をカスタマイズするには、[ （オプション） Dynamic Media - Scene7 モードでの詳細設定](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)のタスクを完了します。
+ACL権限を有効にするなどの設定をカスタマイズするには、[&#x200B; （オプション） Dynamic Media - Scene7 モードでの詳細設定](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)のタスクを完了します。
 
 <!--
 1. To securely preview Dynamic Media content before it gets published, Experience Manager uses token-based validation and hence Experience Manager Author previews Dynamic Media content by default. However, you can *allowlist* more IPs to provide users access to securely preview content. To set up this action in Experience Manager, see [Configure Dynamic Media Publish Setup for Image Server - Security tab](/help/assets/dm-publish-settings.md#security-tab).     * In Experience Manager Author mode, select the Experience Manager logo to access the global navigation console.
@@ -571,7 +571,7 @@ spin-01-01
 
 スピンセットのアセット名における共通部分のグループは、（ハイライト表示されているように）「**[!UICONTROL 一致]**」フィールドに追加しています。 行と列を含むアセット名の可変部分は、それぞれ「**[!UICONTROL 行]**」フィールドと「**[!UICONTROL 列]**」フィールドに追加しています。
 
-スピンセットがアップロードされて公開されたら、**[!UICONTROL ジョブオプションのアップロードダイアログボックスの**[!UICONTROL  バッチセットプリセット ]**にリストされている2D スピンセットレシピの名前をアクティベートします。]**
+スピンセットがアップロードされて公開されたら、**[!UICONTROL ジョブオプションのアップロードダイアログボックスの**&#x200B;[!UICONTROL &#x200B; バッチセットプリセット &#x200B;]&#x200B;**にリストされている2D スピンセットレシピの名前をアクティベートします。]**
 
 **2D スピンセットを自動生成するためのバッチセットプリセットを作成するには：**
 
