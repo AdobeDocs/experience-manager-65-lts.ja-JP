@@ -75,7 +75,7 @@ HTTP/2 を使用するには、以下の要件を満たしている必要があ�
 
 HTTP/2を有効にするためにリクエストを開始します。これは自動的には実行されません。
 
-1. HTTP/2を有効にするには、Adobe カスタマーサポート リクエストを開始します。 詳しくは、[サポートチケットを開く](https://experienceleague.adobe.com/?support-solution=General&lang=ja&support-tab=home#support)を参照してください。
+1. HTTP/2を有効にするには、Adobe カスタマーサポート リクエストを開始します。 詳しくは、[サポートチケットを開く](https://experienceleague.adobe.com/ja?support-solution=General&lang=ja&support-tab=home#support)を参照してください。
 
    1. サポートリクエストには、以下の情報を記入してください。
 
