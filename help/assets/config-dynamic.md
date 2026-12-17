@@ -24,10 +24,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 4083c0007e6f07f55a94b61e8605d4fb0af7e166
+source-git-commit: 6da6c9b36f762ca49c9b4da83755baf546562751
 workflow-type: tm+mt
-source-wordcount: '8126'
-ht-degree: 94%
+source-wordcount: '8018'
+ht-degree: 85%
 ---
 # Dynamic Media の設定 - ハイブリッドモード {#configuring-dynamic-media-hybrid-mode}
 
@@ -39,7 +39,7 @@ ht-degree: 94%
 >* SSL（Secure Socket Layer）2.0
 >* SSL 3.0
 >* TLS（Transport Layer Security）1.0 および 1.1
->* TLS 1.2 での以下の脆弱な暗号：
+>* TLS 1.2 での以下の弱い暗号：
 > `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384`
 > `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA`
 > `TLS_RSA_WITH_AES_256_GCM_SHA384`
@@ -67,7 +67,7 @@ Dynamic Media - ハイブリッドを使用するには、有効化して設定�
 
 >[!NOTE]
 >
->Scene7 実行モードの Dynamic Media を設定して実行する場合は、[Dynamic Media - Scene7 モードの設定](/help/assets/config-dms7.md)を参照してください。
+>Scene7実行モードでDynamic Mediaを設定して実行する場合は、[Dynamic Media—Scene7 モード &#x200B;](/help/assets/config-dms7.md)の設定を参照してください。
 >
 >ハイブリッド実行モードの Dynamic Media を設定して実行する場合は、このページの手順に従ってください。
 
@@ -75,7 +75,7 @@ Dynamic Media での[ビデオ](/help/assets/video.md)の操作方法を参照�
 
 >[!NOTE]
 >
->開発、ステージング、実稼動など、様々な環境に設定した Adobe Experience Manager を使用する場合は、環境ごとに Dynamic Media Cloud Services を設定します。
+>Adobe Experience Managerを異なる環境で使用する場合は、それぞれの環境にDynamic Media Cloud サービスを設定します。
 
 >[!NOTE]
 >
@@ -86,7 +86,7 @@ Dynamic Media での[ビデオ](/help/assets/video.md)の操作方法を参照�
 >
 >これらは、[Experience Manager インスタンスのモニターと保守](/help/sites-deploying/monitoring-and-maintaining.md)に記載されています。
 
-ハイブリッド公開および配信は、Adobe Experience Manager に対して Dynamic Media によって追加される中心機能です。 ハイブリッド公開によって、画像やビデオなどの Dynamic Media アセットを、Experience Manager パブリッシュノードの代わりにクラウドから配信することができます。
+ハイブリッド公開および配信は、Adobe Experience Manager の Dynamic Media のコア機能です。 ハイブリッドパブリッシング機能により、Experience Manager パブリッシュノードからではなく、クラウドからDynamic Media アセットを配信できます。
 
 Dynamic Media ビューア、サイトページ、静的コンテンツなどのその他のコンテンツは、引き続き Experience Manager パブリッシュノードから配信されます。
 
@@ -106,7 +106,7 @@ Dynamic Media のユーザーは、すべての Dynamic Media コンテンツの
 
 | **用語** | **Dynamic Media 有効** | **説明** |
 |---|---|---|
-| Experience Manager 作成者ノード | 緑色の円の中に白色のチェックマーク | オンプレミスへ、または Managed Services を通じてデプロイするオーサーノード |
+| Experience Manager オーサーノード | 緑色の円の中に白色のチェックマーク | オンプレミスへ、または Managed Services を通じてデプロイするオーサーノード |
 | Experience Manager 公開ノード | 赤色の四角の中に白色の「X」 | オンプレミスへ、または Managed Services を通じてデプロイするパブリッシュノード |
 | 画像サービスのパブリッシュノード | 緑色の円の中に白色のチェックマーク | Adobeによって管理されるデータセンターで実行するパブリッシュノード。 画像サービス URLを参照します。 |
 
@@ -136,7 +136,7 @@ Dynamic Media を画像専用、ビデオ専用、またはその両方の用途
   </tr>
   <tr>
    <td>実稼動前環境（開発、品質評価、ステージングなど）に画像のみを配信する</td>
-   <td>画像は Experience Manager パブリッシュノードを通じて配信されます。 このシナリオでは、トラフィックが最小限となるので、画像をアドビのデータセンターに配信する必要はありません。 また、実稼動環境の起動前に、コンテンツの安全にプレビューできます。</td>
+   <td>画像は Experience Manager パブリッシュノードを通じて配信されます。 このシナリオでは、トラフィックが最小限となるので、画像をアドビのデータセンターに配信する必要はありません。 また、本番環境の起動前に、安全にコンテンツをプレビューできます。</td>
    <td>
     <ol>
      <li>Experience Manager <strong>オーサー</strong>ノードで、<a href="#enabling-dynamic-media">Dynamic Media を有効化</a>します。</li>
@@ -148,8 +148,8 @@ Dynamic Media を画像専用、ビデオ専用、またはその両方の用途
     </ol> </td>
   </tr>
   <tr>
-   <td>すべての環境（実稼動、開発、品質評価、ステージングなど）に画像のみを配信する</td>
-   <td>画像は CDN を使用してキャッシュすることで、スケーラブルなパフォーマンスで全世界に展開できます。 ビデオのポスター画像（再生が開始される前に表示されるビデオのサムネール）が Experience Manager パブリッシュインスタンスにより配信されます。</td>
+   <td>すべての環境（本番、開発、品質評価、ステージなど）でビデオのみを配信します。</td>
+   <td>ビデオは、CDN を使用してキャッシュすることで、スケーラブルなパフォーマンスで全世界に配信できます。 ビデオのポスター画像（再生が開始される前に表示されるビデオのサムネール）が Experience Manager パブリッシュインスタンスにより配信されます。</td>
    <td>
     <ol>
      <li>Experience Manager <strong>オーサー</strong>ノードで、<a href="#enabling-dynamic-media">Dynamic Media を有効化</a>します。</li>
@@ -162,7 +162,7 @@ Dynamic Media を画像専用、ビデオ専用、またはその両方の用途
   </tr>
   <tr>
    <td>実稼動環境に画像とビデオの両方を配信する</td>
-   <td><p>画像は CDN を使用してキャッシュすることで、スケーラブルなパフォーマンスで全世界に展開できます。 画像やビデオのポスター画像は世界各地のアドビのデータセンターのサーバーを介して配信されます。CDN を使用してキャッシュすることで、スケーラブルなパフォーマンスで全世界に展開できます。</p> <p>実稼動前の環境での画像やビデオのセットアップ方法については、前の節を参照してください。 </p> </td>
+   <td><p>ビデオは、CDN を使用してキャッシュすることで、スケーラブルなパフォーマンスで全世界に配信できます。 画像やビデオのポスター画像は世界各地のアドビのデータセンターのサーバーを介して配信されます。CDN を使用してキャッシュすることで、スケーラブルなパフォーマンスで全世界に展開できます。</p> <p>実稼動前の環境での画像やビデオのセットアップ方法については、前の節を参照してください。 </p> </td>
    <td>
     <ol>
      <li>Experience Manager <strong>オーサー</strong>ノードで、<a href="#enabling-dynamic-media">Dynamic Media を有効化</a>します。</li>
@@ -181,18 +181,18 @@ Dynamic Media を画像専用、ビデオ専用、またはその両方の用途
 
 ## Dynamic Media の有効化 {#enabling-dynamic-media}
 
-[Dynamic Media](https://business.adobe.com/jp/products/experience-manager/assets/dynamic-media.html) はデフォルトで無効になっています。 Dynamic Media の機能を活用するには、`publish` 実行モードなどの場合と同様に、`dynamicmedia` 実行モードを使用して Dynamic Media を有効にする必要があります。 有効にする前に、[技術要件](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)を確認してください。
+Adobeは、デフォルトで[Dynamic Media](https://business.adobe.com/jp/products/experience-manager/assets/dynamic-media.html)を無効にします。 Dynamic Media機能を利用するには、`dynamicmedia`実行モード （例：`publish`実行モード）を使用してDynamic Mediaを有効にします。 有効にする前に、[技術要件](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)を確認してください。
 
 >[!NOTE]
 >
 >Experience Manager 6.1 および Experience Manager 6.0 では Dynamic Media を有効にする場合 `dynamicMediaEnabled` フラグを **[!UICONTROL true]** に設定していましたが、このバージョンでは Dynamic Media は実行モードで有効にしています。 このフラグは Experience Manager 6.2 以降では機能しません。 さらに、クイックスタートを再起動して Dynamic Media を有効にする必要はありません。
 
-Dynamic Media を有効にすることで、Dynamic Media の機能が UI で使用可能になり、アップロードされたすべての画像アセットに *cqdam.pyramid.tiff* レンディションが作成され、このレンディションを使用してダイナミック画像レンディションの高速配信が行われます。 これらの PTIFF には、次のような大きな利点があります。
+Dynamic Mediaを有効にすると、Dynamic Media機能がUIで使用できるようになり、アップロードされたすべての画像アセットには、動的な画像レンディションの効率的な配信に使用される&#x200B;*cqdam.pyramid.tiff* レンディションが配信されます。 これらの PTIFF には、次のような大きな利点があります。
 
-* 1 つのプライマリソース画像のみを管理し、追加のストレージを使用せずに無限のレンディションをその場で生成する機能。
+* 追加のストレージを使用せずに、1つのプライマリソースイメージのみを管理し、多くのレンディションを自動的に生成する機能。
 * ズーム、パン、スピンなどのインタラクティブなビジュアライゼーションを使用する機能。
 
-Experience Manager で Dynamic Media Classic を使用する場合、[特定のシナリオ](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)を使用する場合以外は、Dynamic Media を有効にしないでください。 Dynamic Media は、実行モードを使用して有効にしない限り、無効化されたままです。
+Experience ManagerでDynamic Media Classicを使用する場合は、[固有のシナリオ &#x200B;](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)を使用している場合にのみ、Dynamic Mediaを有効にします。 Dynamic Media は、実行モードを使用して有効にしない限り、無効化されたままです。
 
 Dynamic Media を有効にするには、コマンドラインまたはクイックスタートのファイル名から Dynamic Media の実行モードを有効にする必要があります。
 
@@ -234,7 +234,7 @@ Dynamic Media を有効にするには、コマンドラインまたはクイッ
 
 さらに、異なるポートまたはコンテキストパスでクイックスタートを実行する場合、**セルフドメイン**&#x200B;を変更する必要もあります。
 
-Dynamic Media が有効の場合、画像アセットの静的サムネールレンディションが Dynamic Media を使用して生成されます。 サムネール生成が Dynamic Media に対して正常に動作するためには、Experience Manager で自己に対して URL リクエストを実行する必要があり、ポート番号とコンテキストパスの両方を把握している必要があります。
+Dynamic Media が有効の場合、画像アセットの静的サムネイルレンディションが Dynamic Media を使用して生成されます。 サムネール生成が Dynamic Media に対して正常に動作するためには、Experience Manager で自己に対して URL リクエストを実行する必要があり、ポート番号とコンテキストパスの両方を把握している必要があります。
 
 Experience Manager：
 
@@ -245,11 +245,11 @@ Experience Manager クイックスタート WAR デプロイメントでは、�
 
 >[!NOTE]
 >
->[Experience Manager クイックスタートのスタンドアロンデプロイメント](/help/sites-deploying/deploy.md)では、ポート番号とコンテキストパスを自動設定できるので、通常&#x200B;**セルフドメイン**&#x200B;を設定する必要はありません。 ただし、すべてのネットワークインターフェイスがオフになっている場合は、**セルフドメイン**&#x200B;を設定する必要があります。
+>[Experience Manager クイックスタート スタンドアロンのデプロイメント &#x200B;](/help/sites-deploying/deploy.md)では、ポート番号とコンテキストパスが自動設定されているため、**セルフドメイン**&#x200B;を設定する必要はありません。 ただし、すべてのネットワークインターフェイスがオフになっている場合は、**セルフドメイン**&#x200B;を設定する必要があります。
 
 ## Dynamic Media を無効にする  {#disabling-dynamic-media}
 
-Dynamic Media はデフォルトでは有効になっていません。 ただし、以前に Dynamic Media を有効にした場合は、後で無効にすることができます。
+Adobeでは、デフォルトでDynamic Mediaが有効になっていません。 ただし、以前に Dynamic Media を有効にした場合は、後で無効にすることができます。
 
 いったん有効にした Dynamic Media を無効にするには、`-r dynamicmedia` 実行モードフラグを削除します。
 
@@ -273,14 +273,14 @@ Dynamic Media はデフォルトでは有効になっていません。 ただ�
 
 ## 画像レプリケーションを設定します。 {#configuring-image-replication}
 
-ダイナミックメディア画像配信は、ビデオのサムネールなどの画像アセットを Experience Manager Author から公開し、そのアセットをアドビのオンデマンドのレプリケーションサービス（レプリケーションサービスの URL）にレプリケートすることで機能します。 その後、アセットはオンデマンド画像配信サービス（画像サービス URL）によって配信されます。
+Dynamic Media 画像配信は、ビデオサムネイルなどの画像アセットを Experience Manager Author から公開し、そのアセットをアドビのオンデマンドのレプリケーションサービス（レプリケーションサービスの URL）にレプリケートすることで機能します。 オンデマンド画像配信サービス（画像サービス URL）は、アセットを配信します。
 
 次の手順を実行します。
 
 1. [認証を設定](#setting-up-authentication)します。
 1. [レプリケーションエージェントを設定](#configuring-the-replication-agent)します。
 
-レプリケーションエージェントは、画像、ビデオのメタデータ、セットなどのダイナミックメディアアセットを、アドビにホストされた画像サービスに公開します。 レプリケーションエージェントはデフォルトでは有効でありません。
+レプリケーションエージェントは、画像、ビデオのメタデータ、セットなどのダイナミックメディアアセットを、アドビにホストされた画像サービスに公開します。 Adobeでは、デフォルトでレプリケーションエージェントは有効になっていません。
 
 レプリケーションエージェントを設定後、[正しく設定されていることを検証およびテスト](#validating-the-replication-agent-for-dynamic-media)する必要があります。 ここでは、これらの手順について説明します。
 
@@ -288,19 +288,19 @@ Dynamic Media はデフォルトでは有効になっていません。 ただ�
 >
 >PTIFF 作成のデフォルトのメモリ制限は、すべてのワークフローで 3 GB です。 例えば、他のワークフローを一時停止して、3 GB のメモリを必要とする 1 個の画像を処理できます。または、それぞれ 300 MB のメモリを必要とする 10 個の画像を並行して処理できます。
 >
->このメモリ制限は変更でき、使用可能なシステムリソースおよび処理する画像コンテンツのタイプに合わせます。 大きなアセットが多数あり、システムに十分なメモリがある場合、この制限を引き上げると、画像を並行して処理することができます。
+>このメモリ制限は変更でき、使用可能なシステムリソースおよび処理する画像コンテンツのタイプに合わせます。 多数の大きなアセットと十分なシステムメモリがある場合に、画像を並行して処理できるようにするには、この制限を増やします。
 >
->最大メモリ制限を超えるメモリを必要とする画像は、拒否されます。
+>最大メモリ制限を超えるメモリを必要とする画像は、却下されます。
 >
 >PTIFF 作成のメモリ制限を変更するには、**[!UICONTROL ツール]**／**[!UICONTROL 運営]**／**[!UICONTROL Web コンソール]**／**[!UICONTROL Adobe CQ Scene7 PTiffManager]** に移動して、**[!UICONTROL maxMemory]** の値を変更します。
 
 ### 認証の設定 {#setting-up-authentication}
 
-Dynamic Media 画像配信サービスに画像をレプリケートするには、作成者にレプリケーション認証を設定します。 最初にキーストアを取得し、次に **[!UICONTROL dynamic-media-replication]** ユーザーの下に保存して設定します。 キーストアファイルとプロビジョニング処理中に必要な資格情報が記載されたウェルカムメールが会社の管理者に送信されます。 この情報を受け取っていない場合は、アドビカスタマーサポートにお問い合わせください。
+Dynamic Media 画像配信サービスに画像をレプリケートするには、作成者にレプリケーション認証を設定します。 最初にキーストアを取得し、次に **[!UICONTROL dynamic-media-replication]** ユーザーの下に保存して設定します。 プロビジョニング処理中に、キーストアファイルと必要な資格情報が記載されたウェルカムメールが会社の管理者に送信されています。 この情報を受け取っていない場合は、アドビカスタマーサポートにお問い合わせください。
 
 **認証を設定するには：**
 
-1. キーストアファイルとパスワードをお持ちでない場合は、アドビカスタマーサポートにお問い合わせください。 この情報は、プロビジョニングに必要な部分です。 キーがアカウントに関連付けられます。
+1. キーストアファイルとパスワードをまだお持ちでない場合は、キーストアファイルとパスワードの提供についてアドビカスタマーサポートにお問い合わせください。 この情報は、プロビジョニングに必要な部分です。 キーがアカウントに関連付けられます。
 
 1. Experience Manager で、Experience Manager ロゴを選択してグローバルナビゲーションコンソールにアクセスし、**[!UICONTROL ツール]**／**[!UICONTROL セキュリティ]**／**[!UICONTROL ユーザー]**&#x200B;に移動してください。
 
@@ -322,9 +322,9 @@ Dynamic Media 画像配信サービスに画像をレプリケートするには
 
 1. **[!UICONTROL dynamic-media-replication のユーザー設定を編集]**&#x200B;ページで「**秘密鍵をキーストアファイルから追加**」領域を展開し、以下の情報を追加します（下の画像を参照）。
 
-   * 「**[!UICONTROL 新しいエイリアス]**」フィールドで、後でレプリケーション設定で使用するエイリアスの名前を入力します。 例えば、 `replication` をエイリアスとして使用できます。
+   * 「**[!UICONTROL 新しいエイリアス]**」フィールドで、後でレプリケーション設定で使用するエイリアスの名前を入力します。 例えば、`replication`をエイリアスとして使用します。
    * 「**[!UICONTROL キーストアファイル]**」を選択します。 アドビから提供されたキーストアファイルに移動して選択し、「**[!UICONTROL 開く]**」をタップします。
-   * 「**[!UICONTROL キーストアファイルパスワード]**」フィールドで、キーストアファイルパスワードを入力します。 これは、手順 5 で作成したキーストアパスワード&#x200B;**ではなく**、プロビジョニング中に送信されたウェルカムメールでアドビから提供されたキーストアファイルパスワードです。 キーストアファイルパスワードを受け取っていない場合は、アドビのカスタマーサポートにお問い合わせください。
+   * 「**[!UICONTROL キーストアファイルパスワード]**」フィールドで、キーストアファイルパスワードを入力します。 これは、手順 5 で作成したキーストアパスワード&#x200B;**ではなく**、プロビジョニング中に送信されたウェルカムメールでアドビから提供されたキーストアファイルパスワードです。 キーストアファイルのパスワードを受け取っていない場合は、アドビカスタマーサポートにお問い合わせください。
    * 「**[!UICONTROL 秘密鍵のパスワード]**」フィールドで、秘密鍵のパスワードを入力します（以前の手順で指定した秘密鍵のパスワードと同じでも可）。 秘密鍵のパスワードは、プロビジョニング中にアドビから送信されたウェルカムメールに記載されています。 秘密鍵のパスワードを受け取っていない場合は、アドビのカスタマーサポートにお問い合わせください。
    * 「**[!UICONTROL 秘密鍵エイリアス]**」フィールドに、秘密鍵のエイリアスを入力します。 例えば、`*companyname*-alias` のようになります。 秘密鍵のエイリアスは、プロビジョニング中にアドビから送信されたウェルカムメールに記載されています。 秘密鍵のエイリアスを受け取っていない場合は、アドビのカスタマーサポートにお問い合わせください。
 
@@ -334,7 +334,7 @@ Dynamic Media 画像配信サービスに画像をレプリケートするには
 
    次に、[レプリケーションエージェントを設定](#configuring-the-replication-agent)する必要があります。
 
-### レプリケーションエージェントを設定 {#configuring-the-replication-agent}
+### レプリケーションエージェントを設定する {#configuring-the-replication-agent}
 
 1. Experience Manager で、Experience Manager のロゴを選択してグローバルナビゲーションコンソールにアクセスし、**[!UICONTROL ツール]**／**[!UICONTROL デプロイメント]**／**[!UICONTROL レプリケーション]**／**[!UICONTROL 作成者のエージェント]**&#x200B;に移動してください。
 1. 作成者のエージェントページで、**[!UICONTROL Dynamic Media ハイブリッド画像レプリケーション（s7delivery）]**&#x200B;を選択します。
@@ -343,9 +343,9 @@ Dynamic Media 画像配信サービスに画像をレプリケートするには
 
    * **[!UICONTROL 有効]** - レプリケーションエージェントを有効にするには、このチェックボックスを選択します。
    * **[!UICONTROL 地域]** - 北米、ヨーロッパまたはアジアから適切な地域を設定します。
-   * **[!UICONTROL テナント ID]** - この値は、レプリケーションサービスに公開している会社またはテナントの名前です。 この値は、プロビジョニング中に送信されたウェルカムメールでアドビから提供されたテナント ID です。 この情報を受け取っていない場合は、アドビカスタマーサポートにお問い合わせください。
+   * **[!UICONTROL テナント ID]** – この値は、レプリケーションサービスに公開している組織/テナントの名前です。 この値は、プロビジョニング中に送信されたウェルカムメールでアドビから提供されたテナント ID です。 この情報を受け取っていない場合は、アドビカスタマーサポートにお問い合わせください。
    * **[!UICONTROL キーストアのエイリアス]** - この値は、[認証の設定](#setting-up-authentication)で鍵を生成するときに設定した、**新しいエイリアス**&#x200B;の値と同じです（例えば、`replication`）。 （[認証の設定](#setting-up-authentication)のステップ 7 を参照。）
-   * **[!UICONTROL キーストアのパスワード]** - **[!UICONTROL キーストアを作成]**&#x200B;をタップして作成したキーストアのパスワードです。 このパスワードはアドビが提供するものではありません。 [認証の設定](#setting-up-authentication)のステップ 5 を参照してください。
+   * **[!UICONTROL キーストアのパスワード]** - **[!UICONTROL キーストアの作成]**&#x200B;を選択したときに作成されたキーストアのパスワード。 このパスワードはアドビが提供するものではありません。 [認証の設定](#setting-up-authentication)のステップ 5 を参照してください。
 
    次の画像はサンプルデータが入力されたレプリケーションエージェントを示します。
 
@@ -375,19 +375,19 @@ Replication test succeeded
 
 >[!NOTE]
 >
->次のいずれかを実行してチェックすることもできます。
+>次のいずれかを実行して、確認することもできます。
 >
->* レプリケーションログをチェックして、アセットがレプリケートされていることを確認します。
+>* アセットがレプリケートされていることを確認するには、レプリケーションログを確認します。
 >* 画像を公開します。 画像を選択してドロップダウンメニューから&#x200B;**[!UICONTROL ビューア]**&#x200B;を選択し、ビューアプリセットを選択します。 **[!UICONTROL URL]**&#x200B;を選択します。 画像が表示されることを確認するには、URL パスをコピーしてブラウザーに貼り付けます。
 >
 
 ### 認証のトラブルシューティング {#troubleshooting-authentication}
 
-認証を設定するときに発生する可能性がある問題と、その解決策を紹介します。 問題を確認する前に、レプリケーションが設定済みであることを確認してください。
+認証を設定する際に発生する可能性のある問題とその解決策を以下に示します。 問題を確認する前に、レプリケーションが設定済みであることを確認してください。
 
 #### 問題：HTTP ステータスコード 401 が「Authorization Required（認可が必要）」というメッセージとともに返る {#problem-http-status-code-with-message-authorization-required}
 
-この問題は、`dynamic-media-replication` ユーザーのキーストアの設定に失敗したことによって発生する可能性があります。
+`dynamic-media-replication` ユーザーのKeyStoreの設定に失敗すると、この問題が発生します。
 
 ```shell
 Replication test to s7delivery:https://s7bern.macromedia.com:8580/is-publish/
@@ -430,7 +430,7 @@ Replication test to s7delivery:https://<localhost>:8580/is-publish/
 
 #### 問題：InvalidAlgorithmParameterException {#problem-invalidalgorithmparameterexception}
 
-この問題は Experience Manager オーサーインスタンスの設定エラーが原因です。 オーサー環境で Java™ プロセスが正しい `javax.net.ssl.trustStore` を取得していません。 このエラーは次のレプリケーションログで確認できます。
+この問題は Experience Manager オーサーインスタンスの設定エラーが原因です。 作成者のJava™ プロセスが正しい`javax.net.ssl.trustStore`を取得していません。 このエラーは次のレプリケーションログで確認できます。
 
 ```shell
 14.04.2016 09:37:43 - Transfer failed for ReplicationAction{type=TEST, path[0]='/content/dam', time=1460651862089, userId='admin', revision='null'}. java.io.IOException: Failed to execute request 'https://<localhost>:8580/is-publish/publish-receiver?Cmd=Test&RootId=rbrough-osx2': java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
@@ -451,7 +451,7 @@ Experience Manager オーサーのJava™ プロセスで、システムプロ�
 
 #### 問題：キーストアが設定されていないか初期化されていない {#problem-keystore-is-either-not-set-up-or-it-is-not-initialized}
 
-この問題は、ホットフィックスまたは機能パックにより dynamic-media-user またはキーストアノードが上書きされたことが原因で発生する可能性があります。
+dynamic-media-user ノードまたはkeystore ノードを上書きするホットフィックスまたは機能パックは、この問題を引き起こします。
 
 レプリケーションログの例は次のとおりです。
 
@@ -480,7 +480,7 @@ Replication test to s7delivery:https://replicate-na.assetsadobe.com/is-publish
 
 #### 問題：公開エージェントが OAuth ではなく SSL を使用している {#problem-publish-agent-is-using-ssl-instead-of-oauth}
 
-この問題は、ホットフィックスまたは機能パックが正しくインストールされなかったか、設定を上書きしたために発生したと考えられます。
+ホットフィックスまたは機能パックが正しくインストールされなかったり、設定が上書きされたりすると、この問題が発生します。
 
 レプリケーションログの例は次のとおりです。
 
@@ -521,8 +521,8 @@ Replication test to s7delivery:https://replicate-na.assetsadobe.com/is-publish
 **設定をテストするには：**
 
 1. 画像アセットをアップロードします。 （Assets で、**[!UICONTROL 作成]**／**[!UICONTROL ファイル]**&#x200B;に移動してファイルを選択します。）
-1. ワークフローが完了するまで待ちます。
-1. 画像アセットを公開します （アセットを選択して&#x200B;**[!UICONTROL クイック公開]**&#x200B;を選択します。）
+1. ワークフローを完了するには、お待ちください。
+1. 画像アセットを公開します。 （アセットを選択して&#x200B;**[!UICONTROL クイック公開]**&#x200B;を選択します。）
 1. 画像を開いて画像のレンディションに移動し、「**[!UICONTROL レンディション]**」をタップします。
 
    ![chlimage_1-510](assets/chlimage_1-510.png)
@@ -541,7 +541,7 @@ Dynamic Media クラウドサービスは、画像とビデオのハイブリッ
 
 >[!NOTE]
 >
->Dynamic Media クラウドサービスを設定する前に、パブリッシュインスタンスを設定しておく必要があります。 Dynamic Media クラウドサービスを設定する前に、レプリケーションも設定しておく必要があります。
+>Dynamic Media クラウドサービスを設定する前に、パブリッシュインスタンスを設定しておく必要があります。 Dynamic Media Cloud Servicesを設定する前に、レプリケーションを設定します。
 
 **Dynamic Media クラウドサービスを設定するには：**
 
@@ -561,7 +561,7 @@ Dynamic Media クラウドサービスは、画像とビデオのハイブリッ
 
 Dynamic Media ハイブリッドを使用する複数の Experience Manager インストールにまたがってビデオレポートを設定できます。
 
-**用途：** Dynamic Media 設定（6.3 以前）を設定すると、ビデオレポートを含む様々な機能が開始されます。 設定時には、地域の Analytics 企業内にレポートスイートが作成されます。 複数のオーサーノードを設定すると、ノードごとに異なるレポートスイートが作成されます。 このため、インストール間でレポートデータの整合性が取れなくなります。 さらに、すべてのオーサーノードが同じハイブリッドパブリッシュサーバーを参照している場合、最後のオーサーノードでのインストール時に、すべてのビデオレポートの報告先となるレポートスイートが変更されてます。 この問題が発生すると、過剰な数のレポートスイートによって Analytics システムが過負荷状態に陥ります。
+**使用するタイミング：** Dynamic Media設定（6.3より前）を設定すると、ビデオレポートを含む多くの機能が開始されます。 設定時には、地域の Analytics 企業内にレポートスイートが作成されます。 複数のオーサーノードを設定すると、ノードごとに異なるレポートスイートが作成されます。 このため、インストール間でレポートデータの整合性が取れなくなります。 さらに、すべてのオーサーノードが同じハイブリッドパブリッシュサーバーを参照している場合、最後のオーサーノードでのインストール時に、すべてのビデオレポートの報告先となるレポートスイートが変更されます。 この問題が発生すると、過剰な数のレポートスイートによって Analytics システムが過負荷状態に陥ります。
 
 **基本を学ぶ：**&#x200B;ビデオレポートを設定するには、次の 3 つのタスクを実行します。
 
@@ -576,14 +576,14 @@ Dynamic Media ハイブリッドを使用する複数の Experience Manager イ�
 1. Dynamic Media 設定（6.3 以前）をまだ設定していない場合は、設定します。
 1. （オプション）レポートスイート ID を表示してコピーします（JCR へのアクセス権が必要）。 レポートスイート ID は必須ではありませんが、あると検証が容易になります。
 1. パッケージマネージャーを使用してパッケージを作成します。
-1. パッケージを編集してフィルターを含めます。
+1. フィルターを含めるには、パッケージを編集します。
 
    Experience Manager：`/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`
 
 1. パッケージをビルドします。
 1. ビデオ分析プリセットパッケージをダウンロードまたは共有して、後続の新しいオーサーノードで共有できるようにします。
 
-### 追加のオーサーノードを設定する前にビデオ分析プリセットパッケージをインストールする {#installing-the-video-analytics-preset-package-before-you-configure-additional-author-nodes}
+### 追加のオーサーノードを設定する前にビデオ分析プリセットパッケージをインストールする。 {#installing-the-video-analytics-preset-package-before-you-configure-additional-author-nodes}
 
 このタスクは、Dynamic Media 設定（6.3 より前）を行う&#x200B;***前に***&#x200B;実施してください。 そうしないと、別の未使用のレポートスイートが作成されてしまいます。 さらに、ビデオレポートは正しく動作し続けるものの、データの収集が最適化されません。
 
@@ -591,7 +591,7 @@ Dynamic Media ハイブリッドを使用する複数の Experience Manager イ�
 
 1. 先ほど作成したビデオ分析プリセットパッケージをパッケージマネージャーにアップロードします。
 1. ビデオ分析プリセットパッケージをインストールします。
-1. Dynamic Media 設定（6.3 以前）を設定します。
+1. Dynamic Media 設定（6.3 以前）
 
 ### パッケージインストールの検証とデバッグ {#verifying-and-debugging-the-package-installation}
 
@@ -600,7 +600,7 @@ Dynamic Media ハイブリッドを使用する複数の Experience Manager イ�
    * **JCR経由でビデオ分析プリセットを確認する**
      JCR経由でVideo Analytics プリセットを確認するには、CRXDE Liteにアクセスする必要があります。
 
-     Experience Manager の CRXDE Lite で、次に移動します。`/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`
+     Experience Manager — CRXDE Liteで、`/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`に移動します
 
      例：`https://localhost:4502/crx/de/index.jsp#/conf/global/settings/dam/dm/presets/analytics/jcr%3Acontent/userdata`
 
@@ -627,7 +627,7 @@ Dynamic Media ハイブリッドを使用する複数の Experience Manager イ�
 
      `https://localhost:4502/mnt/overlay/dam/gui/content/s7dam/videoreports/videoreport.html`
 
-     次のエラーメッセージが表示された場合は、レポートスイートは使用可能ですが、未入力です。 新しいインストールでは、システムがデータの収集を開始する前であれば、このエラーは正しく、むしろ望ましいと言えます。
+     次のエラーメッセージが表示された場合は、レポートスイートは使用可能ですが、未入力です。 このエラーは、システムがデータを収集する前に、新しいインストールで正しく実行されます。
 
    ![screen_shot_2018-05-23at52254pm](assets/screen_shot_2018-05-23at52254pm.png)
 
@@ -643,15 +643,15 @@ Dynamic Media ハイブリッドを使用する複数の Experience Manager イ�
 
 ### ビデオレポートの設定のトラブルシューティング {#troubleshooting-the-video-reporting-configuration}
 
-* インストール中に Analytics API サーバーへの接続がタイムアウトすることがあります。 インストール中に接続が 20 回再試行されますが、それでも失敗します。 この状況が発生すると、ログファイルに複数のエラーが記録されます。 `SiteCatalystReportService` を検索します。
+* インストール中に、Analytics API サーバーへの接続がタイムアウトすることがあります。 インストール中に接続が 20 回再試行されますが、それでも失敗します。 この状況が発生すると、ログファイルに複数のエラーが記録されます。 `SiteCatalystReportService` を検索します。
 * 最初に分析プリセットパッケージをインストールしないと、レポートスイートが新規作成されてしまう可能性があります。
-* Experience Manager 6.3 からExperience Manager 6.4 またはExperience Manager 6.4.1 にアップグレードした後で、Dynamic Media 設定（6.3 以前）を設定すると、引き続きレポートスイートが作成されます。 これは既知の問題であり、AEM 6.4.2 で修正される予定です。
+* Experience Manager 6.3 から Experience Manager 6.4 または Experience Manager 6.4.1 にアップグレードした後で、Dynamic Media Configuration（Pre 6.3）を設定すると、引き続きレポートスイートが作成されます。 これは既知の問題であり、AEM 6.4.2 で修正される予定です。
 
 ### ビデオ分析プリセットについて {#about-the-video-analytics-preset}
 
-ビデオ分析プリセット（単に分析プリセットと呼ばれることもある）は、Dynamic Media 内でビューアプリセットの隣に格納されます。 これは基本的にはビューアプリセットと同じですが、AppMeasurement および Video Heartbeat レポートの設定に使用される情報が付加されています。
+ビデオ分析プリセット（分析プリセットと呼ばれます）は、Dynamic Mediaのビューアプリセットの横に保存されます。 これはビューアプリセットと同じですが、Adobe AppMeasurementとビデオハートビートレポートの設定に使用する情報が含まれています。
 
-このプリセットのプロパティは次のとおりです。
+プリセットのプロパティは次のとおりです。
 
 * `reportSuite`
 * `trackingServer`
@@ -662,7 +662,7 @@ Experience Manager 6.4 以降のバージョンでは、このプリセットを
 
 ## カタログ設定をレプリケートする {#replicating-catalog-settings}
 
-設定プロセスの一環として、ご自身のデフォルトのカタログ設定を JCR を通じて公開する必要があります。 カタログ設定をレプリケートするには、以下の手順に従います。
+設定プロセスの一環として、デフォルトのカタログ設定を JCR を通じて公開する必要があります。 カタログ設定をレプリケートするには、以下の手順に従います。
 
 1. ターミナルウィンドウで次を実行します。
 
@@ -677,7 +677,7 @@ Experience Manager 6.4 以降のバージョンでは、このプリセットを
 
 ## ビューアプリセットをレプリケートします。 {#replicating-viewer-presets}
 
-ビューアプリセットを使用して *アセットを配信するには、* ビューアプリセットをレプリケートおよび公開する必要があります。 （アセットの URL または埋め込みコードを取得するには、すべてのビューアプリセットをアクティブ化&#x200B;*および*レプリケートする必要があります。
+ビューアプリセットを使用してアセットを配信するには、ビューアプリセットを複製または公開する必要があります。 アセットのURLまたは埋め込みコードを取得するには、すべてのビューアプリセットをアクティブ化してレプリケートする必要があります。
 詳細情報に関しては、[ビューアプリセットを公開する](/help/assets/managing-viewer-presets.md#publishing-viewer-presets)を参照してください。
 
 >[!NOTE]
@@ -688,7 +688,7 @@ Experience Manager 6.4 以降のバージョンでは、このプリセットを
 
 Dynamic Media 以外のデプロイメントでは、*すべて*&#x200B;のアセット（画像とビデオの両方）を Experience Manager オーサー環境から Experience Manager パブリッシュノードにレプリケートします。 Experience Manager のパブリッシュサーバーもアセットを配信するので、このワークフローが必要になります。
 
-ただし Dynamic Media のデプロイメントでは、アセットがクラウドによって配信されるので、上記のアセットを Experience Manager パブリッシュノードにレプリケートする必要がありません。 そのような「ハイブリッドパブリッシング」ワークフローでは、ストレージコストの増大を防ぎ、アセットをレプリケートするための処理時間を短縮します。 Dynamic Media ビューア、サイトページ、静的コンテンツなどのその他のコンテンツは、引き続き Experience Manager パブリッシュノードから配信されます。
+ただし、Dynamic Mediaのデプロイメントでは、クラウドがアセットを配信するため、同じアセットをExperience Manager パブリッシュノードにレプリケートする必要はありません。 そのような「ハイブリッドパブリッシング」ワークフローでは、ストレージコストの増大を防ぎ、アセットをレプリケートするための処理時間を短縮します。 Dynamic Media ビューア、サイトページ、静的コンテンツなどのその他のコンテンツは、引き続き Experience Manager パブリッシュノードから配信されます。
 
 アセットのレプリケートに加えて、次のアセット以外の要素もレプリケートされます。
 
@@ -737,7 +737,7 @@ Dynamic Media を（1）実稼動で画像に使用している場合、*また�
    <td><p>Adobe Dynamic Media クラウドレプリケーションサービスの URL ではなく、Experience Manager パブリッシュサーバーを指すようにトランスポート URI を設定します。 このフィルターを設定すると、Experience Manager パブリッシュインスタンスではなく、Dynamic Media Classic でアセットを配信できます。</p> <p>デフォルトの「filter-images」、「filter-sets」、「filter-video」では次のようになります。</p>
     <ul>
      <li>PTIFF 画像、プロキシビデオのレンディション、メタデータがレプリケーションに含まれます。 ただし、Experience Manager - Dynamic Media Classic 統合を実行している場合は、これらは JCR に存在しないので、実質的には何も起こりません。</li>
-     <li>オリジナル画像、静的画像レンディション、オリジナルビデオ、静的サムネールのレンディションがレプリケーションから除外されます。 代わりに、Dynamic Media Classic が画像およびビデオのアセットを配信します。</li>
+     <li>オリジナル画像、静的画像レンディション、オリジナルビデオ、静的サムネイルのレンディションをレプリケーションから除外します。 代わりに、Dynamic Media Classic が画像およびビデオのアセットを配信します。</li>
     </ul> </td>
   </tr>
  </tbody>
@@ -762,11 +762,11 @@ Dynamic Media をビデオのみに使用している場合は、次の手順に
 1. 左側のフォルダーツリーで、`/etc/replication/agents.author/publish` に移動します。
 1. `jcr:content` を探して右クリックし、「**[!UICONTROL 貼り付け]**」を選択します。
 
-これにより、再生に必要なビデオのポスター画像とビデオのメタデータを配信するように、Experience Manager のパブリッシュインスタンスが設定されます。ビデオ自体は、Dynamic Media クラウドサービスによって配信されます。 また、パブリッシュインスタンスに不要な元のビデオと静的なサムネールのレンディションがフィルターによってレプリケーションから除外されます。
+これらの手順は、Experience Manager パブリッシュインスタンスを設定して、再生に必要なビデオポスター画像とビデオメタデータを配信し、Dynamic Media Cloud Serviceはビデオ自体を配信します。 また、パブリッシュインスタンスに不要な元のビデオと静的なサムネイルのレンディションが、フィルターによってレプリケーションから除外されます。
 
-### 実稼動以外のデプロイメントでの画像用アセットフィルターのセットアップ {#setting-up-asset-filters-for-imaging-in-non-production-deployments}
+### 本番以外のデプロイメントでのイメージング用アセットフィルターの設定 {#setting-up-asset-filters-for-imaging-in-non-production-deployments}
 
-実稼動以外のデプロイメントで画像に Dynamic Media を使用している場合は、次の手順に従ってレプリケーション用のアセットフィルターを設定します。
+Dynamic Media for Imagingを使用して、実稼動以外のデプロイメントでレプリケーション用のアセットフィルターを設定するには、次の手順に従います。
 
 1. Experience Manager で、Experience Manager のロゴを選択してグローバルナビゲーションコンソールにアクセスし、**[!UICONTROL ツール]**／**[!UICONTROL デプロイメント]**／**[!UICONTROL レプリケーション]**／**[!UICONTROL 作成者のエージェント]**&#x200B;に移動します。
 1. 作成者のエージェントページで、「**[!UICONTROL デフォルトエージェント（公開）]**」を選択します。
@@ -789,7 +789,7 @@ Dynamic Media をビデオのみに使用している場合は、次の手順に
 >
 >1 人の作成者に異なるフィルターが多数ある場合は、各エージェントに異なるユーザーを割り当てる必要があります。 Granite コードでは、ユーザーごとに 1 つのフィルターというモデルが適用されます。 フィルターを設定するたびに、必ず異なるユーザーを使用してください。
 >
->1 つのサーバーで複数のフィルターを使用していますか？ 例えば、公開するレプリケーション用にフィルターを 1 つ使用し、s7delivery 用にもう 1 つフィルターを使用しているケースです。 その場合は、`jcr:content` ノードで、これら 2 つのフィルターに異なる **userId** を割り当てる必要があります。 次の画像を参照してください。
+>1 つのサーバーで複数のフィルターを使用していますか？ 例えば、公開するレプリケーション用にフィルターを 1 つ使用し、s7delivery 用にもう 1 つフィルターを使用しているケースです。 その場合は、これらの2つのフィルターに`jcr:content` ノードで異なる&#x200B;**userId**&#x200B;が割り当てられていることを確認する必要があります。 次の画像を参照してください。
 
 ![image-2018-01-16-10-26-28-465](assets/image-2018-01-16-10-26-28-465.png)
 
@@ -812,7 +812,7 @@ Dynamic Media をビデオのみに使用している場合は、次の手順に
 
    このフィルターを形式に関係なくすべての画像に適用するには、値を `image/*` に設定します。`*` は、あらゆる形式のすべての画像に適用される正規表現です。
 
-   このフィルターを JPEG タイプの画像のみに適用するには、`image/jpeg` という値を入力します。
+   フィルターをJPEG型の画像にのみ適用するには、値`image/jpeg`を入力します。
 
 1. レプリケーションに含める、または除外するレンディションを定義します。
 
@@ -830,9 +830,9 @@ Dynamic Media をビデオのみに使用している場合は、次の手順に
 
    ![chlimage_1-513](assets/chlimage_1-4.png)
 
-   上記の例を使用して PTIFF（Pyramid TIFF）のみをレプリケートする場合は、`+cqdam,*` と入力します。この値は、`cqdam` で始まるすべてのレンディションを含むことを示します。 この例では、該当するレンディションは `cqdam.pyramid.tiff` です。
+   上記の例を使用して、PTIFF （ピラミッドTIFF）をレプリケートするには、`+cqdam,*`と入力します。この値には、`cqdam`で始まるすべてのレンディションが含まれます。 この例では、該当するレンディションは `cqdam.pyramid.tiff` です。
 
-   オリジナルのみをレプリケートする場合は、`+original` と入力します。
+   オリジナルを複製するには、`+original`と入力します。
 
 ## Dynamic Media 画像サーバーの設定 {#configuring-dynamic-media-image-server-settings}
 
@@ -840,9 +840,9 @@ Dynamic Media 画像サーバーの設定では、Adobe CQ Scene7 ImageServer �
 
 >[!NOTE]
 >
->Dynamic Media は、[有効にした後](#enabling-dynamic-media)、すぐに標準の機能を実行することができます。 ただし、オプションで、Dynamic Media 画像サーバーを特定の仕様や要件に合うように設定することで、インストール環境を細かく調整することもできます。
+>Dynamic Mediaは、有効になった直後[に機能します](#enabling-dynamic-media)。 ただし、オプションで、Dynamic Media 画像サーバーを特定の仕様や要件に合うように設定することで、インストール環境を細かく調整することもできます。
 
-**前提条件** - Dynamic Media 画像サーバーを設定する&#x200B;*前に*、Windows® の VM に Microsoft® Visual C++ ライブラリがインストールされていることを確認します。 Dynamic Media 画像サーバーを実行するには、このライブラリが必要です。 [ここから Microsoft® Visual C++ 2010 再頒布可能パッケージ（x64）をダウンロード](https://www.microsoft.com/ja-jp/download/details.aspx?id=26999)できます。
+**前提条件** — Windows® VMに、Dynamic Media Image Serverの実行に必要なMicrosoft® Visual C++ ライブラリが含まれていることを確認します。 [Microsoft® Visual C++ 2010再頒布可能パッケージ （x64）をこちらからダウンロード &#x200B;](https://www.microsoft.com/ja-jp/download/details.aspx?id=26999)。
 
 Dynamic Media 画像サーバーを設定するには：
 
@@ -872,11 +872,11 @@ Dynamic Media 画像サーバーを設定するには：
 
 1. 「**[!UICONTROL 保存]**」を選択します。
 1. バンドルのリストで、Adobe CQ Scene7 PlatformServer の右にある「**[!UICONTROL 編集]**」アイコンを選択します。
-1. 「Adobe CQ Scene7 Platform Server」ダイアログボックスで、次のデフォルト値のオプションを設定します。
+1. 「Adobe CQ Scene7 PlatformServer」ダイアログボックスで、次のデフォルト値のオプションを設定します。
 
    >[!NOTE]
    >
-   >Dynamic Media Image Server は、独自のディスクキャッシュを使用して応答をキャッシュします。 Experience Manager の HTTP キャッシュと Dispatcher を使用して Dynamic Media 画像サーバーからの応答をキャッシュすることはできません。
+   >Dynamic Media Image Server は、独自のディスクキャッシュを使用して応答をキャッシュします。 Experience Manager の HTTP キャッシュと Dispatcher を使用して Dynamic Media Image Server からの応答をキャッシュすることはできません。
 
    | プロパティ | デフォルト値 | 説明 |
    |---|---|---|
@@ -895,11 +895,11 @@ Dynamic Media 画像サーバーを設定するには：
 
 ![CRXDE Lite で Image Server を設定する](assets/configimageservercrxdelite.png)
 
-プロパティの値を変更するには、下の表に記載されているように、新しい値を入力します。
+新しい値を入力して、次の表に示すプロパティ値を変更します。
 
 デフォルトのマニフェストに対する変更が完了したら、ページの左上隅にある「**[!UICONTROL すべて保存]**」を選択します。
 
-「**[!UICONTROL アクセス制御]**」タブ（「プロパティ」タブの右）を選択し、everyone および dynamic-media-replication ユーザーのアクセス制御権限を `jcr:read` に設定してください。
+「**[!UICONTROL アクセス制御]**」タブ（「プロパティ」タブの右側）を選択し、すべてのユーザーとdynamic-media-replication ユーザーのアクセス制御権限を`jcr:read`に設定してください。
 
 ![CRXDE Lite での Image Server の設定とアクセス制御タブの設定](assets/configimageservercrxdeliteaccesscontroltab.png)
 
@@ -927,7 +927,7 @@ Adobe のカラーマネジメントは ICC（International Color Consortium）�
 
 Dynamic Media カラーマネジメントを設定して、CMYK、RGB またはグレー出力を使用する画像プリセットを設定できます。 [画像プリセットの設定](/help/assets/managing-image-presets.md)を参照してください。
 
-高度な事例では、手動設定の `icc=` 修飾子を使用して、出力カラープロファイルを明示的に選択することもあります。
+高度なユースケースでは、手動の設定`icc=`修飾子を使用して、出力カラープロファイルを明示的に選択します。
 
 * `icc` – [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=ja](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=ja)
 
@@ -1037,7 +1037,7 @@ Dynamic Media のカラーマネジメント機能を使用するには、機能
 
    >[!NOTE]
    >
-   >プロパティ名は大文字と小文字が区別され、すべて小文字にする必要があります。
+   >プロパティ名は大文字と小文字を区別し、すべて小文字にする必要があります。
 
    **カラープロファイルの表**
 
@@ -1215,14 +1215,14 @@ Dynamic Media のカラーマネジメント機能を使用するには、機能
 
 1. **[!UICONTROL すべて保存]** を選択します。
 
-例えば、**[!UICONTROL iccprofilergb]** を `sRGB` に、**[!UICONTROL iccprofilecmyk]** を **[!UICONTROL WebCoated]** に設定できます。
+例えば、**[!UICONTROL iccprofilergb]**&#x200B;を`sRGB`に、**[!UICONTROL iccprofilecmyk]**&#x200B;を&#x200B;**[!UICONTROL WebCoated]**&#x200B;に設定します。
 
 これにより、次の操作が行われます。
 
 * RGB 画像と CMYK 画像のカラー補正を有効にします。
 * カラープロファイルを持たない RGB 画像は、*sRGB* カラースペースにあると見なされます。
 * カラープロファイルを持たない CMYK 画像は、*WebCoated* カラースペースにあると見なされます。
-* RGB 出力を返す動的レンディションは、RGB 出力を *sRGB *カラースペース内で返します。
+* RGB 出力を返す動的レンディションは、RGB 出力を *sRGB* カラースペース内で返します。
 * CMYK 出力を返す動的レンディションは、CMYK 出力を *WebCoated* カラースペース内で返します。
 
 ## アセットの配信 {#delivering-assets}
@@ -1247,7 +1247,7 @@ Dynamic Media のカラーマネジメント機能を使用するには、機能
   </tr>
   <tr>
    <td>ビューアーの埋め込みコードをコピー</td>
-   <td><p>「埋め込みコードをコピー」ダイアログボックスに、次のようなコードスニペットが表示されます（コード例はデモ専用です）。</p> <p><code class="code">&lt;style type="text/css"&gt;
+   <td><p>「埋め込みコードをコピー」ダイアログに、次のようなコードスニペットが表示されます（コード例はサンプル専用です）。</p> <p><code class="code">&lt;style type="text/css"&gt;
        &#x200B;#s7basiczoom_div.s7basiczoomviewer&lbrace;
        width:100%;
        height:auto;
@@ -1272,4 +1272,4 @@ Dynamic Media のカラーマネジメント機能を使用するには、機能
 
 ### WCM の Dynamic Media コンポーネントとインタラクティブメディアコンポーネント {#wcm-dynamic-media-and-interactive-media-components}
 
-Dynamic Media コンポーネントとインタラクティブメディアコンポーネントを参照する WCM ページは、配信サービスを参照します。
+Dynamic Media コンポーネントおよびインタラクティブメディアコンポーネントを参照する WCM ページは、配信サービスを参照します。
