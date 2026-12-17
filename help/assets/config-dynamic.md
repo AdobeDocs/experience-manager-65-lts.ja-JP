@@ -181,7 +181,7 @@ Dynamic Media を画像専用、ビデオ専用、またはその両方の用途
 
 ## Dynamic Media の有効化 {#enabling-dynamic-media}
 
-Adobeは、デフォルトで[Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html)を無効にします。 Dynamic Media機能を利用するには、`dynamicmedia`実行モード （例：`publish`実行モード）を使用してDynamic Mediaを有効にします。 有効にする前に、[技術要件](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)を確認してください。
+Adobeは、デフォルトで[Dynamic Media](https://business.adobe.com/jp/products/experience-manager/assets/dynamic-media.html)を無効にします。 Dynamic Media機能を利用するには、`dynamicmedia`実行モード （例：`publish`実行モード）を使用してDynamic Mediaを有効にします。 有効にする前に、[技術要件](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)を確認してください。
 
 >[!NOTE]
 >
