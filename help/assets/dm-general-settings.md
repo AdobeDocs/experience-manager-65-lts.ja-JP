@@ -41,7 +41,7 @@ Dynamic Mediaの一般設定は、経験豊富なweb サイト開発者やプロ
 
 Dynamic Media公開設定ページでは、Adobe Dynamic Media サーバーからWeb サイトまたはアプリケーションへのアセットの配信方法を決定するデフォルト設定を設定します。 設定が指定されていない場合、Adobe Dynamic Media サーバーは、Dynamic Media公開設定ページで設定されたデフォルト設定に従ってアセットを配信します。
 
-オプションの設定タスクについて詳しくは、[ オプション - Dynamic Mediaのセットアップと設定 – Scene7 モード設定](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)も参照してください。
+オプションの設定タスクについて詳しくは、[&#x200B; オプション - Dynamic Mediaのセットアップと設定 – Scene7 モード設定](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)も参照してください。
 
 >[!NOTE]
 >
@@ -62,7 +62,7 @@ Dynamic Media公開設定ページでは、Adobe Dynamic Media サーバーか�
    * [Adobe Illustrator](#illustrator-tab) タブ
 
    ![Dynamic Mediaの一般設定ページ](/help/assets/assets-dm/dm-general-settings.png)
-   *Dynamic Media の一般設定ページ（**[!UICONTROL 画像編集]**タブが選択済み）*<br><br>
+   *Dynamic Media の一般設定ページ（**[!UICONTROL 画像編集]**&#x200B;タブが選択済み）*<br><br>
 
 1. 作業が完了したら、ページの右上隅付近にある「**[!UICONTROL 保存]**」を選択してください。
 
@@ -96,7 +96,7 @@ Dynamic Media公開設定ページでは、Adobe Dynamic Media サーバーか�
 
   既存の手動切り抜き定義の保存を制御します。
 
-  Dynamic Media ビューアリファレンスガイドの [UploadPostJob ](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html?lang=ja) および [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html?lang=ja) の `preserveCrop` も参照してください。
+  Dynamic Media ビューアリファレンスガイドの [UploadPostJob &#x200B;](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html?lang=ja) および [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html?lang=ja) の `preserveCrop` も参照してください。
 
 ## デフォルトのアップロードオプション {#default-upload-options}
 
