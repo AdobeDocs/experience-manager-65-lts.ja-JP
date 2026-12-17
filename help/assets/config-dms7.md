@@ -24,23 +24,23 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8195d9ca3e7bf4beda02a52a0c1c4fc191e300cf
 workflow-type: tm+mt
-source-wordcount: '6652'
-ht-degree: 98%
+source-wordcount: '6526'
+ht-degree: 81%
 ---
 # Dynamic Media - Scene7 モードの設定{#configuring-dynamic-media-scene-mode}
 
-開発、ステージング、実稼動など、様々な環境で Adobe Experience Manager を使用する場合は、環境ごとに Dynamic Media Cloud Services を設定します。
+異なる環境でAdobe Experience Managerを使用する場合は、それぞれの環境にDynamic Media Cloud サービスを設定します。
 
 ## Dynamic Media - Scene7 モードのアーキテクチャ図 {#architecture-diagram-of-dynamic-media-scene-mode}
 
 以下のアーキテクチャ図に Dynamic Media - Scene7モードの仕組みを示します。
 
-新しいアーキテクチャでは、Experience Manager は、プライマリソースアセットを扱い、Dynamic Media と同期してアセットの処理や公開をおこないます。
+新しいアーキテクチャでは、Experience Manager は、プライマリソースアセットを扱い、Dynamic Media と同期してアセットの処理や公開を行います。
 
-1. プライマリソースアセットが Experience Manager にアップロードされると、Dynamic Media にレプリケートされます。 その時点で、Dynamic Media は、ビデオエンコーディングおよび画像の動的バリアントなど、すべてのアセットの処理とレンディションの生成を扱います。
-（Dynamic Media - Scene7 モードでは、デフォルトのアップロードファイルサイズは 2 GB 以下です。 アップロードファイルのサイズを 2 GB まで 15 GB にするには、 [（オプション）2 GB を超えるアセットのアップロードに対するDynamic Media - Scene7モードの設定](#optional-config-dms7-assets-larger-than-2gb)を参照してください。）
+1. プライマリソースアセットが Experience Manager にアップロードされると、Dynamic Media にレプリケートされます。 その時点で、Dynamic Media は、ビデオエンコーディングおよび画像の動的バリアントなど、すべてのアセット処理とレンディション生成を行います。
+（Dynamic Media - Scene7 モードのデフォルトは2 GB以下です。 最大15 GBのアップロードを有効にするには、[ （オプション） 2 GB](#optional-config-dms7-assets-larger-than-2gb)を超えるアセットのアップロード用にDynamic Media - Scene7 モードを設定するを参照してください。）
 1. レンディションが生成されると、Experience Manager から、リモート Dynamic Media レンディションに安全にアクセスしてプレビューできます（バイナリが Experience Manager インスタンスに送り返されることはありません）。
 1. コンテンツを公開および承認する準備ができると、Dynamic Media サービスがトリガーされ、コンテンツが配信サーバーにプッシュされて、CDN（コンテンツ配信ネットワーク）にコンテンツがキャッシュされます。
 
@@ -48,7 +48,7 @@ ht-degree: 98%
 
 >[!IMPORTANT]
 >
->次の機能では、Adobe Experience Manager - Dynamic Media にバンドルされている標準搭載の CDN を使用する必要があります。 他のカスタム CDN は、これらの機能ではサポートされません。
+>次の機能のリストは、Adobe Experience Manager Dynamic Mediaにバンドルされている標準CDNを使用する必要があります。 他のカスタム CDN は、これらの機能ではサポートされません。
 >
 >* [スマートイメージング](/help/assets/imaging-faq.md)
 >* [キャッシュの無効化](/help/assets/invalidate-cdn-cache-dynamic-media.md)
@@ -59,13 +59,13 @@ ht-degree: 98%
 
 ## Scene7 モードの Dynamic Media の有効化 {#enabling-dynamic-media-in-scene-mode}
 
-[Dynamic Media](https://business.adobe.com/jp/products/experience-manager/assets/dynamic-media.html) はデフォルトで無効になっています。 Dynamic Media の機能を活用するには、Dynamic Media を有効にする必要があります。
+Adobeは、デフォルトで[Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html)を無効にします。 Dynamic Media機能を使用するには、有効にする必要があります。
 
 >[!WARNING]
 >
->Dynamic Media - Scene7 モードは *Experience Manager オーサーインスタンス専用*&#x200B;です。 そのため、`runmode=dynamicmedia_scene7` は、Experience Manager パブリッシュインスタンス&#x200B;*ではなくて* Experience Manager オーサーインスタンスで構成する必要があります。
+>Dynamic Media - Scene7 モードは *Experience Manager オーサーインスタンス専用*&#x200B;です。 したがって、Experience Manager パブリッシュインスタンスではなく、Experience Manager オーサーインスタンスで`runmode=dynamicmedia_scene7`を設定する必要があります。
 
-Dynamic Media を有効にするには、ターミナルウィンドウに次のように入力し（使用されるポートの例は 4502 です）、コマンドラインから `dynamicmedia_scene7` 実行モードを使用して Experience Manager を起動します。
+Dynamic Mediaを有効にするには、コマンドラインから`dynamicmedia_scene7`実行モードを使用してExperience Managerを設定し、ターミナルウィンドウに次のように入力します（使用されるポートの例は4502です）。
 
 ```shell {.line-numbers}
 java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=500000 -jar cq-quickstart-6.5.0.jar -gui -r author,dynamicmedia_scene7 -p 4502
@@ -79,7 +79,7 @@ Experience Manager Dynamic Media を 6.3 から 6.4 または 6.5 にアップ�
 >
 >Experience Manager インスタンスを互換モードで実行する場合（つまり、互換性パッケージがインストールされている場合）、これらのコマンドを実行する必要はありません。
 
-互換パッケージの有無を問わず、すべてのアップグレードについて、次の Linux curl コマンドを実行することにより、Dynamic Media に付属しているデフォルトの標準提供ビューアプリセットをコピーできます。
+互換パッケージの有無を問わず、すべてのアップグレードについて、次の Linux® curl コマンドを実行することにより、Dynamic Media に付属しているデフォルトの標準提供ビューアープリセットをコピーできます。
 
 `curl -u admin:admin -X POST https://<server_address>:<server_port>/libs/settings/dam/dm/presets/viewer.pushviewerpresets.json`
 
@@ -91,14 +91,14 @@ Experience Manager Dynamic Media を 6.3 から 6.4 または 6.5 にアップ�
 
 機能パック 18912 のインストールは&#x200B;*オプション*&#x200B;です。
 
-機能パック 18912 を使用すると、FTP 経由でアセットを一括取り込みするか、Experience Manager で Dynamic Media - ハイブリッドモードまたは Dynamic Media Classic から Dynamic Media - Scene7 モードにアセットを移行できます。 これは、[Adobe Professional Services](https://business.adobe.com/jp/customers/consulting-services/main.html) から入手できます。
+機能パック 18912を使用すると、FTPを介してアセットを一括取り込んだり、Experience ManagerのDynamic Media - ハイブリッドまたはDynamic Media ClassicからDynamic Media - Scene7 モードにアセットを移行したりできます。 これは、[Adobe Professional Services](https://business.adobe.com/customers/consulting-services/main.html) から入手できます。
 
 詳しくは、[一括アセット移行用の機能パック 18912 をインストールする](/help/assets/bulk-ingest-migrate.md)を参照してください。
 
 ## Cloud Services での Dynamic Media 設定の作成 {#configuring-dynamic-media-cloud-services}
 
 <!--
-**Before you configure Dynamic Media** - After you receive your provisioning email with Dynamic Media credentials, you must open the [Dynamic Media Classic desktop application](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=ja#getting-started), then sign in to your account to change your password. The password provided in the provisioning email is system-generated and intended to be a temporary password only. It is important that you update the password so that Dynamic Media Cloud Service is set up with the correct credentials.
+**Before you configure Dynamic Media** - After you receive your provisioning email with Dynamic Media credentials, you must open the [Dynamic Media Classic desktop application](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started), then sign in to your account to change your password. The password provided in the provisioning email is system-generated and intended to be a temporary password only. It is important that you update the password so that Dynamic Media Cloud Service is set up with the correct credentials.
 
    ![dynamicmediaconfiguration2updated](assets/dynamicmediaconfiguration2updated.png)
 
@@ -107,7 +107,7 @@ Experience Manager Dynamic Media を 6.3 から 6.4 または 6.5 にアップ�
 
 1. Experience Manager オーサーモードで、Experience Manager ロゴを選択してグローバルナビゲーションコンソールにアクセスし、ツールアイコンを選択して、**[!UICONTROL Cloud Services]** ／**[!UICONTROL Dynamic Media Configuration]** に移動します。
 1. Dynamic Media 設定ブラウザーページの左側のパネルで、「**[!UICONTROL グローバル]**」を選択して（「**[!UICONTROL グローバル]**」の左側にあるフォルダーアイコンは選択しないでください）、「**[!UICONTROL 作成]**」を選択します。
-1. **[!UICONTROL Dynamic Media 設定を作成]**&#x200B;ページで、タイトル、Dynamic Media アカウントのメールアドレス、パスワードを入力し、地域を選択します。 この情報は、プロビジョニングのメールでアドビから提供されます。 メールを受け取っていない場合は、アドビカスタマーサポートにお問い合せください。
+1. **[!UICONTROL Dynamic Media 設定を作成]**&#x200B;ページで、タイトル、Dynamic Media アカウントのメールアドレス、パスワードを入力し、地域を選択します。 Adobeでは、プロビジョニングメールにこの情報が記載されています。 メールを受け取っていない場合は、アドビカスタマーサポートにお問い合せください。
 
    「**[!UICONTROL Dynamic Media に接続]**」をクリックします。
 
@@ -120,17 +120,17 @@ Experience Manager Dynamic Media を 6.3 から 6.4 または 6.5 にアップ�
 
    「**[!UICONTROL 現在のパスワード]**」フィールドは意図的に事前入力されており、操作時には非表示になっています。
 
-   必要に応じて、パスワードの目のアイコンを選択してパスワードを表示し、入力または再入力したパスワードのスペルを確認できます。 アイコンをもう一度選択すると、パスワードが非表示になります。
+   必要に応じて、入力または再入力したパスワードのスペルを確認するには、パスワードアイコンを選択してパスワードを表示します。 アイコンをもう一度選択すると、パスワードが非表示になります。
 
 1. 「**[!UICONTROL パスワードを繰り返す]**」フィールドに新しいパスワードを再入力し、「**[!UICONTROL 完了]**」を選択します。
 
    新しいパスワードは、**[!UICONTROL Dynamic Media 設定を作成]**&#x200B;ページの右上隅にある「**[!UICONTROL 保存]**」を選択したときに保存されます。
 
-   **[!UICONTROL パスワードを変更]**&#x200B;ダイアログボックスで「**[!UICONTROL キャンセル]**」を選択した場合でも、新規作成の Dynamic Media 設定を保存する際に、新しいパスワードを入力する必要があります。
+   「**[!UICONTROL パスワードの変更]**」ダイアログボックスで「**[!UICONTROL キャンセル]**」を選択した場合でも、新しいDynamic Media設定を保存するときに新しいパスワードを入力する必要があります。
 
    [Dynamic Media のパスワードの変更](#change-dm-password)も参照してください。
 
-1. 接続に成功したら、次のように設定します。 アスタリスク（*）を含む見出しが必須です。
+1. 接続に成功したら、次のように設定します。 アスタリスク（*）が付いた見出しは必須です。
 
    * **[!UICONTROL 会社]** - Dynamic Media アカウントの名前です。
      >[!IMPORTANT]
@@ -154,13 +154,13 @@ Experience Manager Dynamic Media を 6.3 から 6.4 または 6.5 にアップ�
    * **[!UICONTROL プレビューサーバーを保護]** - セキュアなレンディションプレビューサーバーへの URL パスを指定できます。 つまり、レンディションが生成されると、Experience Manager は、リモート Dynamic Media レンディションに安全にアクセスしてプレビューできます（バイナリが Experience Manager インスタンスに送り返されることはありません）。
      自社のサーバーまたは特別なサーバーを使用する特別な取り決めがない限り、この設定を指定されたとおりにしておくことをお勧めします。
 
-   * **[!UICONTROL すべてのコンテンツを同期]** - <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->デフォルトで選択されています。 Dynamic Media との同期で、アセットを選択して含めるまたは除外する場合は、このオプションの選択を解除します。 このオプションの選択を解除すると、次の 2 つの Dynamic Media 同期モードから選択できるようになります。
+   * **[!UICONTROL すべてのコンテンツを同期]** - <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->デフォルトで選択されています。 Dynamic Mediaへの同期にアセットを含める、または除外する場合は、このオプションの選択を解除します。 このオプションの選択を解除すると、次の2つのDynamic Media同期モードから選択できます。
 
    * **[!UICONTROL Dynamic Media 同期モード]**
-     * **[!UICONTROL デフォルトで有効]** - フォルダーを特別に除外するようにマークしない限り、設定はすべてのフォルダーにデフォルトで適用されます。<!-- you can then deselect the folders that you do not want the configuration applied to.-->
+     * **[!UICONTROL デフォルトで有効]** – 除外のためにフォルダーを特にマークしない限り、システムはデフォルトですべてのフォルダーに設定を適用します。<!-- you can then deselect the folders that you do not want the configuration applied to.-->
      * **[!UICONTROL デフォルトで無効]** - 選択したフォルダーを Dynamic Media と同期するように明示的にマークしない限り、設定はどのフォルダーにも適用されません。
-       選択したフォルダーを Dynamic Media と同期するようにマークするには、アセットフォルダーを選択した後、ツールバーで「**[!UICONTROL プロパティ]**」を選択します。 「**[!UICONTROL 詳細]**」タブの **[!UICONTROL Dynamic Media 同期モード]**&#x200B;ドロップダウンリストで、次の 3 つのオプションから選択します。 完了したら、「**[!UICONTROL 保存]**」を選択します。 *覚えておいてください：**[!UICONTROL 以前のすべてのコンテンツを同期]**&#x200B;を選択した場合、これらの3つのオプションは使用できません。* [Dynamic Mediaのフォルダーレベルでの選択的公開の操作](/help/assets/selective-publishing.md)も参照してください。
-       * **[!UICONTROL 継承]** - フォルダーに明示的な同期値はなく、代わりに、上位フォルダーの 1 つまたはクラウド設定のデフォルトモードから同期値を継承します。 継承した場合の詳細なステータスは、ツールチップで表示されます。
+       選択したフォルダーを Dynamic Media と同期するようにマークするには、アセットフォルダーを選択した後、ツールバーで「**[!UICONTROL プロパティ]**」を選択します。 「**[!UICONTROL 詳細]**」タブの **[!UICONTROL Dynamic Media 同期モード]**&#x200B;ドロップダウンリストで、次の 3 つのオプションから選択します。 完了したら、「**[!UICONTROL 保存]**」を選択します。 *覚えておいてください：**[!UICONTROL 以前のすべてのコンテンツを同期]**を選択した場合、これらの3つのオプションは使用できません。* [Dynamic Mediaのフォルダーレベルでの選択的公開の操作](/help/assets/selective-publishing.md)も参照してください。
+       * **[!UICONTROL 継承]** - フォルダーに明示的な同期値はなく、代わりに、上位フォルダーの 1 つまたはクラウド設定のデフォルトモードから同期値を継承します。 継承された項目の詳細なステータスは、ツールチップで表示されます。
        * **[!UICONTROL サブフォルダーに対して有効にする]** - このサブツリー内のすべての項目を Dynamic Media との同期に含めます。 フォルダー固有の設定は、クラウド設定内のデフォルトモードよりも優先されます。
        * **[!UICONTROL サブフォルダーで無効にする]** - このサブツリー内のすべての項目を Dynamic Media との同期から除外します。
 
@@ -171,9 +171,9 @@ Experience Manager Dynamic Media を 6.3 から 6.4 または 6.5 にアップ�
    >アセットがアクティベートされるとすぐに、すべての更新が S7 配信にライブ公開されます。
 
 1. 「**[!UICONTROL 保存]**」を選択します。
-1. 公開前に Dynamic Media コンテンツを安全にプレビューするには、Experience Manager オーサーはトークンベースの検証を使用しているので、Experience Manager オーサーで Dynamic Media コンテンツをデフォルトでプレビューできます。 IP を許可リストに登録することで、ユーザーはコンテンツを安全にプレビューできるようになります。 このアクションを Experience Manager で設定するには、[Image Server 用 Dynamic Media 公開設定 -「セキュリティ」タブ](/help/assets/dm-publish-settings.md#security-tab)を参照してください。
+1. 公開前にDynamic Media コンテンツを安全にプレビューするには、Experience Manager オーサーはトークンベースの検証を使用します。したがって、Experience Manager オーサーはデフォルトでDynamic Media コンテンツをプレビューします。 IP を許可リストに登録することで、ユーザーはコンテンツを安全にプレビューできるようになります。 このアクションを Experience Manager で設定するには、[Image Server 用 Dynamic Media 公開設定 -「セキュリティ」タブ](/help/assets/dm-publish-settings.md#security-tab)を参照してください。
 
-ACL（アクセス制御リスト）権限など、さらに設定をカスタマイズする場合は、[（オプション）Dynamic Media - Scene7 モードの詳細設定](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)で示す任意のタスクを実行できます。
+ACL権限を有効にするなどの設定をカスタマイズするには、[ （オプション） Dynamic Media - Scene7 モードでの詳細設定](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)のタスクを完了します。
 
 <!--
 1. To securely preview Dynamic Media content before it gets published, Experience Manager uses token-based validation and hence Experience Manager Author previews Dynamic Media content by default. However, you can *allowlist* more IPs to provide users access to securely preview content. To set up this action in Experience Manager, see [Configure Dynamic Media Publish Setup for Image Server - Security tab](/help/assets/dm-publish-settings.md#security-tab).     * In Experience Manager Author mode, select the Experience Manager logo to access the global navigation console.
@@ -187,7 +187,7 @@ ACL（アクセス制御リスト）権限など、さらに設定をカスタ�
 
 基本設定はこれで完了です。Dynamic Media - Scene7 モードを使用する準備が整いました。
 
-### Dynamic Media のパスワードの変更 {#change-dm-password}
+### Dynamic Mediaのパスワードの変更 {#change-dm-password}
 
 Dynamic Media でのパスワードの有効期限は、現在のシステム日付から 100 年間に設定されています。
 
@@ -198,11 +198,11 @@ Dynamic Media でのパスワードの有効期限は、現在のシステム日
 * Number
 * 特殊文字：`# $ & . - _ : { }`
 
-必要に応じて、パスワードの目のアイコンを選択してパスワードを表示し、入力または再入力したパスワードのスペルを確認できます。 アイコンをもう一度選択すると、パスワードが非表示になります。
+必要に応じて、入力または再入力したパスワードのスペルを確認するには、パスワードアイコンを選択してパスワードを表示します。 アイコンをもう一度選択すると、パスワードが非表示になります。
 
 変更したパスワードは、**[!UICONTROL Dynamic Media 設定を編集]**&#x200B;ページの右上隅にある「**[!UICONTROL 保存]**」を選択したときに保存されます。
 
-**Dynamic Media のパスワードを変更する手順は次のとおりです。**
+**Dynamic Mediaのパスワードを変更するには：**
 
 1. Experience Manager オーサーモードで、Experience Manager ロゴを選択して、グローバルナビゲーションコンソールにアクセスします。
 1. コンソールの左側にあるツールアイコンを選択してから、**[!UICONTROL Cloud Services]／[!UICONTROL Dynamic Media 設定]**&#x200B;に移動します。
@@ -220,7 +220,7 @@ Dynamic Media でのパスワードの有効期限は、現在のシステム日
 
 ## （任意）Dynamic Media - Scene7 モードでの詳細設定 {#optional-configuring-advanced-settings-in-dynamic-media-scene-mode}
 
-Dynamic Media - Scene7 モードのセットアップと設定をさらにカスタマイズしたり、パフォーマンスを最適化したりする場合は、次の&#x200B;*オプション*&#x200B;タスクを 1 つまたは複数実行できます。
+Dynamic Media - Scene7 モードの設定と設定をさらにカスタマイズしたり、パフォーマンスを最適化したりする場合は、次の&#x200B;*オプション* タスクのうち1つ以上を完了できます。
 
 * [（オプション）Dynamic Media - Scene7 モードでの ACL 権限の有効化](#optional-enable-acl)
 
@@ -228,9 +228,9 @@ Dynamic Media - Scene7 モードのセットアップと設定をさらにカス
 
 * [（オプション）Dynamic Media - Scene7 モードのセットアップと設定](#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)
 
-* [（任意）Dynamic Media - Scene7 モードのパフォーマンスの調整](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
+* [（オプション） Dynamic Media - Scene7 モードのパフォーマンスの最適化](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
 
-* [（任意）レプリケーション用のアセットのフィルタリング](#optional-filtering-assets-for-replication)
+* [（オプション）レプリケーション用のAssetsのフィルタリング](#optional-filtering-assets-for-replication)
 
 ### （オプション）Dynamic Media - Scene7 モードでのアクセス制御リスト権限の有効化 {#optional-enable-acl}
 
@@ -246,7 +246,7 @@ AEM で Dynamic Media - Scene7 モードを実行すると、現在、PlatformSe
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. ページで、*Adobe CQ Scene7 PlatformServer* という名前までスクロールします。
+1. ページで、*Adobe CQ Scene7 PlatformServer*&#x200B;という名前までスクロールダウンします。
 
 1. 名前の右側にある鉛筆アイコン（**[!UICONTROL 設定値を編集]**）を選択します。
 
@@ -265,20 +265,20 @@ Dynamic Media - Scene7 モードでは、デフォルトのアセットアップ
 
 この機能を使用する場合は、前提条件を含む以下の点に注意してください。
 
-* Dynamic Media - Scene7 モードでExperience Manager 6.5 LTSを実行している必要があります。
+* Dynamic Media - Scene7 モードでExperience Manager 6.5 LTSを実行します。
 * 大きなアセットのアップロード機能は、[*Managed Services*](https://business.adobe.com/jp/products/experience-manager/managed-services.html) をご利用のお客様に対してのみサポートされます。
 * Experience Manager インスタンスに Amazon S3 または Microsoft® Azure Blob ストレージが設定されていることを確認してください。
 
   >[!NOTE]
   >
-  >大きなアセットのアップロード機能は、Blob ストレージ設定の Azure SAS ではサポートされていないので、アクセスキーと秘密鍵を使用して Azure Blob ストレージを設定します。
+  >大きなアセットのアップロード機能は、Blob ストレージ設定の AzureSas ではサポートされていないので、アクセスキーと秘密鍵を使用して Azure Blob ストレージを設定します。
 
 * Oak の[直接バイナリアクセスのダウンロード](https://jackrabbit.apache.org/oak/docs/features/direct-binary-access.html)を有効にします（Oak の&#x200B;*直接バイナリアクセスのアップロード*&#x200B;は必須ではありません）。
 
   直接バイナリアクセスのダウンロードを有効にするには、データストア設定内で `presignedHttpDownloadURIExpirySeconds > 0` プロパティを設定します。 この値は、大きなバイナリをダウンロードして再試行するのに十分な時間に設定する必要があります。
 
 * 15 GB を超えるアセットはアップロードされません。 （サイズ制限は、以下の手順 8 で設定します。）
-* **[!UICONTROL Dynamic Media Reprocess]** アセットワークフローがフォルダーでトリガーされた場合、Dynamic Media の会社と既に同期している大きなアセットが再処理されます。 ただし、大きなアセットがまだフォルダー内で同期されていない場合、そのアセットはアップロードされません。 したがって、Dynamic Media の既存の大きなアセットを同期するには、個々のアセットに対して **[!UICONTROL Dynamic Media Reprocess]** アセットワークフローを実行します。
+* フォルダーで&#x200B;**[!UICONTROL Dynamic Mediaの再処理]** Assets ワークフローがトリガーされると、Dynamic Media会社と既に同期している大きなアセットが再処理されます。 ただし、大きなアセットがまだフォルダー内で同期されていない場合は、アセットはアップロードされません。 したがって、Dynamic Media内の既存の大規模なアセットを同期するには、個々のアセットに対して&#x200B;**[!UICONTROL Dynamic Media Reprocess]** Assets ワークフローを実行できます。
 
 **2 GB を超えるアセットのアップロードに対して Dynamic Media - Scene7 モードを設定するには：**
 
@@ -311,13 +311,13 @@ Dynamic Media - Scene7 モードでは、デフォルトのアセットアップ
 1. 「**[!UICONTROL プロパティ]** 」タブの「**[!UICONTROL 名前]**」列の下にある「`sizeLimit`」を探します。
 1. `sizeLimit` の名前の右側にある「**[!UICONTROL 値]**」列の下で、値フィールドをダブルクリックします。
 1. 適切な値をバイト単位で入力して、アップロードサイズ上限を任意の値に設定します。 例えば、アップロードアセットのサイズ上限を 10 GB に増やすには、値フィールドに「`10737418240` 」と入力します。
-最大 15 GB（`2013265920` バイト）の値を入力できます。 その場合、15 GB を超えるアップロード済みアセットはアップロードされません。
+最大 15 GB（`2013265920` バイト）の値を入力できます。 その場合、15 GB を超えるアセットはアップロードされません。
 
    ![サイズ上限値](/help/assets/assets-dm/uploadassets15gb_c.png)
 
 1. CRXDE Lite ウィンドウの左上隅付近にある「**[!UICONTROL すべて保存]**」を選択します。
 
-   *次に、以下の操作を実行して、Adobe Granite ワークフロー外部プロセスジョブハンドラーのタイムアウトを設定します。*
+   *次の操作を実行して、Adobe Granite Workflow External Process Job Handlerのタイムアウトを設定します。*
 
 1. Experience Manager で、Experience Manager ロゴを選択して、グローバルナビゲーションコンソールにアクセスします。
 1. 次のいずれかの操作を行います。
@@ -334,7 +334,7 @@ Dynamic Media - Scene7 モードでは、デフォルトのアセットアップ
 
 1. ダイアログボックスの右下隅にある「**[!UICONTROL 保存]**」を選択します。
 
-   *以下の操作を実行して、Scene7 直接バイナリアップロードプロセスのステップのタイムアウトを設定します。*
+   *次の手順を実行して、Scene7直接バイナリ アップロード プロセスのタイムアウトを設定します。*
 
 1. Experience Manager で、Experience Manager ロゴを選択して、グローバルナビゲーションコンソールにアクセスします。
 1. **[!UICONTROL ツール]**／**[!UICONTROL ワークフロー]**／**[!UICONTROL モデル]**&#x200B;に移動します。
@@ -381,7 +381,7 @@ Dynamic Media カラーマネジメントを使用すると、アセットをカ
 
 #### サポートされている形式の MIME タイプの編集 {#editing-mime-types-for-supported-formats}
 
-Dynamic Media によって処理されるアセットタイプを定義して、高度なアセット処理パラメーターをカスタマイズできます。 例えば、アセット処理パラメーターを指定して次のことができます。
+Dynamic Mediaが処理するアセットタイプを定義し、高度なアセット処理パラメーターをカスタマイズできます。 例えば、アセット処理パラメーターを指定して次のことができます。
 
 * Adobe PDF を eCatalog アセットに変換する。
 * Adobe Photoshop ドキュメント（.PSD）をパーソナライズ用のバナーテンプレートアセットに変換する。
@@ -402,7 +402,7 @@ Dynamic Media によって処理されるアセットタイプを定義して、
 1. mimeTypes フォルダーで、MIME タイプを選択します。
 1. CRXDE Lite ページの右側の下部で、次の操作をおこないます。
 
-   * 「**[!UICONTROL 有効]**」フィールドをダブルクリックします。 デフォルトでは、すべてのアセットの MIME タイプが有効になって（**[!UICONTROL true]** に設定されて）います。これは、処理に関してアセットが Dynamic Media に同期されることを意味します。 このアセットのMIME タイプを処理から除外する場合は、この設定を&#x200B;**[!UICONTROL false]**&#x200B;に変更します。
+   * 「**[!UICONTROL 有効]**」フィールドをダブルクリックします。 デフォルトでは、すべてのアセット MIME タイプが有効になっています（**[!UICONTROL true]**&#x200B;に設定）。つまり、アセットは処理のためにDynamic Mediaに同期されます。 このアセットのMIME タイプを処理から除外する場合は、この設定を&#x200B;**[!UICONTROL false]**&#x200B;に変更します。
 
    * **[!UICONTROL jobParam]** をダブルクリックして、関連するテキストフィールドを開きます。 特定の MIME タイプに使用可能な、許可されている処理パラメーター値のリストについては、[サポートされる MIME タイプ](/help/assets/assets-formats.md#supported-mime-types)を参照してください。
 
@@ -415,7 +415,7 @@ Dynamic Media によって処理されるアセットタイプを定義して、
 
 #### サポートされていない形式の MIME タイプの追加 {#adding-mime-types-for-unsupported-formats}
 
-Experience Manager Assets でサポートされていない形式のカスタム MIME タイプを追加できます。 CRXDE Lite に追加した新しいノードが Experience Manager によって削除されないようにするには、MIME タイプを `image_` の前に移動します。 また、有効な値が **[!UICONTROL false]** に設定されていることを確認します。
+Experience Manager Assets でサポートされていない形式のカスタム MIME タイプを追加できます。 MIME タイプを`image_`の前に配置することで、Experience ManagerでCRXDE Liteに追加した新しいノードが削除されないようにします。 また、有効な値が **[!UICONTROL false]** に設定されていることを確認します。
 
 **サポートされていない形式の MIME タイプを追加するには:**
 
@@ -427,15 +427,15 @@ Experience Manager Assets でサポートされていない形式のカスタム
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. ページ上で、*Adobe CQ Scene7 Asset MIME type Service* という名前まで下にスクロールします。次のスクリーンショットを参照してください。 名前の右側にある&#x200B;**[!UICONTROL 設定値を編集]**（鉛筆アイコン）を選択します。
+1. ページで、次のスクリーンショットに示すように、*Adobe CQ Scene7 Asset MIME type Service*&#x200B;という名前までスクロールダウンします。 名前の右側にある&#x200B;**[!UICONTROL 設定値を編集]**（鉛筆アイコン）を選択します。
 
    ![2019-08-02_16-44-56](assets/2019-08-02_16-44-56.png)
 
-1. **Adobe CQ Scene7 Asset MIME type Service** ページで、任意のプラス記号アイコン「+」を選択します。 新しい MIME タイプを追加する場合に、テーブルで選択するプラス記号の場所はわかりやすくなっています。
+1. **Adobe CQ Scene7 Asset MIME type Service** ページで、任意のプラス記号アイコン「+」を選択します。 新しい MIME タイプを追加する場合に、テーブルで選択するプラス記号の場所は重要ではありません。
 
    ![2019-08-02_16-27-27](assets/2019-08-02_16-27-27.png)
 
-1. 空のテキストフィールドに追加した `DWG=image/vnd.dwg` を入力します。
+1. 追加したテキストフィールドに`DWG=image/vnd.dwg`と入力します。
 
    この`DWG=image/vnd.dwg`の例は、説明の目的でのみ使用します。 ここで追加する MIME タイプは、その他のサポートされていない形式でもかまいません。
 
@@ -454,11 +454,11 @@ Experience Manager Assets でサポートされていない形式のカスタム
 
    `conf/global/settings/cloudconfigs/dmscene7/jcr:content/mimeTypes`
 
-1. `image_vnd.dwg` MIME タイプをドラッグし、次のスクリーンショットに示すように、ツリー内の `image_` の上にドロップします。
+1. Mime タイプ `image_vnd.dwg`をドラッグし、スクリーンショットに表示されているツリーの`image_`の上にドロップします。
 
    ![crxdelite_cqdoc-14627](assets/crxdelite_cqdoc-14627.png)
 
-1. MIME タイプ `image_vnd.dwg` を選択したまま、「**[!UICONTROL プロパティ]**」タブの「**[!UICONTROL 有効]**」行で、「**[!UICONTROL 値]**」列見出しの値をダブルクリックして、「**[!UICONTROL 値]**」ドロップダウンリストを開きます。
+1. Mime タイプ `image_vnd.dwg`が選択されたままの状態で、**[!UICONTROL プロパティ]** タブの&#x200B;**[!UICONTROL enabled]**&#x200B;行の&#x200B;**[!UICONTROL Value]**&#x200B;列ヘッダーの下にある値をダブルクリックして、**[!UICONTROL Value]** ドロップダウンリストを開きます。
 1. フィールドに `false` と入力します（または、ドロップダウンリストから「**[!UICONTROL false]**」を選択します）。
 
    ![2019-08-02_16-60-30](assets/2019-08-02_16-60-30.png)
@@ -467,32 +467,32 @@ Experience Manager Assets でサポートされていない形式のカスタム
 
 #### 画像セットおよびスピンセットを自動生成するためのバッチセットプリセットの作成 {#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets}
 
-アセットを Dynamic Media にアップロードしながら画像セットやスピンセットを自動作成するには、バッチセットプリセットを使用します。
+アセットをDynamic Mediaにアップロードする際に、画像セットまたはスピンセットの作成を自動化するには、バッチセットプリセットを使用します。
 
-最初に、アセットをセットにグループ化するための命名規則を定義します。 次に、一意の名前を持つ、自己完結型の命令のセットであるバッチセットプリセットを作成します。 プリセットレシピ内で定義された命名規則に一致する画像を使用して、セットを作成する方法を定義する必要があります。
+最初に、アセットをセットにグループ化するための命名規則を定義します。 次に、一意の名前が付いた独立した命令セットであるバッチセットプリセットを作成します。 プリセットレシピ内で定義された命名規則に一致する画像を使用して、セットを作成する方法を定義する必要があります。
 
 ファイルをアップロードする際に、Dynamic Media によって、アクティブプリセット内の定義された命名規則に一致するすべてのファイルのセットが自動的に作成されます。
 
 ##### デフォルトの命名を設定
 
-任意のバッチセットプリセット手法で使用するデフォルトの命名規則を作成します。 バッチセットプリセット定義で選択されたデフォルトの命名規則は、セットをバッチ生成するための会社の要件になる場合があります。 バッチセットプリセットは、定義するデフォルトの命名規則を使用するために作成されます。 会社が定義するデフォルトの命名規則に例外がある場合のために、特定のコンテンツのセットに必要な代替のカスタム命名規則を含むバッチセットプリセットを、必要なだけいくつでも作成できます。
+任意のバッチセットプリセットレシピで使用するデフォルトの命名規則を作成します。 バッチセットプリセット定義で選択したデフォルトの命名規則は、会社がセットをバッチ生成するのに十分です。 バッチセットプリセットは、定義するデフォルトの命名規則を使用するために作成されます。 会社が定義するデフォルトと異なる場合は、必要に応じて、カスタム命名規則を使用してバッチセットプリセットをいくつでも作成します。
 
-バッチセットプリセット機能を使用するためにデフォルトの命名規則を設定する必要はありませんが、ベストプラクティスとしては、デフォルトの命名規則を使用することをお勧めします。 それにより、命名規則の要素を必要なだけセットにまとめて定義し、バッチセットの作成を効率化できます。
+バッチセットプリセット機能を使用するためにデフォルトの命名規則を設定する必要はありませんが、デフォルトの命名規則を使用することをお勧めします。 セット内でグループ化する必要がある数の命名規則の要素を定義できるため、バッチセットの作成を効率化できます。
 
-または、フォームフィールドを利用しないで、「**[!UICONTROL コードを表示]**」を使用することもできます。 この表示では、正規表現を使用する命名規則の定義を作成します。
+または、フォームフィールドを利用しないで、「**[!UICONTROL コードを表示]**」を使用することもできます。 この表示では、命名規則の定義をすべて正規表現で作成します。
 
-定義には、一致とベース名という 2 つの要素を使用できます。 これらのフィールドでは、命名規則のすべての要素を定義して、要素が含まれるセットを命名するために使用される規則の一部を指定できます。 会社の個々の命名規則では、多くの場合、これら 2 つの要素のそれぞれに含まれている 1 行以上の定義を使用します。 独自の定義行を必要なだけ使用して、メイン画像、カラー要素、代替表示要素およびスウォッチ要素などの個別の要素にグループ化できます。
+定義には、一致とベース名という 2 つの要素を使用できます。 これらのフィールドでは、命名規則のすべての要素を定義できます。 また、それらを含むセットに名前を付けるために使用される規則の一部も特定します。 会社の個々の命名規則では、多くの場合、これらの要素のそれぞれに対して 1 行以上の定義を使用します。 必要に応じて行を使用して、メイン画像、カラー、代替ビュー、スウォッチなどの要素に定義をグループ化します。
 
 **デフォルトの命名規則を設定するには、以下の手順に従います。**
 
 1. [Dynamic Media Classic デスクトップアプリケーション](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=ja#getting-started)を開き、アカウントにログインします。
 
-   資格情報とログオンの詳細は、プロビジョニング時にアドビから付与されたものです。 この情報をお持ちでない場合は、アドビカスタマーサポートにお問い合わせください。
+   Adobeは、プロビジョニング時に資格情報とログインの詳細を提供しました。 この情報をお持ちでない場合は、アドビカスタマーサポートにお問い合わせください。
 
 1. ページの上付近にあるナビゲーションバーで、**[!UICONTROL 設定]**／**[!UICONTROL アプリケーション設定]**／**[!UICONTROL バッチセットプリセット]**／**[!UICONTROL デフォルトの名前]**&#x200B;に移動します。
 1. 「**[!UICONTROL フォームを表示]**」または「**[!UICONTROL コードを表示]**」を選択し、各要素に関する情報の表示と入力の方法を指定します。
 
-   「**[!UICONTROL コードを表示]**」チェックボックスを選択して、選択した形式と同時に作成される正規表現値を表示できます。 フォームビューにより制限を受ける場合、命名規則の要素を定義するために正規表現値を入力または変更できます。 値をフォームビューで解析できない場合は、フォームフィールドは非アクティブになります。
+   「**[!UICONTROL コードを表示]**」チェックボックスを選択して、選択した形式と同時に作成される正規表現値を表示できます。 これらの値を入力または変更することで、何らかの理由でフォームビューが制限されている場合に、命名規則の要素を定義できます。 値をフォームビューで解析できない場合は、フォームフィールドは非アクティブになります。
 
    >[!NOTE]
    >
@@ -513,7 +513,7 @@ Experience Manager Assets でサポートされていない形式のカスタム
 
 Dynamic Media では、バッチセットプリセットを使用して、アセットをビューアで表示するための画像のセット（代替画像、カラーオプション、360 スピン）に整理します。 バッチセットプリセットは、Dynamic Media でのアセットアップロード処理と同時に自動的に実行されます。
 
-バッチセットプリセットを作成、編集および管理できます。 バッチセットプリセット定義には 2 つの形式があります。デフォルトの命名規則を設定するものと、その場で作成するカスタムの命名規則のものです。
+バッチセットプリセットを作成、編集および管理できます。 バッチセットプリセット定義には、2つの形式があります。1つは設定できるデフォルトの命名規則に対して、もう1つは動的に作成するカスタム命名規則に対して使用します。
 
 バッチセットプリセットを定義するフォームフィールドメソッドとコードメソッド（正規表現を使用できます）のどちらかを使用できます。 デフォルトの名前では、「フォームを表示」での定義と同時に「コードを表示」を選択して、正規表現を使用して定義を作成できます。 また、どちらかの表示をオフにして、一方の表示のみを使用することもできます。
 
@@ -521,7 +521,7 @@ Dynamic Media では、バッチセットプリセットを使用して、アセ
 
 1. [Dynamic Media Classic デスクトップアプリケーション](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=ja#getting-started)を開き、アカウントにログインします。
 
-   資格情報とログオンの詳細は、プロビジョニング時にアドビから付与されたものです。 この情報をお持ちでない場合は、アドビカスタマーサポートにお問い合わせください。
+   Adobeは、プロビジョニング時に資格情報とログインの詳細を提供しました。 この情報をお持ちでない場合は、アドビカスタマーサポートにお問い合わせください。
 
 1. ページの上付近にあるナビゲーションバーで、**[!UICONTROL 設定]**／**[!UICONTROL アプリケーション設定]**／**[!UICONTROL バッチセットプリセット]**／**[!UICONTROL バッチセットプリセット]**&#x200B;に移動します。
 
@@ -540,18 +540,18 @@ Dynamic Media では、バッチセットプリセットを使用して、アセ
 
    デフォルトでは、アセットはアルファベット順に並んでいます。 ただし、コンマ区切りの正規表現リストを使用して順序を定義できます。
 
-1. 命名規則と作成オプションの設定では、アセットの命名規則で定義したベース名にサフィックスと接頭辞を指定します。 また、Dynamic Media のフォルダー構造内のセットの作成場所を定義します。
+1. 命名規則と作成オプションの設定では、アセットの命名規則で定義したベース名にサフィックスまたは接頭辞を指定します。 また、Dynamic Media のフォルダー構造内のセットの作成場所を定義します。
 
    多数のセットを定義する場合は、アセット自体を含むフォルダーとは別にセットを保存してください。 例えば、画像セットフォルダーを作成して、そこに生成されたセットを配置できます。
 
 1. 詳細パネルで、「**[!UICONTROL 保存]**」を選択します。
 1. 新しいプリセット名の隣にある「**[!UICONTROL アクティブ]**」を選択します。
 
-   プリセットをアクティブにすると、アセットを Dynamic Media にアップロードする際に、バッチセットプリセットを適用してセットを生成できます。
+   プリセットをアクティブにすると、アセットを Dynamic Media にアップロードする際に、バッチセットプリセットが適用されてセットが生成されます。
 
 ##### 2D スピンセットを自動生成するためのバッチセットプリセットを作成
 
-バッチセットの種類の&#x200B;**[!UICONTROL 多軸スピンセット]**&#x200B;を使用して、2D スピンセットの生成を自動化する手法を作成できます。 画像のグループ化では行と列の正規表現を使用するので、画像アセットが多次元の配列の対応する場所に正しく配置されます。 多軸スピンセットの行数または列数には、上限または下限はありません。
+バッチセットの種類の&#x200B;**[!UICONTROL 多軸スピンセット]**&#x200B;を使用して、2D スピンセットの生成を自動化する手法を作成できます。 画像のグループ化では、行と列の正規表現を使用して、多次元配列内の画像アセットを整列させます。 多軸スピンセットの行数または列数には、上限または下限はありません。
 
 例として、`spin-2dspin` という名前の多軸スピンセットを作成します。 1 行あたり 12 個の画像が含まれる 3 行のスピンセット画像セットがあります。 画像の名前は次のとおりです。
 
@@ -571,13 +571,13 @@ spin-01-01
 
 スピンセットのアセット名における共通部分のグループは、（ハイライト表示されているように）「**[!UICONTROL 一致]**」フィールドに追加しています。 行と列を含むアセット名の可変部分は、それぞれ「**[!UICONTROL 行]**」フィールドと「**[!UICONTROL 列]**」フィールドに追加しています。
 
-このスピンセットをアップロードして公開する際に、**[!UICONTROL アップロードジョブのオプション]**&#x200B;ダイアログボックスの&#x200B;**[!UICONTROL バッチセットプリセット]**&#x200B;の下に表示される 2D スピンセット手法の名前をアクティブ化します。
+スピンセットがアップロードされて公開されたら、**[!UICONTROL ジョブオプションのアップロードダイアログボックスの**[!UICONTROL  バッチセットプリセット ]**にリストされている2D スピンセットレシピの名前をアクティベートします。]**
 
 **2D スピンセットを自動生成するためのバッチセットプリセットを作成するには：**
 
 1. [Dynamic Media Classic デスクトップアプリケーション](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=ja#getting-started)を開き、アカウントにログインします。
 
-   資格情報とログオンの詳細は、プロビジョニング時にアドビから付与されたものです。 この情報をお持ちでない場合は、アドビカスタマーサポートにお問い合わせください。
+   Adobeは、プロビジョニング時に資格情報とログインの詳細を提供しました。 この情報をお持ちでない場合は、アドビカスタマーサポートにお問い合わせください。
 
 1. ページの上付近にあるナビゲーションバーで、**[!UICONTROL 設定]**／**[!UICONTROL アプリケーション設定]**／**[!UICONTROL バッチセットプリセット]**／**[!UICONTROL バッチセットプリセット]**&#x200B;に移動します。
 
@@ -614,13 +614,13 @@ spin-01-01
 
    `\w+-\w+-C(\d+)`
 
-   上記のサンプルは、デモ目的でのみ使用されています。 必要に応じて独自の正規表現を作成できます。
+   上記のサンプルは、デモ目的のみのものです。 必要に応じて独自の正規表現を作成できます。
 
    >[!NOTE]
    >
    >行と列の正規表現の組み合わせから、多次元スピンセットの配列内でアセットの位置を特定できない場合、そのアセットはセットに追加されません。 また、エラーがログに記録されます。
 
-1. 命名規則と作成オプションの設定では、アセットの命名規則で定義したベース名にサフィックスと接頭辞を指定します。
+1. 命名規則と作成オプションの設定では、アセットの命名規則で定義したベース名にサフィックスまたは接頭辞を指定します。
 
    また、Dynamic Media Classic のフォルダー構造内のスピンセットの作成場所を定義します。
 
@@ -629,11 +629,11 @@ spin-01-01
 1. 詳細パネルで、「**[!UICONTROL 保存]**」を選択します。
 1. 新しいプリセット名の隣にある「**[!UICONTROL アクティブ]**」を選択します。
 
-   プリセットをアクティブにすると、アセットを Dynamic Media にアップロードする際に、バッチセットプリセットを適用してセットを生成できます。
+   プリセットをアクティブにすると、アセットを Dynamic Media にアップロードする際に、バッチセットプリセットが適用されてセットが生成されます。
 
-### （任意）Dynamic Media - Scene7 モードのパフォーマンスの調整 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
+### （オプション） Dynamic Media - Scene7 モードのパフォーマンスの最適化 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
 
-Dynamic Media - Scene7 モードのスムーズな実行を維持するために、アドビでは、以下の同期パフォーマンス／スケーラビリティの微調整のヒントをお勧めします。
+Dynamic Media - Scene7 モードを効率的に実行し続けるために、Adobeでは、次の同期パフォーマンス/スケーラビリティの調整に関する推奨事項を推奨しています。
 
 * 様々なファイル形式の処理に対応する定義済みのジョブパラメーターを更新する。
 * 事前定義済みの Granite のワークフロー（ビデオアセット）キューワーカースレッドを更新する。
@@ -678,7 +678,7 @@ Granite の一時的なワークフローキューは、**[!UICONTROL DAM アセ
 
 1. 「**[!UICONTROL 並列ジョブの最大数]**」フィールドで、目的の値に数値を変更します。
 
-   **[!UICONTROL 並列ジョブの最大数]**&#x200B;を増やすと、Dynamic Media へのファイルの大量アップロードを適切にサポートできます。 正確な値は、ハードウェアの容量に依存します。 初回の移行や 1 回限りのバルクアップロードなど、特定のシナリオでは、大きな値を使用できます。 ただし、大きな値（コア数の 2 倍など）を使用すると、他の同時アクティビティに悪影響を及ぼす可能性があることに注意してください。 そのため、個々のユースケースに基づいて値をテストし、調整する必要があります。
+   **[!UICONTROL 並列ジョブの最大数]**&#x200B;を増やすと、Dynamic Media へのファイルの大量アップロードを適切にサポートできます。 正確な値は、ハードウェアの容量に依存します。 初回の移行や 1 回限りの一括アップロードなど、特定のシナリオでは、大きな値を使用できます。 ただし、大きな値（コア数の 2 倍など）を使用すると、他の同時アクティビティに悪影響を及ぼす可能性があることに注意してください。 そのため、個々のユースケースに基づいて値をテストし、調整する必要があります。
 
 <!--
 By default, the maximum number of parallel jobs depends on the number of available CPU cores. For example, on a 4-core server, it assigns 2 worker threads. (A value between 0.0&ndash;1.0 is ratio based, or any numbers greater than 1 will assign the number of worker threads.)
@@ -704,7 +704,7 @@ Granite のワークフローキューは、一時的でないワークフロー
 
 1. 「**[!UICONTROL 並列ジョブの最大数]**」フィールドで、目的の値に数値を変更します。
 
-   並列ジョブの最大数を増やすと、Dynamic Media へのファイルの大量アップロードを適切にサポートできます。 正確な値は、ハードウェアの容量に依存します。 初回の移行や 1 回限りのバルクアップロードなど、特定のシナリオでは、大きな値を使用できます。 ただし、大きな値（コア数の 2 倍など）を使用すると、他の同時アクティビティに悪影響を及ぼす可能性があることに注意してください。 そのため、特定事例で値をテストして整する必要があります。
+   並列ジョブの最大数を増やすと、Dynamic Media へのファイルの大量アップロードを適切にサポートできます。 正確な値は、ハードウェアの容量に依存します。 初回の移行や 1 回限りの一括アップロードなど、特定のシナリオでは、大きな値を使用できます。 ただし、大きな値（コア数の 2 倍など）を使用すると、他の同時アクティビティに悪影響を及ぼす可能性があることに注意してください。 そのため、特定事例で値をテストして整する必要があります。
 
    ![chlimage_1-1](assets/chlimage_1-1.jpeg)
 
@@ -712,7 +712,7 @@ Granite のワークフローキューは、一時的でないワークフロー
 
 #### Dynamic Media Classic アップロード接続の更新 {#updating-the-scene-upload-connection}
 
-Scene7 アップロード接続の設定は、Experience Manager Assets を Dynamic Media Classic サーバーと同期します。
+Scene7 Upload Connection設定は、Experience Manager AssetsをDynamic Media Classic サーバーに同期します。
 
 **Dynamic Media Classic アップロード接続を更新するには：**
 
@@ -721,7 +721,7 @@ Scene7 アップロード接続の設定は、Experience Manager Assets を Dyna
 
    「**[!UICONTROL 接続数]**」の設定は、Experience Manage が Dynamic Media へのアップロードで許可される HTTP 接続の最大数を制御します。通常、事前定義済みの値の 10 接続で十分です。
 
-   「**[!UICONTROL Active job timeout]**」設定は、アップロードされた Dynamic Media アセットが配信サーバーで公開されるまでの待機時間を決定します。 デフォルトでは、この値は 2100 秒または 35 分です。
+   **[!UICONTROL アクティブ ジョブのタイムアウト]**&#x200B;設定により、アップロードされたDynamic Media Assetsが配信サーバーに公開されるまでの待ち時間が決まります。 デフォルトでは、この値は 2100 秒（35 分）です。
 
    ほとんどの事例では、2100 の設定で十分です。
 
@@ -729,11 +729,11 @@ Scene7 アップロード接続の設定は、Experience Manager Assets を Dyna
 
 1. 「**[!UICONTROL 保存]**」を選択します。
 
-### （任意）レプリケーション用のアセットのフィルタリング {#optional-filtering-assets-for-replication}
+### （オプション）レプリケーション用のAssetsのフィルタリング {#optional-filtering-assets-for-replication}
 
 Dynamic Media 以外のデプロイメントでは、*すべて*&#x200B;のアセット（画像とビデオ）を Experience Manager オーサー環境から Experience Manager パブリッシュノードにレプリケートします。 Experience Manager のパブリッシュサーバーもアセットを配信するので、このワークフローが必要になります。
 
-ただし、Dynamic Media のデプロイメントではアセットが Cloud Service によって配信されるので、上記のアセットを Experience Manager パブリッシュノードにレプリケートする必要がありません。 そのような「ハイブリッドパブリッシング」ワークフローでは、ストレージコストの増大を防ぎ、アセットをレプリケートするための処理時間を短縮します。 サイトページなどのその他のコンテンツは、引き続き Experience Manager パブリッシュノードから配信されます。
+ただし、Dynamic Mediaのデプロイメントでは、Cloud Serviceがアセットを配信するため、Experience Manager パブリッシュノードに同じアセットをレプリケートする必要はありません。 このような「ハイブリッドパブリッシング」ワークフローにより、追加のストレージコストが削減され、アセットをレプリケートするための処理時間が長くなります。 サイトページなどのその他のコンテンツは、引き続き Experience Manager パブリッシュノードから配信されます。
 
 フィルターによって、アセットを Experience Manager パブリッシュノードへのレプリケート対象から&#x200B;*除外*&#x200B;することができます。
 
@@ -769,7 +769,7 @@ Dynamic Media を画像、ビデオまたはその両方に使用する場合は
 
    このフィルターを形式に関係なくすべての画像に適用するには、値を `image/*` に設定します。`*` は、あらゆる形式のすべての画像に適用される正規表現です。
 
-   このフィルターを JPEG タイプの画像のみに適用するには、`image/jpeg` という値を入力します。
+   フィルターをJPEG画像にのみ適用するには、値`image/jpeg`を入力します。
 
 1. レプリケーションに含める、または除外するレンディションを定義します。
 
@@ -787,4 +787,4 @@ Dynamic Media を画像、ビデオまたはその両方に使用する場合は
 
    ![chlimage_1-4](assets/chlimage_1-4.png)
 
-   オリジナルのみをレプリケートする場合は、「`+original`」と入力します。
+   元のオブジェクトのみを複製する場合は、`+original`と入力します。
