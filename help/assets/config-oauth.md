@@ -58,7 +58,7 @@ OAuth 設定には、次の前提条件が必要です。
 
 ### 既存のAMSおよびオンプレミスユーザーのOAuth設定 {#steps-config-oauth-onprem}
 
-システム管理者は次の手順を実行できます。 AMSのお客様は、[ サポートプロセス ](https://experienceleague.adobe.com/?lang=ja&support-tab=home#support)に従ってAdobe担当者に連絡するか、サポートチケットを送信します。
+システム管理者は次の手順を実行できます。 AMSのお客様は、[&#x200B; サポートプロセス &#x200B;](https://experienceleague.adobe.com/?lang=ja&support-tab=home#support)に従ってAdobe担当者に連絡するか、サポートチケットを送信します。
 
 1. `com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`で次のプロパティを追加または更新します。
 

@@ -45,7 +45,7 @@ Dynamic Media の会社エイリアスアカウントを設定する際は、次
 * *ライブ* デジタルプロパティの既存の Dynamic Media の URL またはビューアの埋め込みコードは、新しいエイリアス名を反映するように手動で更新する必要があります。 ただし、元のDynamic Media会社名を含むURLまたはビューア埋め込みコードは、既存または新規のアセットに対して引き続き機能します。
 * Dynamic Media の会社エイリアスアカウント機能は、Experience Manager Assets オーサリングモードと配信に制限されています。 会社のエイリアス名は、Experience Manager Sites では機能しません。 この変更では、WCM（web コンテンツ管理）コンポーネントは更新されません。 これらのコンポーネントは、Dynamic Media Assetsを取得するための元のDynamic Media会社名で引き続き機能します。
 * **[!UICONTROL Dynamic Media 設定を編集]** ページで設定できる会社エイリアスアカウントは 1 つだけです。 ただし、サポートケースを使用して会社エイリアスアカウントを作成し、Dynamic Media URLまたはビューアの埋め込みコードに必要なエイリアス名を手動で反映できます。
-* Dynamic Mediaのデフォルトの[ キャッシュ無効化](/help/assets/invalidate-cdn-cache-dynamic-media.md)機能では、Cloud ServicesのDynamic Media設定ページで設定された会社と会社のエイリアスアカウントの両方でURLが無効化されます。
+* Dynamic Mediaのデフォルトの[&#x200B; キャッシュ無効化](/help/assets/invalidate-cdn-cache-dynamic-media.md)機能では、Cloud ServicesのDynamic Media設定ページで設定された会社と会社のエイリアスアカウントの両方でURLが無効化されます。
 * **[!UICONTROL Dynamic Media 設定を編集]** ページで会社のエイリアスアカウントを設定する場合、キャッシュの無効化を成功させるには、 **[!UICONTROL 会社]** のアカウントと **[!UICONTROL 会社のエイリアス]** アカウントの *両方* の URL を同時に無効にする必要があります。
 
 [Cloud Services での Dynamic Media 設定の作成](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services) も参照してください
@@ -59,7 +59,7 @@ Dynamic Media の会社エイリアスアカウントの設定は、まずサポ
 
    * 使用する Dynamic Media の会社エイリアス名。 名前には、文字（大文字と小文字を混在させることができます）、数字、ハイフン、アンダースコア *のみ* を含める必要があります。
    * お住まいの地域。
-   * 任意の[ ルールセット ](/help/assets/using-rulesets-to-transform-urls.md)を以前に使用して、別のDynamic Media会社アカウント名を使用してDynamic Media コンテンツを提供していたかどうか。
+   * 任意の[&#x200B; ルールセット &#x200B;](/help/assets/using-rulesets-to-transform-urls.md)を以前に使用して、別のDynamic Media会社アカウント名を使用してDynamic Media コンテンツを提供していたかどうか。
 
 1. サポートがDynamic Media エイリアスアカウントを作成したら、Experience Manager as a Cloud Service オーサーインスタンスでExperience Manager as a Cloud Service ロゴを選択して、グローバルナビゲーションコンソールにアクセスします。
 1. コンソールの左側にあるツールアイコンを選択したあと、**[!UICONTROL Cloud Services／Dynamic Media 設定]**&#x200B;に移動します。
