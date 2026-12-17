@@ -25,12 +25,12 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '385'
-ht-degree: 91%
+source-wordcount: '387'
+ht-degree: 70%
 ---
-# Web ページに Dynamic Media ビデオ、画像ビューア、またはディメンショナルビューアを埋め込む {#embedding-the-video-or-image-viewer-on-a-web-page}
+# Web ページへのDynamic Media ビデオ、Adobe Image Viewer、またはディメンショナルビューアの埋め込み {#embedding-the-video-or-image-viewer-on-a-web-page}
 
 ビデオを再生したり、web ページに埋め込まれたアセットを表示したりする場合は、**[!UICONTROL 埋め込みコード]**&#x200B;機能を使用します。 埋め込みコードをクリップボードにコピーして、web ページに貼り付けることができます。 コードの編集は、**[!UICONTROL 埋め込みコード]** ダイアログボックスでは許可されていません。
 
@@ -48,9 +48,9 @@ Adobe Experience Manager を WCM として使用&#x200B;*していない*&#x200B
 >
 >[ビューアプリセットを公開する](managing-viewer-presets.md#publishing-viewer-presets)を参照してください。
 >
->[画像プリセットを公開する](managing-image-presets.md#publishing-image-presets)を参照してください。
+>[画像プリセットの公開](managing-image-presets.md#publishing-image-presets)を参照してください。
 
-**Web ページに Dynamic Media ビデオ、画像ビューア、またはディメンショナルビューアを埋め込む：**
+**Web ページにDynamic Media ビデオ、Adobe Image Viewer、またはディメンション ビューアを埋め込むには：**
 
 1. 埋め込みコードをコピーする&#x200B;*公開済み*&#x200B;のビデオまたは画像アセットに移動します。
 
@@ -60,16 +60,16 @@ Adobe Experience Manager を WCM として使用&#x200B;*していない*&#x200B
 
    [ビューアプリセットを公開する](managing-viewer-presets.md#publishing-viewer-presets)を参照してください。
 
-   [画像プリセットを公開する](managing-image-presets.md#publishing-image-presets)を参照してください。
+   [画像プリセットの公開](managing-image-presets.md#publishing-image-presets)を参照してください。
 
-1. 左側のパネルでドロップダウンメニューを選択して、「**[!UICONTROL ビューア]**」を選択します。
-1. 左側のレールで、ビューアプリセット名を選択します。 ビューアプリセットがアセットに適用されます。
+1. 左側のナビゲーションで、ドロップダウンメニューを選択し、**[!UICONTROL ビューア]**&#x200B;を選択します。
+1. 左側のナビゲーションで、ビューアプリセット名を選択します。 ビューアプリセットがアセットに適用されます。
 1. 「**[!UICONTROL 埋め込む]**」を選択します。
 1. **[!UICONTROL 埋め込みコード]**&#x200B;ダイアログボックスで、コード全体をクリップボードにコピーしてから、「**[!UICONTROL 閉じる]**」を選択します。
 1. 埋め込みコードを Web ページに貼り付けます。
 
-## HTTP/2 を使用した Dynamic Media アセットの配信 {#using-http-to-deliver-your-dynamic-media-assets}
+## HTTP/2を使用したDynamic Media Assetsの配信 {#using-http-to-deliver-your-dynamic-media-assets}
 
-HTTP/2 は、ブラウザーとサーバーの通信方法を改善する、新しく更新された web プロトコルです。 情報の転送を高速化し、必要な処理能力を削減します。 Dynamic Media アセットの配信は HTTP/2 を使用して行うことができ、応答時間と読み込み時間を短縮できます。
+HTTP/2 は、ブラウザーとサーバーの通信方法を改善する、新しく更新された web プロトコルです。 情報の転送を高速化し、必要な処理能力を削減します。 Dynamic Media Assetsの配信はHTTP/2経由で行えるようになり、レスポンスと読み込み時間が向上しました。
 
 Dynamic Media アカウントでの HTTP/2 の使用方法について詳しくは、[コンテンツの HTTP/2 配信](http2.md)を参照してください。
